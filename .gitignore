@@ -1,0 +1,14 @@
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+*.tar.gz
+*.Rcheck/
+src/*.o
+src/*.so
+src/*.dll
+.Rproj.user
+.httr-oauth
+.DS_Store
+.quarto

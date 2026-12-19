@@ -1,0 +1,96 @@
+%\VignetteIndexEntry{From a reference model to a restricted likelihood fit}
+%\VignetteEngine{utils::Sweave}
+\documentclass[11pt]{article}
+\usepackage[noae]{Sweave}
+\setlength{\textwidth}{6.1in}
+\setlength{\oddsidemargin}{0.2in}
+\setlength{\topmargin}{-0.55in}
+\setlength{\textheight}{8.95in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewenvironment{Schunk}{\begingroup\small}{\endgroup}
+\begin{document}
+\SweaveOpts{keep.source=TRUE}
+{\small\textsf{PrabhakaR \quad / \quad Worked example}}\par
+{\LARGE\bfseries From a reference model to a restricted fit\par}
+\medskip
+Consider four independent measurements, $-1,0,1,20$. How unusual is the
+last measurement under a specified law? How much could we improve the
+likelihood by fitting a broader family? These questions involve two
+different error bounds.
+
+\section*{Evaluate a reference model}
+Use a standard Student $t$ law with six degrees of freedom. Set $a=3$
+so that $2a=6$. The scatter $\Omega=1$ gives unit scale. The variance
+is $6/(6-2)=1.5$.
+<<reference>>=
+library(PrabhakaR)
+x <- c(-1, 0, 1, 20)
+m <- pn_model(list(mu = 0, Omega = 1, family = "student",
+                   shape = c(a = 3)))
+ld <- dPN(x, m, log = TRUE, diagnostics = TRUE)
+data.frame(x, log_density = ld$value, error = ld$abs_error)
+@
+The total negative log-likelihood is $J=-\sum_i\log f(x_i)$. The last
+measurement alone contributes about $15.71$. To quantify its rarity,
+evaluate the two-sided radial tail. With unit scatter and zero location,
+the standardized radius is $|X|$.
+<<tail-and-total>>=
+p <- pPNrad(20, m, lower.tail = FALSE, diagnostics = TRUE)
+j <- nllPN(x, m, diagnostics = TRUE)
+stopifnot(p$status == "certified", j$status == "certified")
+rbind(tail = c(value = p$value, error = p$abs_error),
+      total_NLL = c(value = j$value, error = j$abs_error))
+@
+Under this model, $\Pr(|X|>20)$ is about
+$1.01\times10^{-6}$. The errors bound numerical evaluation at the specified
+parameters. The following tolerances check agreement with R's Student
+distribution functions.
+<<comparison>>=
+stopifnot(abs(p$value - 2 * pt(20, 6, lower.tail = FALSE)) < 1e-12,
+          abs(j$value + sum(dt(x, 6, log = TRUE))) < 1e-10)
+@
+\newpage
+\section*{Fit the same data and check the result}
+\texttt{fitJointPN()} accepts 1 to 1,000 rows and 1 to 8 variables.
+It searches over location and positive definite scatter for Gaussian,
+Student, linked, beta and ordinary models. The four non-Gaussian families
+have bounded shapes, including $1/2\leq a\leq32$. See
+\texttt{help("fitJointPN")} for the remaining restrictions.
+
+Request a gap of $0.01$ in \emph{total} negative log-likelihood. Start
+with a single search event to see what the software can already prove.
+<<fit>>=
+goal <- "1/100"
+fit <- fitJointPN(x, epsilon = goal, steps = 1L)
+fields <- c("status", "replay", "lower_approx", "upper_approx",
+            "gap_approx")
+summary(fit)[fields]
+@
+On the restricted domain $\Theta$, a verified finite result satisfies
+\[
+ L \leq \inf_{\theta\in\Theta} J(\theta)
+   \leq J(\widehat{\theta}) \leq U .
+\]
+Here $U$ is below the reference value of about $19.67$, so the candidate
+improves the likelihood. The gap $U-L$ bounds further improvement.
+The summary rounds the bounds. The target check uses exact fractions.
+
+\section*{Replay and continue}
+Replay can reproduce an \verb|open_gap| result. The requested accuracy
+remains unproved. Continue from the checkpoint to retain the target.
+<<continue>>=
+stopifnot(verifyCompletePN(x, fit$checkpoint, epsilon = goal))
+more <- fitJointPN(x, checkpoint = fit$checkpoint, steps = 1L)
+stopifnot(isTRUE(more$replay), identical(more$target, goal))
+summary(more)[fields]
+@
+A bound on the objective gap gives no parameter error guarantee.
+Check \verb|more$attainment| for existence of a finite maximizer.
+
+\textbf{Reproducibility.} Record \texttt{packageVersion("PrabhakaR")}
+and keep the original data order and labels. A model engine tag such as
+\texttt{PrabhakaR-0.2.0.9031} identifies a compatible implementation.
+The installed package version may be newer. Checkpoints contain the
+observations. Store them privately and replay only trusted records.
+\end{document}

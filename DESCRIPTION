@@ -1,0 +1,29 @@
+Package: PrabhakaR
+Type: Package
+Title: Numerical Evaluation of the Prabhakar Function and
+        Prabhakar-Normal Models
+Version: 0.2.1
+Authors@R: person("Rey R.", "Cuenca", role = c("aut", "cre"),
+    email = "rey.cuenca@g.msuiit.edu.ph")
+Description: Evaluates the three-parameter Prabhakar function on its
+    completely monotone domain and computes multivariate Prabhakar-normal
+    densities with numerical error bounds. Supports simulation, projection,
+    radial probabilities, power moments, conditional precision moments and
+    fractional shape diagnostics. Computes the negative log-likelihood and
+    its derivatives. Fits individual families and provides a resumable
+    search across five families with restricted shapes, explicit likelihood
+    bounds and checkpoint verification. For background on the function,
+    see Giusti et al. (2020) <doi:10.1515/fca-2020-0002>. For the complete
+    monotonicity criterion, see Cuenca et al. (2026)
+    <doi:10.48550/arXiv.2608.08198>.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.3.0)
+Imports: gmp, Rcpp, flint (>= 0.1.5), Rmpfr (>= 1.1-3), methods, stats,
+        utils, tools
+LinkingTo: Rcpp
+SystemRequirements: C++17, FLINT (>= 3.1.0), MPFR, GMP
+NeedsCompilation: yes
+Packaged: 2026-12-18 10:05:11 UTC; agent
+Author: Rey R. Cuenca [aut, cre]
+Maintainer: Rey R. Cuenca <rey.cuenca@g.msuiit.edu.ph>
