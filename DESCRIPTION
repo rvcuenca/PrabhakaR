@@ -27,3 +27,5 @@ NeedsCompilation: yes
 Packaged: 2026-12-18 10:05:11 UTC; agent
 Author: Rey R. Cuenca [aut, cre]
 Maintainer: Rey R. Cuenca <rey.cuenca@g.msuiit.edu.ph>
+URL: https://github.com/rvcuenca/PrabhakaR
+BugReports: https://github.com/rvcuenca/PrabhakaR/issues
