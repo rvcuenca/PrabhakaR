@@ -1,6 +1,6 @@
 # Licensing and component provenance
 
-PrabhakaR 0.2.1 is licensed under the GNU General Public License,
+PrabhakaR 0.2.2 is licensed under the GNU General Public License,
 version 3 (GPL-3), as specified in the package's DESCRIPTION file.
 
 The license covers the incorporated PrabhakarCM, PNcontract and PNrecover

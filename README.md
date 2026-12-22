@@ -1,12 +1,20 @@
 # PrabhakaR
 
-PrabhakaR is an R package for evaluating the completely monotone
-three-parameter Mittag-Leffler (Prabhakar) function with
-**certified absolute numerical error bounds**, available through diagnostics
-for successfully evaluated values.
-Its numerical routines support direct logarithmic evaluation and configurable
-precision. The package also provides multivariate Prabhakar-normal models,
-simulation and likelihood-based estimation with explicit numerical bounds.
+## Certified Numerical Evaluation of the Prabhakar Function and Prabhakar-Normal Models
+
+PrabhakaR evaluates the three-parameter Mittag-Leffler (Prabhakar)
+function at nonpositive real arguments in the completely monotone
+parameter regime. It also supports simulation, projection and
+likelihood-based estimation for multivariate Prabhakar-normal models.
+
+With `diagnostics = TRUE`, `prabhakar_cm()` and `dPN()` report
+**certified absolute error bounds** for successful evaluations.
+Each bound applies to the stored value on the requested scale, including
+direct log evaluations. For a model, the bound concerns the represented
+parameters. It does not quantify parameter uncertainty or error in a
+conversion from a different parameterization. If the evaluator cannot
+meet the requested tolerance within its resource limits, it reports a
+failure.
 
 ## Key capabilities
 
@@ -22,28 +30,28 @@ simulation and likelihood-based estimation with explicit numerical bounds.
 
 ## Numerical performance
 
-PrabhakaR specializes in the completely monotone regime for nonpositive
-real arguments. A distinguishing feature is the ability to obtain a
-certified absolute error bound for each successfully evaluated value.
+The benchmarks below compare **PrabhakaR 0.2.1** and **MittagLeffleR 0.4.1**
+on their shared domain. They measure special-function evaluation only.
+They do not measure the performance of version 0.2.2 or of statistical
+modeling routines.
+
 The related [MittagLeffleR](https://cran.r-project.org/package=MittagLeffleR)
 package implements the optimal parabolic contour method of
-[Garrappa (2015)](https://doi.org/10.1137/140971191), whose method addresses
-numerical accuracy and computational efficiency. Its documented
+[Garrappa (2015)](https://doi.org/10.1137/140971191). Its documented
 [`mlf()` interface](https://search.r-project.org/CRAN/refmans/MittagLeffleR/html/mlf.html)
 returns function values without per-value error enclosures and supports
 a broader range of arguments. MittagLeffleR also provides classical
-Mittag-Leffler distribution functions; Prabhakar-normal models are a
-distinct statistical model family.
-The comparison concerns returned error bounds, not whether other numerical
-methods have error analysis.
+Mittag-Leffler distribution functions. Prabhakar-normal models form a
+distinct statistical family.
+The comparison concerns the error bounds returned to the user. It does
+not assess the error analyses underlying other numerical methods.
 
 ### Accuracy
 
-A comparison of PrabhakaR 0.2.1 with MittagLeffleR 0.4.1 used 154
-common-domain inputs across 16 parameter sets and high-accuracy reference
-intervals. The separate reference driver shares some FLINT/Arb
-primitives with PrabhakaR. The following counts describe the tested grid,
-using upper bounds on observed numerical error.
+The comparison used 154 inputs across 16 parameter sets and
+high-accuracy reference intervals. The reference calculations share
+some FLINT/Arb primitives with PrabhakaR. The counts below use upper
+bounds on observed numerical error for this grid.
 
 | Numerical criterion | PrabhakaR | MittagLeffleR |
 | --- | ---: | ---: |
@@ -90,7 +98,7 @@ for all findings, reference calculations, limitations and reproducible data.
 
 ## Installation
 
-Install from the public GitHub repository in R:
+To install the current `main` branch from GitHub, run the following in R.
 
 ```r
 install.packages("remotes")
@@ -422,16 +430,24 @@ Use `fitPN()` to fit an individual model family and inspect the returned
 status. A fitted candidate need not be a proven global optimum.
 
 ```r
-fit_one <- fitPN(x, model)
+library(PrabhakaR)
+
+observations <- c(-1, 0, 1, 20)
+student <- pn_model(list(
+  family = "student", shape = c(a = 3),
+  mu = 0, Omega = 1
+))
+fit_one <- fitPN(observations, student)
 fit_one$status
 ```
 
-Use `fitJointPN()` to search across Gaussian, Student, linked, beta and
-ordinary families within a documented restricted shape domain
-(1 to 1,000 rows and 1 to 8 variables).
+For the same four observations, use `fitJointPN()` to search across
+Gaussian, Student, linked, beta and ordinary families within a documented
+restricted shape domain. The data can have 1 to 1,000 rows and 1 to 8
+variables.
 
 ```r
-fit <- fitJointPN(x, epsilon = "1/100", steps = 1L)
+fit <- fitJointPN(observations, epsilon = "1/100", steps = 1L)
 summary(fit)
 ```
 
@@ -449,16 +465,19 @@ resuming searches.
 
 ## Documentation and resources
 
-- Worked example: `vignette("workflow", package = "PrabhakaR")`.
-- [Installation guide](inst/installation.md): dependencies,
+- Run `vignette("workflow", package = "PrabhakaR")` for a worked example.
+- The [installation guide](inst/installation.md) covers dependencies,
   source installation and reproducibility.
-- [Numerical diagnostics](inst/numerical-diagnostics.md): model parameterization,
-  interpreting error bounds and consistency checks.
-- [Benchmark guide](inst/benchmarks/BENCHMARK.md): detailed results and
-  reproducible comparison scripts.
-- [Joint-fitting guide](inst/joint-fit.md): likelihood bounds and checkpoints.
-- [Migration guide](inst/migration.md) and [release history](NEWS.md):
-  compatibility and version changes.
+- The [diagnostics guide](inst/numerical-diagnostics.md) explains the model
+  parameterization, error bounds and consistency checks.
+- The [benchmark guide](inst/benchmarks/BENCHMARK.md) includes detailed
+  results and reproducible comparison scripts for version 0.2.1.
+- The [density evaluation note](inst/density-batch.md) explains how
+  version 0.2.2 handles mixed batches and large parameter values.
+- The [joint-fitting guide](inst/joint-fit.md) covers likelihood bounds
+  and checkpoints.
+- Consult the [migration guide](inst/migration.md) and
+  [release history](NEWS.md) for compatibility and version changes.
 
 ## References and citation
 

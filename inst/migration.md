@@ -1,8 +1,18 @@
-# PrabhakaR 0.2.1 (9042 repair)
+# Migrating to PrabhakaR 0.2.2
+
+## Upgrading from 0.2.1
+
+All 15 exported functions keep their existing arguments. Some density
+and log-density calculations that previously failed now succeed at the
+same tolerance. A retry within the same method can also resolve a value
+that previously needed a different method. In `dPN()` log-density
+diagnostics, the `fallback` attribute records only actual changes of
+method. See the [density evaluation note](density-batch.md) for details.
 
 ## Migrating the 38-function interface
 
-The following 15 names form the supported interface in 0.2.0.9042 and 0.2.1.
+The following 15 names form the supported interface in 0.2.0.9042,
+0.2.1 and 0.2.2.
 The package continues to register 18 S3 methods, including methods
 for historical pilot fits.
 

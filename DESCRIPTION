@@ -1,33 +1,29 @@
 Package: PrabhakaR
 Type: Package
-Title: Numerical Evaluation of the Prabhakar Function and
-        Prabhakar-Normal Models
-Version: 0.2.1.9002
+Title: Certified Prabhakar Evaluation and Prabhakar-Normal Models
+Version: 0.2.2
 Authors@R: person("Rey R.", "Cuenca", role = c("aut", "cre"),
     email = "rey.cuenca@g.msuiit.edu.ph")
 Description: Evaluates the three-parameter Mittag-Leffler (Prabhakar)
-    function for nonpositive real arguments in the completely monotone
-    parameter regime. Provides ordinary and logarithmic evaluation,
-    configurable precision and numerical bounds for requested absolute
-    error tolerances. The optimal parabolic contour method of Garrappa
-    (2015) <doi:10.1137/140971191> is implemented in the related package
-    'MittagLeffleR'; see Gill and Straka (2018)
-    <doi:10.6084/m9.figshare.6235898.v1>. The specialized evaluator
-    complements the broader argument coverage of 'MittagLeffleR'.
-    Ordinary-scale evaluation is often faster on tested shared-domain
-    inputs at common accuracy thresholds, although performance varies
-    with the input, tolerance and precision. Absolute error bounds do
-    not ensure relative accuracy, and resource limits can prevent
-    attainment of a requested tolerance. Provides multivariate
-    Prabhakar-normal densities with numerical error bounds, simulation,
-    projection, radial probabilities, power moments, conditional precision
-    moments and fractional shape diagnostics. Computes negative
-    log-likelihoods and derivatives, fits individual families and supports
-    resumable search across five families with restricted shapes, explicit
-    likelihood bounds and checkpoint verification. For mathematical
-    background and complete monotonicity, see Giusti et al. (2020)
-    <doi:10.1515/fca-2020-0002> and Cuenca et al. (2026)
-    <doi:10.48550/arXiv.2608.08198>.
+    function at nonpositive real arguments in the completely monotone
+    parameter regime. Computes multivariate Prabhakar-normal densities.
+    For both the function and the density, optional diagnostics provide
+    certified absolute error bounds for successful evaluations on the
+    ordinary or logarithmic scale. The bounds apply to the stored values
+    and do not guarantee relative accuracy. Resource limits can prevent
+    the requested tolerance from being met. The function evaluator also
+    supports configurable precision. Includes simulation, projection,
+    radial probabilities, power moments, conditional precision moments
+    and fractional shape diagnostics. Computes negative log-likelihoods
+    and derivatives, fits individual families and supports resumable
+    searches across five families with restricted shapes, explicit
+    likelihood bounds and checkpoint verification. For background on
+    complete monotonicity and the Prabhakar function, see Giusti et al.
+    (2020) <doi:10.1515/fca-2020-0002> and Cuenca et al. (2026)
+    <doi:10.48550/arXiv.2608.08198>. The related package 'MittagLeffleR'
+    supports a broader argument domain and implements the contour method
+    of Garrappa (2015) <doi:10.1137/140971191>. See Gill and Straka
+    (2018) <doi:10.6084/m9.figshare.6235898.v1> for its use in R.
 License: GPL-3
 Encoding: UTF-8
 Depends: R (>= 4.3.0)
