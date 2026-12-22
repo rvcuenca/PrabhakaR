@@ -1,14 +1,16 @@
-# PrabhakaR 0.2.2.9001
+# PrabhakaR 0.2.3
 
-* The portable `prabhakar_cm()` evaluator now uses the exact log identity
-  at the origin and on the exponential line when the ordinary value
-  would underflow. For example, `prabhakar_cm(5000, 1, 1, 1, log = TRUE,
-  precision = "auto")` returns -5000. The requested error tolerance and
-  precision limits still apply.
-* The evaluator now checks the magnitude of an Arb radius before
-  converting it to an exact rational, even when conversion to double
-  would mask an extreme exponent. This prevents excessive allocations
-  and low-level conversion errors.
+* Fixed a failure in `prabhakar_cm()` when the ordinary value is too
+  small to represent but its logarithm can be evaluated accurately.
+  For example, `prabhakar_cm(5000, 1, 1, 1, log = TRUE, precision = "auto")`
+  now returns -5000. The same correction applies to `precision = "mpfr"`.
+* The portable evaluator checks the size of interval midpoints and
+  radii before converting them to exact fractions. This avoids a
+  low-level FLINT conversion error for extreme inputs. Some ordinary-scale
+  MPFR requests that bypassed a conversion limit under directed rounding
+  now report `RESOURCE_EXHAUSTED`.
+* All 15 exported functions retain their arguments. The 18 registered
+  S3 methods and package dependencies are unchanged.
 
 # PrabhakaR 0.2.2
 
