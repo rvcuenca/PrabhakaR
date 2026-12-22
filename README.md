@@ -92,9 +92,7 @@ stopifnot(total$status == "certified",
 
 ## Choose an operation
 
-These are the 15 public functions. For a guide to earlier calls, read
-`system.file("migration.md", package = "PrabhakaR")`. Use 9041 in a
-separate library to reproduce scripts that still require the former exports.
+The following 15 functions form the supported public interface.
 
 | Question | Functions |
 | --- | --- |
@@ -144,24 +142,15 @@ A small objective gap provides no bound on parameter error. Preserve the
 exact point and keep checkpoints private because they contain observations.
 See `system.file("joint-fit.md", package = "PrabhakaR")` for deferred replay.
 
-## Version and failure conventions
+## Further reading
 
-Use `getNamespaceVersion("PrabhakaR")` for the loaded package. New schema-1
-models use the compatibility tag `PrabhakaR-0.2.0.9031`. Existing valid
-model tags ending in 9000 through 9031 remain readable. Schema-3 search
-trees use tags ending in 9029 through 9031. Completion records have a
-separate engine identifier, currently `adaptive-9037-v1`, and a
-`stationary38` marker for the later method. Never rewrite tags to match
-a package version. Omit method switches when resuming an existing search.
+- [Numerical evaluation and benchmark guide](inst/benchmarks/BENCHMARK.md):
+  comparative performance, accuracy, limitations, and reproducible results.
+- [Joint-fitting guide](inst/joint-fit.md): saving, verifying, and resuming
+  a likelihood search.
+- [Migration guide](inst/migration.md): compatibility with existing analyses.
+- [Release history](NEWS.md): changes across package releases.
 
-An infinite moment outside its existence domain is divergent. An unresolved
-calculation lacks the required numerical enclosure. A valid zero has a
-different meaning from a positive value rounded to zero. Use diagnostic
-columns and attributes before transforming results. A failed optional
-score can leave a valid simulated sample. Retain the observations and
-inspect the failure reason. A failed simulation may consume random numbers.
-
-For the mathematical notes under `inst`, versioned filenames identify the
-implementation discussed. Read `completion.md` for the active joint workflow
-and the dated notes when replaying earlier calculations. See NEWS.md for
-the change history.
+For numerical conventions and per-function diagnostic results, consult
+`help("PrabhakaR")`, `help("momentPN")`, and the help pages for the
+specific operations used in an analysis.
