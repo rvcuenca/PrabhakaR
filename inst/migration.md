@@ -28,6 +28,24 @@ of every former function remains in the package for testing and replay.
 | `certifyPN()`, `verifyPN()`, `certifyBoxPN()`, `verifyBoxPN()`, `verifyJointPN()` | Preserve the original program and verifier for these distinct optimization problems. |
 | `regionsJointPN()`, `tightenGeometryPN()`, `boundGeometryPN()`, `verifyGeometryPN()` | Use 9041 to reproduce region and geometry calculations. A completed fit has a different scope. |
 
+### Package versions and saved models
+
+Use `getNamespaceVersion("PrabhakaR")` to identify the version of the
+loaded package. The software version and serialized compatibility tags
+serve different purposes. New schema-1 models use the compatibility tag
+`PrabhakaR-0.2.0.9031`. Intact, valid schema-1 model records with tags
+from 0.2.0.9000 through 0.2.0.9031 remain readable and retain their
+original tags and receipts. Do not rewrite a saved model's tag to match
+the loaded package version. See `help("pn_model")` for model receipts
+and reuse.
+
+Versioned mathematical notes under `inst` identify the implementation
+discussed. The [completion notes](completion.md) describe the active
+joint-likelihood workflow and link to earlier algorithm-specific notes.
+Use the corresponding dated notes when reproducing earlier calculations.
+Consult `NEWS.md` in the package source or the installed package's release
+history for changes across versions.
+
 ### Read an existing completion checkpoint
 
 Use only a trusted record. Preserve the original R version, numerical

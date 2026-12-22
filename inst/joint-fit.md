@@ -48,3 +48,17 @@ mean-one precision. The numeric display is approximate. Use an explicitly
 repriced model only after checking its own status and gap bound. An unbounded
 likelihood has no finite point. Critical geometry by itself leaves attainment
 undecided. Consult `help("fitJointPN")` for the bounded shape domain.
+
+## Checkpoint and search-method compatibility
+
+Saved schema-3 search trees use compatibility tags ending in 9029
+through 9031. Completion records carry a separate engine identifier:
+the current adaptive engine is `adaptive-9037-v1`, and the
+`stationary38` marker records the later stationary-weight method.
+These identifiers describe the recorded computation, not the loaded
+package version. Never edit compatibility tags, engine identifiers,
+method markers or checksums to force a checkpoint to match the package.
+To resume an existing search in its recorded mode, omit the
+`adaptive` and `stationary` switches. See [the completion notes](completion.md)
+for supported upgrades and the [migration guide](migration.md)
+for version-specific reproducibility.
