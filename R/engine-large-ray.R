@@ -1,4 +1,4 @@
-# Large points on the CM domain. See inst/validation/large-ray.md.
+# Large points on the CM domain. The native counterpart is in src/large_ray.h.
 pcm_large_ray <- function(inp, fmt, p, counts) {
   Q <- flint::fmpq
   B <- flint::arb
@@ -52,18 +52,5 @@ pcm_large_ray <- function(inp, fmt, p, counts) {
     I <- list(lo=pcm_max(Q(0L),pcm_interval(exp(lo))$lo),
               hi=pcm_interval(exp(hi))$hi)
   }
-  value <- pcm_certify_pair(I,inp$eps,fmt,p)
-  if (!value$ok) return(NULL)
-  ld <- NULL
-  if (!is.null(inp$elog)) {
-    ld <- pcm_certify_pair(J,inp$elog,value$format,p)
-    if (!ld$ok && identical(fmt,"auto") && identical(value$format,"binary64")) {
-      value <- pcm_certify_pair(I,inp$eps,"mpfr",p)
-      ld <- pcm_certify_pair(J,inp$elog,"mpfr",p)
-    }
-    if (!ld$ok || !value$ok) return(NULL)
-  }
-  verified <- list(value=value,log=ld,log_interval=if(!is.null(inp$elog)) J)
-  pcm_public_success(verified,I,a,inp$b,g,inp$x,"large_ray",p,counts,
-                     inp$eps,inp$elog,fmt)
+  pcm_certify_scales(I,J,inp,fmt,p,counts,"large_ray")
 }

@@ -128,36 +128,31 @@ pcm_string <- function(q) {
   paste0(trimws(as.character(flint::Num(q))), "/", trimws(as.character(flint::Den(q))))
 }
 
-# Small/dyadic representations require a bounded exponent BEFORE conversion
-# to GMP's fmpq: fmpq(2^(-10^9)) would allocate ~125 MB for the denominator.
-# We inspect the decimal exponent only if conversion to a double under/overflows.
-# The approximate double is ONLY a resource prefilter, NEVER a certificate.
-# A finite nonzero double implies an exponent far below our 2048-decimal
-# exponent guard; the mantissa of an Arb midpoint has bounded working bits.
-pcm_dyadic_conversion_guard <- function(v, max_abs_exp10 = 2048L) {
-  d <- suppressWarnings(as.numeric(v))
-  if (length(d) == 1L && is.finite(d) && d != 0)
-    return(invisible(TRUE))
-  if (methods::is(v, "mag")) {
-    if (pcm_true(v == flint::mag(0L))) return(invisible(TRUE))
-    fmt <- format(v, base = 10L, digits.mag = 2L)
-  } else if (methods::is(v, "arf")) {
-    if (pcm_true(v == flint::arf(0L))) return(invisible(TRUE))
-    fmt <- format(v, base = 10L, digits = 2L)
-  } else {
+# Bound the exponent before turning an Arb midpoint or radius into a
+# rational. Even a tiny nonzero radius can require an enormous denominator.
+# A mag converted directly to double may saturate at 2^-1000. Convert it
+# to arf at sufficient precision first. With directed rounding, even an
+# arbitrary underflow can give a nonzero subnormal. Only use the fast
+# check strictly inside the normal binary64 range.
+pcm_dyadic_conversion_guard <- function(v, max_abs_exp10 = 2048L,
+                                        radius_bits = 0L) {
+  if (methods::is(v,"mag")) v <- flint::arf(v,prec=64L,rnd="N")
+  if (!methods::is(v,"arf") || length(v)!=1L)
     pcm_resource_stop("dyadic conversion class unsupported")
-  }
-  fmt <- trimws(fmt)
-  match <- regmatches(fmt,
-                     regexec("[eE]([+-][0-9]+)$", fmt, perl = TRUE))[[1L]]
-  if (length(match) != 2L)
-    pcm_resource_stop("dyadic conversion exponent unavailable")
-  exponent <- suppressWarnings(as.numeric(match[[2L]]))
-  # For a verified NONZERO FLINT number, a printed zero exponent coupled
-  # with binary64 underflow is not a trustworthy magnitude report.
-  if (is.finite(d) && d == 0 && is.finite(exponent) && exponent == 0)
-    pcm_resource_stop("DYADIC_UNDERFLOW_EXPONENT_UNVERIFIABLE")
-  if (!is.finite(exponent) || abs(exponent) > max_abs_exp10) {
+  d <- suppressWarnings(as.numeric(v))
+  if (max_abs_exp10 >= 324L && is.finite(d) &&
+      abs(d) > .Machine$double.xmin && abs(d) < .Machine$double.xmax)
+    return(invisible(TRUE))
+  if (pcm_true(v == flint::arf(0L))) return(invisible(TRUE))
+  # Compare the original magnitude with inward-rounded decimal limits.
+  # Neither a printed exponent nor a binary64 approximation is a bound.
+  ten <- flint::fmpq(10L)
+  cutoff <- ten^(-max_abs_exp10)
+  if (radius_bits > 0L) cutoff <- cutoff / pcm_two()^radius_bits
+  lower <- flint::arf(cutoff,prec=64L,rnd="U")
+  upper <- flint::arf(ten^(max_abs_exp10+1L),prec=64L,rnd="D")
+  magnitude <- abs(v)
+  if (!pcm_le(lower,magnitude) || !pcm_lt(magnitude,upper)) {
     # Distinct from nonfinite/invalid input: a valid represented value may
     # simply exceed the exact-rational resource contract.
     cond <- structure(list(message="DYADIC_RATIONAL_EXPONENT_BUDGET", call=NULL),
@@ -173,7 +168,11 @@ pcm_interval <- function(z) {
   midpoint <- flint::Mid(z)
   radius <- flint::Rad(z)
   pcm_dyadic_conversion_guard(midpoint)
-  pcm_dyadic_conversion_guard(radius)
+  # A p-bit ball can have radius at the scale of its midpoint times
+  # 2^-p. Allow this bounded shift only for the lower radius cutoff,
+  # with the same 100000-bit ceiling as the working precision controls.
+  pcm_dyadic_conversion_guard(radius,
+      radius_bits=min(100000L,flint::flintPrec()))
   m <- flint::fmpq(midpoint)
   r <- flint::fmpq(radius)
   if (!pcm_le(pcm_zero(), r)) stop("negative ball radius")
@@ -280,7 +279,6 @@ pcm_source_special <- function(a, b, g, x, p) {
   NULL
 }
 
-# The older comparator is archived under inst/research.
 # max_terms is a TRUE total-term cap, counting k=0 as the first term.
 # The gate only skips an expensive output check when an exact necessary
 # SOURCE-WIDTH test fails. It never infers a successful certificate itself.
@@ -1389,17 +1387,19 @@ pcm_log_interval <- function(I,p) {
   list(lo=l,hi=u)
 }
 
-pcm_certify <- function(I,eps,eps_log,precision_format,p) {
+# When supplied, J independently encloses the logarithm at this same input.
+# This permits a zero lower endpoint for I without taking log(0).
+pcm_certify <- function(I,eps,eps_log,precision_format,p,J=NULL) {
   if (pcm_lt(I$hi,I$lo)) stop("invalid enclosure")
   # log(U/L) >= (U-L)/U for U >= L > 0. Refuse only this interval.
-  if (!is.null(eps_log) &&
+  if (is.null(J) && !is.null(eps_log) &&
       (!pcm_lt(pcm_zero(),I$lo) ||
        pcm_lt(pcm_two()*eps_log*I$hi,I$hi-I$lo))) return(NULL)
   value <- pcm_certify_pair(I,eps,precision_format,p)
   if (!value$ok) return(NULL)
   logdata <- NULL
   if (!is.null(eps_log)) {
-    J <- pcm_log_interval(I,p)
+    if (is.null(J)) J <- pcm_log_interval(I,p)
     if (is.null(J)) return(NULL)
     log_fmt <- if (precision_format == "auto") value$format else precision_format
     logdata <- pcm_certify_pair(J,eps_log,log_fmt,p)
@@ -1415,6 +1415,13 @@ pcm_certify <- function(I,eps,eps_log,precision_format,p) {
     if (!logdata$ok) return(NULL)
   }
   list(value=value,log=logdata,log_interval=if(is.null(eps_log)) NULL else J)
+}
+
+pcm_certify_scales <- function(I,J,inp,fmt,p,counts,method) {
+  verified <- pcm_certify(I,inp$eps,inp$elog,fmt,p,J)
+  if (is.null(verified)) return(NULL)
+  pcm_public_success(verified,I,inp$a,inp$b,inp$g,inp$x,method,p,counts,
+                     inp$eps,inp$elog,fmt)
 }
 
 pcm_public_success <- function(verified,I,alpha,beta,gamma,x,
@@ -1616,6 +1623,30 @@ pcm_eval_one <- function(alpha,beta,gamma,x,eps_abs,eps_log,
         ray <- pcm_large_ray(inp,precision_format,p,counts)
         if (!is.null(ray)) return(ray)
         if (p < lim$precision_max) next
+      }
+      # At the origin, or for alpha = 1 and beta = gamma, use
+      # log F = -x - log Gamma(beta) before extreme ordinary underflow.
+      # Keep the full ordinary calculation for explicit MPFR output and
+      # tolerances below the least positive binary64 number.
+      # For x < 256 and 1 <= beta <= 128, log-convexity gives
+      # x + log Gamma(beta) < 256 + log(127!) < 800.
+      if ((pcm_eq(xx,pcm_zero()) || (pcm_eq(a,pcm_one()) && pcm_eq(b,g))) &&
+          (pcm_le(flint::fmpq(256L),xx) || pcm_lt(b,pcm_one()) ||
+           pcm_lt(flint::fmpq(128L),b)) &&
+          (!is.null(inp$elog) || (precision_format!="mpfr" &&
+                                  pcm_le(pcm_two()^(-1074L),inp$eps)))) {
+        offset <- pcm_interval(lgamma(pcm_ball(b)))
+        J <- list(lo=-xx-offset$hi,hi=-xx-offset$lo)
+        if (pcm_le(J$hi,flint::fmpq(-800L))) {
+          # exp(-800) < 2^-1075 since log(2) < 0.7. The ordinary
+          # enclosure is independent of the requested log tolerance.
+          I <- list(lo=pcm_zero(),hi=pcm_two()^(-1075L))
+          ans <- pcm_certify_scales(I,J,inp,precision_format,p,counts,
+                                    "analytical_special")
+          if (!is.null(ans)) return(ans)
+          lastI <- I
+          next
+        }
       }
       I <- pcm_source_special(a,b,g,xx,p)
       if (!is.null(I)) {

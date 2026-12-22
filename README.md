@@ -98,13 +98,16 @@ for all findings, reference calculations, limitations and reproducible data.
 
 ## Installation
 
-To install the current `main` branch from GitHub, run the following in R.
+To install the [stable release](https://github.com/rvcuenca/PrabhakaR/releases/tag/v0.2.2)
+from GitHub, run the following in R.
 
 ```r
 install.packages("remotes")
-remotes::install_github("rvcuenca/PrabhakaR", upgrade = "never")
+remotes::install_github("rvcuenca/PrabhakaR", ref = "v0.2.2", upgrade = "never")
 library(PrabhakaR)
 ```
+
+For the development version on `main`, omit `ref = "v0.2.2"`.
 
 PrabhakaR requires R 4.3 or later, a C++17 toolchain, and compatible
 FLINT (3.1 or later), MPFR and GMP development libraries when building

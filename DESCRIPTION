@@ -1,7 +1,7 @@
 Package: PrabhakaR
 Type: Package
 Title: Certified Prabhakar Evaluation and Prabhakar-Normal Models
-Version: 0.2.2
+Version: 0.2.2.9001
 Authors@R: person("Rey R.", "Cuenca", role = c("aut", "cre"),
     email = "rey.cuenca@g.msuiit.edu.ph")
 Description: Evaluates the three-parameter Mittag-Leffler (Prabhakar)
