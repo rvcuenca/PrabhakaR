@@ -182,8 +182,13 @@ A raw precision with mean \eqn{m} has raw scatter \eqn{m\Omega}.
 Kernel and density return vectors or diagnostic data frames with
 \code{value} and \code{abs_error}. Kernel results may use MPFR.
 A \code{rounded_zero} attribute flags zero entries for positive finite
-targets on the ordinary scale. On the log scale, \code{log_zero_indices}
-marks all returned zeros, including exact ones. Inspect absolute error
+targets on the ordinary scale. Distinguish a mathematically valid zero
+from a positive target rounded to zero. On the log scale,
+\code{log_zero_indices} marks all returned zeros, including exact ones.
+An unresolved evaluation lacks the required numerical enclosure; it
+does not establish a zero or a divergent moment. For moment existence
+and divergence, see \code{\link{momentPN}}. Before transforming results,
+inspect the diagnostic columns, relevant attributes and absolute error
 bounds to assess resolution. For the density,
 diagnostics and converted or projected models add
 \code{model} and \code{conversion} attributes. Numeric conversion receipts
@@ -232,8 +237,10 @@ attributes.
 With scoring requested, the list contains \code{x}, \code{model},
 \code{conversion}, \code{score_status}, \code{reason}, \code{log_density}
 and \code{abs_error}. Failed scoring keeps the sample and returns
-\code{"unavailable"} with NULL scores and bounds. A sampling failure
-can advance the random stream. Do not discard failures and resample.
+\code{"unavailable"} with NULL scores and bounds. Retain the returned
+observations and inspect \code{score_status} and \code{reason} before
+using optional scoring results. A sampling failure can advance the
+random stream. Do not discard failures and resample.
 
 \strong{Compatibility with saved pilot fits.} For an earlier
 \code{PN_fit}, \code{coef} returns the stored \code{PN_model} when
