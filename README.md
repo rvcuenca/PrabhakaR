@@ -32,8 +32,8 @@ failure.
 
 The benchmarks below compare **PrabhakaR 0.2.1** and **MittagLeffleR 0.4.1**
 on their shared domain. They measure special-function evaluation only.
-They do not measure the performance of version 0.2.2 or of statistical
-modeling routines.
+The results apply to those versions and exclude statistical modeling
+routines.
 
 The related [MittagLeffleR](https://cran.r-project.org/package=MittagLeffleR)
 package implements the optimal parabolic contour method of
@@ -98,16 +98,16 @@ for all findings, reference calculations, limitations and reproducible data.
 
 ## Installation
 
-To install the [stable release](https://github.com/rvcuenca/PrabhakaR/releases/tag/v0.2.2)
-from GitHub, run the following in R.
+Choose a tag from the [published releases](https://github.com/rvcuenca/PrabhakaR/releases).
+The example below installs version 0.2.3 once the `v0.2.3` tag is available.
 
 ```r
 install.packages("remotes")
-remotes::install_github("rvcuenca/PrabhakaR", ref = "v0.2.2", upgrade = "never")
+remotes::install_github("rvcuenca/PrabhakaR", ref = "v0.2.3", upgrade = "never")
 library(PrabhakaR)
 ```
 
-For the development version on `main`, omit `ref = "v0.2.2"`.
+To install the current `main` branch, omit `ref = "v0.2.3"`.
 
 PrabhakaR requires R 4.3 or later, a C++17 toolchain, and compatible
 FLINT (3.1 or later), MPFR and GMP development libraries when building
@@ -475,8 +475,8 @@ resuming searches.
   parameterization, error bounds and consistency checks.
 - The [benchmark guide](inst/benchmarks/BENCHMARK.md) includes detailed
   results and reproducible comparison scripts for version 0.2.1.
-- The [density evaluation note](inst/density-batch.md) explains how
-  version 0.2.2 handles mixed batches and large parameter values.
+- The [density evaluation note](inst/density-batch.md) explains the
+  handling of mixed batches and large parameter values introduced in 0.2.2.
 - The [joint-fitting guide](inst/joint-fit.md) covers likelihood bounds
   and checkpoints.
 - Consult the [migration guide](inst/migration.md) and

@@ -1,6 +1,23 @@
-# Migrating to PrabhakaR 0.2.2
+# Migrating to PrabhakaR 0.2.3
 
-## Upgrading from 0.2.1
+## Upgrading from 0.2.2
+
+Existing calls need no changes. Some logarithmic evaluations that
+previously reached a resource limit now succeed at the requested
+tolerance. For example, `prabhakar_cm(5000, 1, 1, 1, log = TRUE,
+precision = "auto")` returns -5000.
+
+Some extreme ordinary-scale requests with `precision = "mpfr"` can now
+report `RESOURCE_EXHAUSTED`. In 0.2.2, rounding toward positive infinity
+or away from zero in FLINT could let a very small error bound bypass
+the limit on conversion to an exact fraction. If you need the logarithm,
+request `log = TRUE` directly.
+
+If your analysis handles failed evaluations separately, check which
+observations succeeded before and after the upgrade. Keep the original
+package version and dependencies when reproducing earlier results.
+
+## Density changes introduced in 0.2.2
 
 All 15 exported functions keep their existing arguments. Some density
 and log-density calculations that previously failed now succeed at the
@@ -12,7 +29,7 @@ method. See the [density evaluation note](density-batch.md) for details.
 ## Migrating the 38-function interface
 
 The following 15 names form the supported interface in 0.2.0.9042,
-0.2.1 and 0.2.2.
+0.2.1, 0.2.2 and 0.2.3.
 The package continues to register 18 S3 methods, including methods
 for historical pilot fits.
 

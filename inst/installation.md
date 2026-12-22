@@ -30,7 +30,7 @@ library(PrabhakaR)
 ```
 
 This builds the current `main` branch from source. Its version can differ
-from the 0.2.2 source archive described below.
+from the 0.2.3 source archive described below.
 With `upgrade = "never"`, `remotes` skips optional dependency upgrades.
 Install any missing or insufficiently recent required versions first.
 To reproduce a particular repository snapshot, supply its commit SHA
@@ -57,22 +57,25 @@ reproduction, use the URL ending in `tar.gz/<commit SHA>` instead of
 
 ## Install an existing package source archive
 
-To install `PrabhakaR_0.2.2.tar.gz`, start a fresh R session in the
-directory containing the built archive. Install the system libraries
-first. A local installation with `repos = NULL` requires the R dependencies
-to be available in advance.
+Start a fresh R session in the directory containing the built R source
+archive `PrabhakaR_0.2.3.tar.gz`. Install the system libraries first.
+A local installation with `repos = NULL` requires the R dependencies
+to be available in advance. The following example creates a new library
+in the working directory and prints its path for later use.
 
 ```r
 # Run this line if the required R packages are missing or out of date.
 # install.packages(c("Rcpp", "gmp", "flint", "Rmpfr"))
 
-lib <- file.path(getwd(), "PrabhakaR-022-library")
-dir.create(lib, showWarnings = FALSE)
+archive <- "PrabhakaR_0.2.3.tar.gz"
+stopifnot(file.exists(archive), !"PrabhakaR" %in% loadedNamespaces())
+lib <- tempfile("PrabhakaR-023-library-", tmpdir = getwd())
+stopifnot(dir.create(lib))
 .libPaths(c(lib, .libPaths()))
-install.packages("PrabhakaR_0.2.2.tar.gz", lib = lib,
-                 repos = NULL, type = "source")
+install.packages(archive, lib = lib, repos = NULL, type = "source")
 library(PrabhakaR, lib.loc = lib)
-stopifnot(as.character(getNamespaceVersion("PrabhakaR")) == "0.2.2")
+stopifnot(as.character(getNamespaceVersion("PrabhakaR")) == "0.2.3")
+print(lib)
 ```
 
 To reuse the isolated installation in a later session, restore the
