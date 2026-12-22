@@ -1,156 +1,226 @@
-# PrabhakaR 0.2.1
+# PrabhakaR
 
-PrabhakaR evaluates the completely monotone Prabhakar function,
-constructs and simulates multivariate Prabhakar-normal models, and fits
-restricted model families with explicit likelihood bounds.
+PrabhakaR is an R package for evaluating the completely monotone
+three-parameter Mittag-Leffler (Prabhakar) function with
+**certified absolute numerical error bounds**, available through diagnostics
+for successfully evaluated values.
+Its numerical routines support direct logarithmic evaluation and configurable
+precision. The package also provides multivariate Prabhakar-normal models,
+simulation and likelihood-based estimation with explicit numerical bounds.
 
-PrabhakaR is distributed under the GNU General Public License,
-version 3 (GPL-3).
+## Key capabilities
 
-## Numerical evaluation and performance
+- Evaluate the Prabhakar function on its completely monotone domain,
+  with ordinary-scale or logarithmic results and optional error diagnostics.
+- Construct, evaluate, simulate and project multivariate Prabhakar-normal
+  distributions.
+- Compute moments, radial densities and probabilities, conditional precision
+  moments, and fractional shape diagnostics.
+- Evaluate total negative log-likelihoods and derivatives, fit individual
+  families, or search a restricted five-family model domain with
+  resumable likelihood bounds.
 
-PrabhakaR evaluates the three-parameter Mittag-Leffler (Prabhakar)
-function for nonpositive real arguments in the completely monotone
-parameter regime. It offers ordinary and direct logarithmic evaluation,
-configurable precision and explicit absolute error bounds. The related
-[MittagLeffleR](https://cran.r-project.org/package=MittagLeffleR) package,
-which implements the optimal parabolic contour method of
-[Garrappa (2015)](https://doi.org/10.1137/140971191), supports a broader
-range of arguments and classical Mittag-Leffler distribution workflows.
+## Numerical performance
 
-A comparison of PrabhakaR 0.2.1 and MittagLeffleR 0.4.1 on 154 common-domain
-inputs (16 parameter sets) gives the following results.
+PrabhakaR specializes in the completely monotone regime for nonpositive
+real arguments. A distinguishing feature is the ability to obtain a
+certified absolute error bound for each successfully evaluated value.
+The related [MittagLeffleR](https://cran.r-project.org/package=MittagLeffleR)
+package implements the optimal parabolic contour method of
+[Garrappa (2015)](https://doi.org/10.1137/140971191), whose method addresses
+numerical accuracy and computational efficiency. Its documented
+[`mlf()` interface](https://search.r-project.org/CRAN/refmans/MittagLeffleR/html/mlf.html)
+returns function values without per-value error enclosures and supports
+a broader range of arguments. MittagLeffleR also provides classical
+Mittag-Leffler distribution functions; Prabhakar-normal models are a
+distinct statistical model family.
+The comparison concerns returned error bounds, not whether other numerical
+methods have error analysis.
 
-| Measure | PrabhakaR | MittagLeffleR |
+### Accuracy
+
+A comparison of PrabhakaR 0.2.1 with MittagLeffleR 0.4.1 used 154
+common-domain inputs across 16 parameter sets and high-accuracy reference
+intervals. The separate reference driver shares some FLINT/Arb
+primitives with PrabhakaR. The following counts describe the tested grid,
+using upper bounds on observed numerical error.
+
+| Numerical criterion | PrabhakaR | MittagLeffleR |
 | --- | ---: | ---: |
-| Ordinary absolute error at most 1e-12 | 154/154 | 151/154 |
-| Positive ordinary result meeting absolute and relative error thresholds | 145/154 | 141/154 |
-| Absolute log error at most 1e-12 | 153/154 | 138/154 |
-| Faster scalar evaluations among 133 complete matched pairs | 117 | 16 |
-| Faster vector evaluations among 12 complete matched pairs | 12 | 0 |
+| Upper ordinary absolute error at most 1e-12 | 154/154 | 151/154 |
+| Positive finite ordinary results with absolute error at most 1e-12 and relative error at most 1e-8 | 145/154 | 141/154 |
+| Upper absolute log error at most 1e-12 | 153/154 | 138/154 |
+| Maximum upper ordinary absolute error among finite results | 4.92e-13 | 1.77e-7 |
+| Returned ordinary error bounds enclosing the reference interval | 154/154 | Not returned |
+| Returned log error bounds enclosing the reference interval | 153/153 returned | Not returned |
 
 ![Accuracy thresholds across 154 common-domain cases](inst/benchmarks/figures/accuracy.png)
 
-On the matched cases, the ratio of summed median evaluation times
-(MittagLeffleR/PrabhakaR) was 5.00 for scalar calls and 7.74 for fixed-shape
-vector calls. These timings describe one Linux host at common observed
-accuracy thresholds (absolute error at most 1e-12, relative error at most
-1e-8, and positive finite outputs), not an identical internal tolerance
-or universal speed comparison. Logarithmic results compare PrabhakaR's
-direct log evaluator with the logarithm of MittagLeffleR's ordinary output.
-Absolute tolerance alone does not guarantee relative accuracy; the
-higher-precision mode can incur additional computational cost.
+**Figure 1.** Accuracy criteria across the entire benchmark grid.
+Log results compare PrabhakaR's direct logarithmic evaluator with
+the logarithm of MittagLeffleR's ordinary-scale output.
+
+### Execution time
+
+| Matched timing measure | Scalar calls | Fixed-shape vectors |
+| --- | ---: | ---: |
+| Complete matched pairs | 133 | 12 |
+| PrabhakaR faster | 117 | 12 |
+| MittagLeffleR faster | 16 | 0 |
+| Ratio of sums of paired median times (MittagLeffleR/PrabhakaR) | 5.00 | 7.74 |
+| Median paired time ratio | 6.79 | 6.80 |
 
 ![Paired execution-time ratios for matched scalar and vector inputs](inst/benchmarks/figures/timing.png)
 
-See the [numerical evaluation and benchmark guide](inst/benchmarks/BENCHMARK.md)
-for figures, detailed accuracy and timing results, the operating domain,
-precision options, limitations, and reproducible data and code.
+**Figure 2.** Distribution of execution-time ratios, including cases
+favoring MittagLeffleR. Timings measure ordinary value-only calls on one
+Linux host (not diagnostic, higher-precision or statistical model
+operations), restricted to complete pairs with positive finite outputs
+meeting both common error thresholds. Of 136 eligible scalar pairs, 133 completed timing; 12 of
+16 shape vectors qualified and completed. The ratios are descriptive,
+not a universal speed guarantee or a comparison at identical internal
+tolerances.
 
-## Install the source
+Absolute tolerance does not guarantee relative accuracy. In this grid,
+four positive PrabhakaR targets rounded to zero despite meeting the
+absolute tolerance, and one direct log evaluation reached a resource limit.
+MittagLeffleR returned one negative ordinary value. Higher precision and stricter tolerances can increase
+computation. See the [benchmark guide](inst/benchmarks/BENCHMARK.md)
+for all findings, reference calculations, limitations and reproducible data.
 
-Use R 4.3 or later with Rcpp, gmp, flint 0.1.5 or later and Rmpfr 1.1-3
-or later. Compilation requires C++17 and development files for FLINT 3.1
-or later, MPFR and GMP. Windows needs the Rtools release for the installed
-R version. For nonstandard library locations set PRABHAKAR_CPPFLAGS and
-PRABHAKAR_LIBS. Compiling with fast-math can invalidate numerical guarantees.
+## Installation
 
-Run from the directory containing the source archive in a fresh session.
+Install from the public GitHub repository in R:
 
 ```r
-lib <- file.path(getwd(), "PrabhakaR-021-library")
-dir.create(lib, showWarnings = FALSE)
-.libPaths(c(lib, .libPaths()))
-install.packages("PrabhakaR_0.2.1.tar.gz", lib = lib,
-                 repos = NULL, type = "source")
-library(PrabhakaR, lib.loc = lib)
-stopifnot(as.character(getNamespaceVersion("PrabhakaR")) == "0.2.1")
+install.packages("remotes")
+remotes::install_github("rvcuenca/PrabhakaR", upgrade = "never")
+library(PrabhakaR)
 ```
 
-To reuse the installation in a later session, restore the library path
-with the first three lines before loading the package. Open
-`vignette("workflow", package = "PrabhakaR")` for a worked analysis.
-The installed `workflow.R` includes additional examples and assertions.
+PrabhakaR requires R 4.3 or later, a C++17 toolchain, and compatible
+FLINT (3.1 or later), MPFR and GMP development libraries when building
+from source. Windows users need the matching Rtools and compatible
+development libraries. See the [installation guide](inst/installation.md)
+for requirements, source-archive installation and configuration.
 
-## Start with a model
+## Quick start
 
-The entries of `mu` and the axes of `Omega` must use the same coordinate
-order. A row is one observation. In this parameterization, conditional
-covariance is `Omega / T` for a positive mixing precision with mean one.
-Marginal covariance is `E[1/T] * Omega` when finite.
+### Evaluate the Prabhakar function
+
+The evaluator accepts nonnegative `x`, representing the argument `-x`
+of the three-parameter Mittag-Leffler function. Use positive
+`alpha`, `beta` and `gamma` with `alpha <= 1` and
+`beta >= alpha * gamma`.
 
 ```r
-m <- pn_model(list(family = "student", shape = c(a = 3), mu = 0, Omega = 1))
+prabhakar_cm(c(0, 1, 5), alpha = 0.5, beta = 1, gamma = 1,
+             tol = "1e-12", diagnostics = TRUE)
+```
+
+Each successfully certified diagnostic value includes an absolute error
+bound satisfying the requested tolerance on the evaluated scale, including
+rounding to the stored result. Use `log = TRUE` for direct logarithmic
+evaluation (where tolerance applies to the log scale) or
+`precision = "mpfr"` for multiple-precision output.
+A request may fail if the numerical tolerance cannot be attained.
+
+### Construct and use a statistical model
+
+```r
+model <- pn_model(list(
+  family = "student", shape = c(a = 3),
+  mu = 0, Omega = 1
+))
+
 x <- c(-1, 0, 1, 20)
-ld <- dPN(x, m, log = TRUE, diagnostics = TRUE)
-total <- nllPN(x, m, diagnostics = TRUE)
-stopifnot(total$status == "certified",
-          abs(total$value + sum(ld$value)) <= total$abs_error +
-              sum(ld$abs_error) + 1e-13)
+dPN(x, model, log = TRUE, diagnostics = TRUE)
+
+set.seed(42)
+simulated <- rPN(100L, model)
+head(simulated)
+
+nllPN(x, model, diagnostics = TRUE)
 ```
 
-## Choose an operation
+For multivariate data, use one row per observation and align the
+coordinate labels of `mu`, `Omega` and the data.
+`Omega` is the model's scatter matrix, not necessarily the marginal
+covariance matrix. See `help("pn_model")` for the parameterization.
 
-The following 15 functions form the supported public interface.
+## Available functions
 
-| Question | Functions |
+| Task | Functions |
 | --- | --- |
-| What is the kernel value, represented law or moment domain? | `prabhakar_cm()`, `pn_model()`, `momentPN()`, `regionPN()` |
-| How do I evaluate, simulate or project a distribution? | `dPN()`, `rPN()`, `projectPN()` |
-| How far is an observation from the center, and what is the radial law? | `radiusPN()`, `dPNrad()`, `pPNrad()` |
-| What are the conditional precision moments and total likelihood? | `posteriorPN()`, `nllPN()` |
-| How do I fit one family or the restricted union, then verify a result? | `fitPN()`, `fitJointPN()`, `verifyCompletePN()` |
+| Special-function evaluation | `prabhakar_cm()` |
+| Model construction, moments and shape diagnostics | `pn_model()`, `momentPN()`, `regionPN()` |
+| Density, simulation and projection | `dPN()`, `rPN()`, `projectPN()` |
+| Radial analysis | `radiusPN()`, `dPNrad()`, `pPNrad()` |
+| Conditional precision and likelihood derivatives | `posteriorPN()`, `nllPN()` |
+| Fitting and checkpoint verification | `fitPN()`, `fitJointPN()`, `verifyCompletePN()` |
 
-Use `fitPN()` for a single family and inspect its returned list.
-A `PN_joint_fit` retains a checkpoint and can include an exact feasible
-point and a separately evaluated rounded model. The original model object
-is a `PN_model`.
+## Statistical modeling and estimation
 
-## Fit, verify and continue
+Use `fitPN()` to fit an individual model family and inspect the returned
+status. A fitted candidate need not be a proven global optimum.
 
 ```r
-goal <- "1/100"
-fit <- fitJointPN(x, epsilon = goal, steps = 1L, reprice = TRUE)
-stopifnot(isTRUE(fit$replay), fit$status != "unverified",
-          verifyCompletePN(x, fit$checkpoint, epsilon = goal))
-if (identical(fit$status, "open_gap")) {
-    fit <- fitJointPN(x, checkpoint = fit$checkpoint, steps = 2L)
-}
-stopifnot(isTRUE(fit$replay), fit$status != "unverified", fit$target == goal)
+fit_one <- fitPN(x, model)
+fit_one$status
+```
+
+Use `fitJointPN()` to search across Gaussian, Student, linked, beta and
+ordinary families within a documented restricted shape domain
+(1 to 1,000 rows and 1 to 8 variables).
+
+```r
+fit <- fitJointPN(x, epsilon = "1/100", steps = 1L)
 summary(fit)
 ```
 
-The joint fit accepts 1 to 1,000 rows and 1 to 8 variables. The five
-families are Gaussian, Student, linked, beta and ordinary. See
-`help("fitJointPN")` for the closed shape ranges. Location and positive
-definite scatter remain free. The unrestricted unified likelihood can be
-unbounded. Joint results apply only to this restricted problem.
+Here `epsilon` requests a bound of 0.01 on the total negative
+log-likelihood gap. A finite search may end with an open gap:
+successful checkpoint replay does not by itself establish global
+optimality or the requested gap. An objective bound is not a
+parameter-uncertainty bound. The unrestricted unified likelihood may
+be unbounded. Search budgets do not guarantee elapsed time.
+Keep checkpoints private because they contain the observations.
 
-| Quantity | Meaning |
-| --- | --- |
-| `tol` | Absolute numerical error requested for the indicated quantity and scale. Inspect the diagnostic status or error bound. |
-| `epsilon` | Target gap in total negative log-likelihood. Use positive decimal or fraction text in `fitJointPN()`. On continuation, omitting the target preserves the stored fraction. |
-| `steps` | Budget for a batch. Even zero can run initialization. For replay without a batch, use `inspect = TRUE` with a checkpoint. Time options do not cap the full search. |
-| `replay` | Reproduction of the recorded history. An open result can replay successfully. Use only trusted records. |
-| `global_value_certified` | A finite candidate meets the requested objective gap. A rounded model needs its own `rounded$target_proved` result. |
-| `global_optimality_certified` | A separate proof of exact optimality. An exact Gaussian solution can still have an open numerical enclosure. |
+See the [joint-fitting guide](inst/joint-fit.md) and
+`help("fitJointPN")` for interpreting results, verifying and
+resuming searches.
 
-An unverified report supports no numerical claim. Unbounded likelihood has
-no finite maximizer. For critical data, attainment may remain undecided.
-A small objective gap provides no bound on parameter error. Preserve the
-exact point and keep checkpoints private because they contain observations.
-See `system.file("joint-fit.md", package = "PrabhakaR")` for deferred replay.
+## Documentation and resources
 
-## Further reading
+- Worked example: `vignette("workflow", package = "PrabhakaR")`.
+- [Installation guide](inst/installation.md): dependencies,
+  source installation and reproducibility.
+- [Numerical diagnostics](inst/numerical-diagnostics.md): model parameterization,
+  interpreting error bounds and consistency checks.
+- [Benchmark guide](inst/benchmarks/BENCHMARK.md): detailed results and
+  reproducible comparison scripts.
+- [Joint-fitting guide](inst/joint-fit.md): likelihood bounds and checkpoints.
+- [Migration guide](inst/migration.md) and [release history](NEWS.md):
+  compatibility and version changes.
 
-- [Numerical evaluation and benchmark guide](inst/benchmarks/BENCHMARK.md):
-  comparative performance, accuracy, limitations, and reproducible results.
-- [Joint-fitting guide](inst/joint-fit.md): saving, verifying, and resuming
-  a likelihood search.
-- [Migration guide](inst/migration.md): compatibility with existing analyses.
-- [Release history](NEWS.md): changes across package releases.
-- [Licensing details](inst/licensing.md): license and incorporated components.
+## References and citation
 
-For numerical conventions and per-function diagnostic results, consult
-`help("PrabhakaR")`, `help("momentPN")`, and the help pages for the
-specific operations used in an analysis.
+- Garrappa, R. (2015). Numerical evaluation of two and three parameter
+  Mittag-Leffler functions. *SIAM Journal on Numerical Analysis, 53*(3),
+  1350–1369. [DOI](https://doi.org/10.1137/140971191).
+- Gill, G., & Straka, P. (2018). *MittagLeffleR: Using the Mittag-Leffler
+  distributions in R*. [DOI](https://doi.org/10.6084/m9.figshare.6235898.v1).
+- Giusti, A., et al. (2020). A practical guide to Prabhakar fractional
+  calculus. *Fractional Calculus and Applied Analysis, 23*(1), 9–54.
+  [DOI](https://doi.org/10.1515/fca-2020-0002).
+- Cuenca, R. R., Patungan, W. R., & Ragas, R. (2026). Complete monotonicity
+  of the Srivastava-Tomovski function and its Laplace-Wright realization:
+  Necessary and sufficient conditions. Preprint.
+  [arXiv:2608.08198](https://doi.org/10.48550/arXiv.2608.08198).
+
+To cite PrabhakaR itself, use `citation("PrabhakaR")` in R.
+
+## License
+
+PrabhakaR is distributed under the GNU General Public License, version 3
+(GPL-3). See [licensing details](inst/licensing.md).
