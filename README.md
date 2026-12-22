@@ -229,7 +229,36 @@ filled.contour(g, g, z, asp = 1,
 entries and off-diagonal scatter 0.6. The color key displays density,
 not probability.
 
-Both figures use only PrabhakaR and base R graphics. The
+### Three-dimensional density surface
+
+Using the same grid `g` and density matrix `z` from the preceding
+bivariate example, display the density as a three-dimensional surface.
+The facet colors follow density height.
+
+```r
+# Reuse g and z from the preceding bivariate density example.
+facet_height <- (z[-1, -1] + z[-1, -ncol(z)] +
+                 z[-nrow(z), -1] + z[-nrow(z), -ncol(z)]) / 4
+palette <- hcl.colors(64, "YlGnBu")
+facet_col <- palette[1L + floor(63 * facet_height / max(z))]
+
+p <- persp(g, g, z, theta = -35, phi = 30, expand = 0.7,
+           zlim = c(0, 1.05 * max(z)), col = facet_col,
+           border = NA, shade = 0.12, ticktype = "detailed",
+           nticks = 5, cex.axis = 0.85, xlab = "", ylab = "", zlab = "",
+           main = "Bivariate Prabhakar-normal density")
+text(trans3d(0, -5.6, 0, p), expression(x[1]), xpd = NA)
+text(trans3d(-5.6, 0, 0, p), expression(x[2]), xpd = NA)
+text(trans3d(-5.5, 4.8, max(z) / 2, p), "Density", pos = 2, xpd = NA)
+```
+
+![Three-dimensional surface of the bivariate ordinary Prabhakar-normal density](inst/figures/pn-density-surface.png)
+
+**Figure 5.** Three-dimensional view of the same bivariate density as
+Figure 4. Surface height represents the joint probability density at
+each coordinate pair.
+
+All three figures use only PrabhakaR and base R graphics. The
 [figure-generation script](inst/examples/density-plots.R) saves the plots
 as PNG files when run from the repository root.
 
