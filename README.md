@@ -8,6 +8,22 @@ The license covers the incorporated PrabhakarCM, PNcontract and PNrecover
 code and calibration data. Separately installed dependencies retain their
 own licenses. In R, run `RShowDoc("GPL-3")` to read the license.
 
+## Comparison with MittagLeffleR
+
+Both packages evaluate the three-parameter Mittag-Leffler (Prabhakar)
+function. PrabhakaR specializes in the completely monotone negative-axis
+domain, provides requested absolute error tolerances and diagnostic
+bounds, and also supports direct log-scale evaluation and multivariate
+Prabhakar-normal models. MittagLeffleR supports other arguments and
+classical Mittag-Leffler distribution workflows.
+
+A reproducible same-domain comparison using a separate reference driver
+(with some shared FLINT primitives) is available in
+[the benchmark report](inst/benchmarks/BENCHMARK.md). It documents the
+accuracy and execution-time trade-offs, including unresolved calculations,
+underflow, unmatched cases and the limits of the timing comparison.
+It does not establish uniform performance superiority.
+
 ## Install the source
 
 Use R 4.3 or later with Rcpp, gmp, flint 0.1.5 or later and Rmpfr 1.1-3

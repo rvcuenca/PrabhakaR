@@ -1,0 +1,63 @@
+Case count: 154 
+
+pn
+
+                  ok zero_positive_target 
+                 150                    4 
+
+encloses_reference 
+               154 
+Absolute threshold met: 154 of 154 
+Positive-target linear accuracy tier: 145 
+Median/max observed absolute upper errors among finite results: 3.453502e-18 4.922749e-13 
+
+mlf
+
+negative       ok 
+       1      153 
+
+not_applicable 
+           154 
+Absolute threshold met: 151 of 154 
+Positive-target linear accuracy tier: 141 
+Median/max observed absolute upper errors among finite results: 1.533546e-17 1.765798e-07 
+
+pn_log
+
+error    ok 
+    1   153 
+
+encloses_reference     not_applicable 
+               153                  1 
+Absolute threshold met: 153 of 154 
+Positive-target linear accuracy tier: 0 
+Median/max observed absolute upper errors among finite results: 1.07469e-16 7.332467e-13 
+
+mlf_log
+
+error    ok 
+    1   153 
+
+not_applicable 
+           154 
+Absolute threshold met: 138 of 154 
+Positive-target linear accuracy tier: 0 
+Median/max observed absolute upper errors among finite results: 1.862454e-15 999950.2 
+
+MPFR checks
+, , bound_tol = TRUE
+
+      coverage
+status encloses_reference
+    ok                 12
+
+
+scalar: attempted 136, complete pairs 133, faster PN 117, faster ML 16, tie 0
+Sum of paired medians ratio (ML/PN): 5.000905 
+Median paired ratio and range: 6.785486 0.4901417 25.57073 
+Excluded incomplete timing pairs: c148, c149, c150 
+
+vector: attempted 12, complete pairs 12, faster PN 12, faster ML 0, tie 0
+Sum of paired medians ratio (ML/PN): 7.74193 
+Median paired ratio and range: 6.803318 4.048138 30.86865 
+Excluded incomplete timing pairs:  

@@ -5,16 +5,28 @@ Title: Numerical Evaluation of the Prabhakar Function and
 Version: 0.2.1
 Authors@R: person("Rey R.", "Cuenca", role = c("aut", "cre"),
     email = "rey.cuenca@g.msuiit.edu.ph")
-Description: Evaluates the three-parameter Prabhakar function on its
-    completely monotone domain and computes multivariate Prabhakar-normal
-    densities with numerical error bounds. Supports simulation, projection,
-    radial probabilities, power moments, conditional precision moments and
-    fractional shape diagnostics. Computes the negative log-likelihood and
-    its derivatives. Fits individual families and provides a resumable
-    search across five families with restricted shapes, explicit likelihood
-    bounds and checkpoint verification. For background on the function,
-    see Giusti et al. (2020) <doi:10.1515/fca-2020-0002>. For the complete
-    monotonicity criterion, see Cuenca et al. (2026)
+Description: Evaluates the three-parameter Mittag-Leffler (Prabhakar)
+    function on its completely monotone domain, including zero, with
+    absolute error tolerances, numerical error bounds, direct logarithmic
+    evaluation and configurable precision. Related numerical work includes
+    the optimal parabolic contour method of Garrappa (2015)
+    <doi:10.1137/140971191> and its implementation in 'MittagLeffleR';
+    see Gill and Straka (2018) <doi:10.6084/m9.figshare.6235898.v1>.
+    Unlike mlf() in 'MittagLeffleR', the evaluator is restricted to the
+    completely monotone negative-axis regime. In a shared-domain benchmark,
+    most paired ordinary-scale evaluations meeting common absolute and
+    relative accuracy thresholds are faster than mlf(), although some
+    are slower. Error bounds are absolute, not relative; error control
+    can incur extra computation and resource limits can prevent attainment
+    of the requested tolerance. Provides multivariate
+    Prabhakar-normal densities with numerical error bounds, simulation,
+    projection, radial probabilities, power moments, conditional precision
+    moments and fractional shape diagnostics. Computes the negative
+    log-likelihood and its derivatives, fits individual families and
+    supports resumable search across five families with restricted shapes,
+    explicit likelihood bounds and checkpoint verification. For mathematical
+    background and complete monotonicity, see Giusti et al. (2020)
+    <doi:10.1515/fca-2020-0002> and Cuenca et al. (2026)
     <doi:10.48550/arXiv.2608.08198>.
 License: GPL-3
 Encoding: UTF-8
