@@ -657,7 +657,10 @@ bool ray_tail(Input& in, int p, int w) {
             if(reused) arb_set(a,reused->broad_factor);
             else {
                 arb_set_ui(a,7); arb_div_ui(a,a,6,w);
-                // Integrated binomial remainder, see inst/fit-global/ray-remainder.md.
+                // Euler transformation of the normalized binomial remainder:
+                // (1+z)^(-g) m integral_0^1 t^(m-1) (1+t*z)^(g-1) dt.
+                // Here sqrt(3)/2 <= |1+t*z| <= max(1,|1+z|), so the
+                // modulus is at most (2/sqrt(3))^max(g,1).
                 arb_max(b,in.gg,one,w); arb_pow(a,a,b,w);
                 if(generated) arb_set(generated->broad_factor,a);
             }

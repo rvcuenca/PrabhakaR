@@ -1,3 +1,15 @@
+# PrabhakaR 0.2.2.9001
+
+* The portable `prabhakar_cm()` evaluator now uses the exact log identity
+  at the origin and on the exponential line when the ordinary value
+  would underflow. For example, `prabhakar_cm(5000, 1, 1, 1, log = TRUE,
+  precision = "auto")` returns -5000. The requested error tolerance and
+  precision limits still apply.
+* The evaluator now checks the magnitude of an Arb radius before
+  converting it to an exact rational, even when conversion to double
+  would mask an extreme exponent. This prevents excessive allocations
+  and low-level conversion errors.
+
 # PrabhakaR 0.2.2
 
 * If the native evaluator declines an eligible batch, `dPN()` now

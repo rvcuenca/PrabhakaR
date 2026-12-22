@@ -1,5 +1,5 @@
 // Point evaluations only. Assumes a validated CM shape, x > 10^9,
-// and excludes alpha=1, delta=0. See inst/validation/large-ray.md.
+// and excludes alpha=1, delta=0. See also R/engine-large-ray.R.
 bool stored_density_log(Input& in, const DensityNorm& norm, const A& log_f, slong p);
 
 // For t<=0 reduce to the nearest integer *before* rounding. Reflection
