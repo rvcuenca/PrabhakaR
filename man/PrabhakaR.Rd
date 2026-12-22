@@ -141,6 +141,20 @@ boundary-valued statistical inputs, require active coordinates.
 No snapping or nearest-law substitution is performed. The inverse is
 a numerical approximation. Error bounds refer only to the represented law.
 
+\strong{Mixed batches.} When the native density calculation declines a
+non-Gaussian batch of multiple observations, finite observations
+with the same exact squared radius share one calculation.
+The evaluator first tries that radius alone in the
+native density engine. A decline leaves the portable density calculation
+available. This applies on both scales, at the original tolerance.
+A native retry in the same method does not generate an alternate-method
+receipt. For the ordinary and beta families, a further parabolic
+contour is available when \eqn{512 < b + \alpha d/2 \le 2048} and
+\eqn{a + d/2 \le 16}. Its vertex is the shifted second index.
+The bound covers \eqn{0 < \alpha \le 1}, including the beta endpoint.
+Every successful result must pass the requested error test.
+This does not guarantee success for all inputs.
+
 \strong{Log-density recovery.} With \code{log=TRUE}, the density
 kernel may exhaust the dyadic rational exponent budget or the row
 likelihood route may fail its radial enclosure. Only these two

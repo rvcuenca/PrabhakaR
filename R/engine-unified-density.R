@@ -11,7 +11,8 @@
                                 log = log, tol = tol, diagnostics = diagnostics, control = control))
   # The native geometry engine has bounded batch dimensions. The portable
   # evaluator also handles larger batches and caller-selected controls.
-  if (is.null(control) && ncol(points) <= 64L && nrow(points) <= 1000000L) {
+  native <- is.null(control) && ncol(points) <= 64L && nrow(points) <= 1000000L
+  if (native) {
     result <- .pnd_native_density(points, location, scatter, shape, tol, log, diagnostics)
     if (!is.null(result)) {
       if (!diagnostics) return(result)
@@ -19,15 +20,15 @@
     }
   }
   evaluate_density_portable(points, location, scatter, NULL, NULL, NULL,
-                            tol, log, diagnostics, control, unified = shape, recover = recover)
+                            tol, log, diagnostics, control, unified = shape, recover = recover,
+                            replay_native = native && nrow(points) > 1L)
 }
 
 # Only two identified arithmetic refusals can transfer to the other route.
 # Each attempt evaluates exactly one finite row at the original tolerance.
 # The called route has recovery disabled, so neither retries nor error
 # conversions can cycle. All other errors, time limits and interrupts escape.
-.pnd_recover_log <- function(failure, requested, i, points, location, scatter, law, tol,
-                             replay = FALSE) {
+.pnd_recover_log <- function(failure, requested, i, points, location, scatter, law, tol) {
   primary <- requested == "density"
   expected <- if (primary) "Prabhakar kernel DYADIC_RATIONAL_EXPONENT_BUDGET" else
     "radial enclosure unsuccessful at observation 1"
@@ -37,13 +38,6 @@
     pcm_abort(failure$status, failure$reason, i, failure)
   }
   row <- points[i, , drop = FALSE]
-  # The native batch returns NULL if even one row needs the portable engine.
-  # Before leaving the requested route, try this qualifying radius alone.
-  # NULL means it too needs portable arithmetic, which has already refused.
-  if (primary && replay) {
-    single <- .pnd_native_density(row, location, scatter, law, tol, TRUE, TRUE)
-    if (!is.null(single)) return(single)
-  }
   alt <- tryCatch({
     if (primary)
       .pnd_row_log(row, location, scatter, law, tol, TRUE, NULL)

@@ -3,11 +3,23 @@ options(warn=2)
 make_law <- function(a, alpha, delta) {
     list(mu=0, Omega=1, family="ordinary", shape=c(a=a,alpha=alpha,delta=delta))
 }
-large <- make_law(2,.75,1000)
+# The old primary case (a=2) now certifies directly. Keep testing
+# actual transfers at a=19, outside the new gamma <= 16 contour.
+direct <- make_law(2,.75,1000)
+large <- make_law(19,.75,1000)
 tail_model <- make_law(19,.5,.5)
 Q <- gmp::as.bigq
 set.seed(917)
 before <- .Random.seed
+dx <- c(a=0,b=1,c=Inf,b=-1,e=0)
+dz <- dPN(dx,direct,log=TRUE,diagnostics=TRUE)
+dr <- dPN(dx[c(2L,4L)],direct,log=TRUE,method="row_nll",diagnostics=TRUE)
+stopifnot(is.null(attr(dz,"fallback")), is.null(attr(dr,"fallback")),
+          identical(dz$label,names(dx)),identical(attr(dz,"model"),pn_model(direct)),
+          all(Q(dz$abs_error)>=0),all(Q(dz$abs_error)<=Q("1/1000000000000")),
+          dz$value[3]==-Inf,dz$abs_error[3]==0,
+          identical(unname(dPN(dx,direct,log=TRUE)),dz$value),
+          all(abs(Q(dz$value[c(2L,4L)])-Q(dr$value))<=Q(dz$abs_error[c(2L,4L)])+Q(dr$abs_error)))
 for (method in c("density","row_nll")) {
     primary <- method=="density"
     m <- if (primary) large else tail_model
@@ -51,21 +63,23 @@ for (method in c("density","row_nll")) {
 }
 # An inadequate second interval must not be returned. Retain the original
 # position and both reasons when the alternate route refuses as well.
-e <- tryCatch(dPN(c(Inf,1),large,log=TRUE,tol="1e-80"),error=identity)
-stopifnot(inherits(e,"prabhakar_error"), e$index==2L,
-          e$detail$primary$status=="RESOURCE_EXHAUSTED",
-          e$detail$alternate$status=="REPRESENTATION_LIMIT")
+for (law in list(direct,large)) {
+    e <- tryCatch(dPN(c(Inf,1),law,log=TRUE,tol="1e-80"),error=identity)
+    stopifnot(inherits(e,"prabhakar_error"), e$index==2L,
+              e$detail$primary$status=="RESOURCE_EXHAUSTED",
+              e$detail$alternate$status=="REPRESENTATION_LIMIT")
+}
 invalid <- tryCatch(dPN(c(1,Inf),tail_model,log=TRUE,method="row_nll"),error=identity)
 stopifnot(inherits(invalid,"error"),invalid$status=="INVALID_INPUT",
           identical(before,.Random.seed))
 # Decimal leading zeros do not use the 180 significant digits. Rational
 # components have a separate encoding cap. Keep both routes consistent.
 padded <- paste0(strrep("0",180L),"1")
-for (method in c("density","row_nll")) {
-    stopifnot(identical(dPN(1,large,log=TRUE,method=method,tol=padded),
-                        dPN(1,large,log=TRUE,method=method,tol="1")))
+for (law in list(direct,large)) for (method in c("density","row_nll")) {
+    stopifnot(identical(dPN(1,law,log=TRUE,method=method,tol=padded),
+                        dPN(1,law,log=TRUE,method=method,tol="1")))
     for (token in c("1e-4097",paste0(padded,"/1"))) {
-        err <- tryCatch(dPN(1,large,log=TRUE,method=method,tol=token),error=identity)
+        err <- tryCatch(dPN(1,law,log=TRUE,method=method,tol=token),error=identity)
         stopifnot(inherits(err,"prabhakar_error"),err$status=="RESOURCE_EXHAUSTED")
     }
 }

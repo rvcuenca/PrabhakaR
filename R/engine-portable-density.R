@@ -169,7 +169,7 @@ pcm_pnd_row <- function(u, shape, get_norm, eps_abs, eps_log, lim, precisions, c
 
 evaluate_density_portable <- function(points, location, scatter, alpha, beta, gamma,
                                       tol, log, diagnostics, control, unified = NULL,
-                                      recover = FALSE) {
+                                      recover = FALSE, replay_native = FALSE) {
   recover <- recover && log && !is.null(unified) && is.null(control)
   limits <- check_controls(control)
   deadline <- proc.time()[["elapsed"]] + limits$max_seconds
@@ -235,12 +235,22 @@ evaluate_density_portable <- function(points, location, scatter, alpha, beta, ga
       pcm_pnd_row(radial$u[i], shape, get_norm, tolerance, if (log) tolerance,
                   limits, precisions, check, index[i])
     }
-    rows <- if (!recover) lapply(first, evaluate_row) else
-      lapply(first, function(i) {
-        tryCatch(evaluate_row(i), prabhakar_error = function(e)
-          .pnd_recover_log(e, "density", index[i], points, location, scatter, unified, tol,
-                           replay = nrow(points) > 1L && nrow(points) <= 1000000L && d <= 64L))
-      })
+    rows <- lapply(first, function(i) {
+      # A native batch miss says nothing about its other radii. Recover
+      # each distinct radius in the requested density engine first, on
+      # either scale. Request the complete pair even for value-only calls.
+      # Native errors are not a signal to switch methods.
+      if (replay_native) {
+        if (!check()) pcm_abort("RESOURCE_EXHAUSTED", "soft elapsed time limit", index[i])
+        row <- points[index[i], , drop = FALSE]
+        one <- .pnd_native_density(row, location, scatter, unified, tol, log, TRUE)
+        if (!check()) pcm_abort("RESOURCE_EXHAUSTED", "soft elapsed time limit", index[i])
+        if (!is.null(one)) return(one)
+      }
+      if (!recover) return(evaluate_row(i))
+      tryCatch(evaluate_row(i), prabhakar_error = function(e)
+        .pnd_recover_log(e, "density", index[i], points, location, scatter, unified, tol))
+    })
     positions <- match(keys, keys[first])
     value[index] <- vapply(rows, `[[`, numeric(1L), "value")[positions]
     if (diagnostics) error[index] <- vapply(rows, `[[`, numeric(1L), "abs_error")[positions]
