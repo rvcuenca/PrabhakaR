@@ -8,21 +8,45 @@ The license covers the incorporated PrabhakarCM, PNcontract and PNrecover
 code and calibration data. Separately installed dependencies retain their
 own licenses. In R, run `RShowDoc("GPL-3")` to read the license.
 
-## Comparison with MittagLeffleR
+## Numerical evaluation and performance
 
-Both packages evaluate the three-parameter Mittag-Leffler (Prabhakar)
-function. PrabhakaR specializes in the completely monotone negative-axis
-domain, provides requested absolute error tolerances and diagnostic
-bounds, and also supports direct log-scale evaluation and multivariate
-Prabhakar-normal models. MittagLeffleR supports other arguments and
-classical Mittag-Leffler distribution workflows.
+PrabhakaR evaluates the three-parameter Mittag-Leffler (Prabhakar)
+function for nonpositive real arguments in the completely monotone
+parameter regime. It offers ordinary and direct logarithmic evaluation,
+configurable precision and explicit absolute error bounds. The related
+[MittagLeffleR](https://cran.r-project.org/package=MittagLeffleR) package,
+which implements the optimal parabolic contour method of
+[Garrappa (2015)](https://doi.org/10.1137/140971191), supports a broader
+range of arguments and classical Mittag-Leffler distribution workflows.
 
-A reproducible same-domain comparison using a separate reference driver
-(with some shared FLINT primitives) is available in
-[the benchmark report](inst/benchmarks/BENCHMARK.md). It documents the
-accuracy and execution-time trade-offs, including unresolved calculations,
-underflow, unmatched cases and the limits of the timing comparison.
-It does not establish uniform performance superiority.
+A comparison of PrabhakaR 0.2.1 and MittagLeffleR 0.4.1 on 154 common-domain
+inputs (16 parameter sets) gives the following results.
+
+| Measure | PrabhakaR | MittagLeffleR |
+| --- | ---: | ---: |
+| Ordinary absolute error at most 1e-12 | 154/154 | 151/154 |
+| Positive ordinary result meeting absolute and relative error thresholds | 145/154 | 141/154 |
+| Absolute log error at most 1e-12 | 153/154 | 138/154 |
+| Faster scalar evaluations among 133 complete matched pairs | 117 | 16 |
+| Faster vector evaluations among 12 complete matched pairs | 12 | 0 |
+
+![Accuracy thresholds across 154 common-domain cases](inst/benchmarks/figures/accuracy.png)
+
+On the matched cases, the ratio of summed median evaluation times
+(MittagLeffleR/PrabhakaR) was 5.00 for scalar calls and 7.74 for fixed-shape
+vector calls. These timings describe one Linux host at common observed
+accuracy thresholds (absolute error at most 1e-12, relative error at most
+1e-8, and positive finite outputs), not an identical internal tolerance
+or universal speed comparison. Logarithmic results compare PrabhakaR's
+direct log evaluator with the logarithm of MittagLeffleR's ordinary output.
+Absolute tolerance alone does not guarantee relative accuracy; the
+higher-precision mode can incur additional computational cost.
+
+![Paired execution-time ratios for matched scalar and vector inputs](inst/benchmarks/figures/timing.png)
+
+See the [numerical evaluation and benchmark guide](inst/benchmarks/BENCHMARK.md)
+for figures, detailed accuracy and timing results, the operating domain,
+precision options, limitations, and reproducible data and code.
 
 ## Install the source
 
