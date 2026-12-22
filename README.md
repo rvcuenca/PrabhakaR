@@ -1,12 +1,11 @@
 # PrabhakaR 0.2.1
 
-This package evaluates the completely monotone Prabhakar
-function, constructs and simulates multivariate Prabhakar-normal models,
-and fits a restricted family with explicit likelihood bounds. This release
-is licensed under the GNU General Public License, version 3 (GPL-3).
-The license covers the incorporated PrabhakarCM, PNcontract and PNrecover
-code and calibration data. Separately installed dependencies retain their
-own licenses. In R, run `RShowDoc("GPL-3")` to read the license.
+PrabhakaR evaluates the completely monotone Prabhakar function,
+constructs and simulates multivariate Prabhakar-normal models, and fits
+restricted model families with explicit likelihood bounds.
+
+PrabhakaR is distributed under the GNU General Public License,
+version 3 (GPL-3).
 
 ## Numerical evaluation and performance
 
@@ -150,6 +149,7 @@ See `system.file("joint-fit.md", package = "PrabhakaR")` for deferred replay.
   a likelihood search.
 - [Migration guide](inst/migration.md): compatibility with existing analyses.
 - [Release history](NEWS.md): changes across package releases.
+- [Licensing details](inst/licensing.md): license and incorporated components.
 
 For numerical conventions and per-function diagnostic results, consult
 `help("PrabhakaR")`, `help("momentPN")`, and the help pages for the
