@@ -697,6 +697,11 @@ pcm_propose_steps <- function(env, max_nodes) {
   # exact rational and independently reverified by pcm_plan_upper().
   fixed <- c("1/16","1/8","1/4","1/2","1","2")
   vals <- tryCatch({
+    # These are exact positive rational bounds. If conversion would
+    # overflow, use the existing fixed proposals without converting.
+    ceiling_q <- flint::fmpq(.Machine$double.xmax)
+    if (pcm_lt(ceiling_q, env$Ap) || pcm_lt(ceiling_q, env$Am) ||
+        pcm_lt(ceiling_q, env$C)) return(fixed)
     A <- as.numeric(env$Ap); B <- as.numeric(env$Am)
     C <- as.numeric(env$C)
     dp <- as.numeric(env$dplus); dm <- as.numeric(env$dminus)

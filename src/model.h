@@ -275,6 +275,46 @@ double coordinate(SEXP x, R_xlen_t i) {
 bool density_tail(Input& in, const DensityNorm& norm, const Geometry& geometry,
                   Clock::time_point deadline);
 
+// A further proposal for the large-beta ordinary and beta densities. Near the
+// Gamma saddle mu = beta, the gamma-scale kernel need not be recovered by
+// cancellation on a contour far to its left. The full nonfixed contour
+// error and the requested scale certification remain mandatory. See
+// inst/density-batch.md.
+bool density_saddle(Input& in, Clock::time_point deadline, ContourCache& local) {
+    if (fmpq_cmp_ui(in.b,512)<=0 || fmpq_cmp_ui(in.b,2048)>0 ||
+        fmpq_cmp_ui(in.g,16)>0 ||
+        Clock::now()>=deadline) return false;
+    // The half-angle bound in inst/density-batch.md holds through
+    // alpha=1. Its polynomial exponent is strictly negative in this
+    // box, so the nonfixed contour_error() already uses the right q.
+    if (fmpq_sgn(in.a)<=0 || fmpq_cmp_ui(in.a,1)>0) return false;
+    constexpr int bits=160;
+    in.balls(bits);
+    Mesh mesh;
+    mesh.n=256;
+    mesh.N=112;
+    fmpq_set(mesh.mu,in.b);
+    fmpq_set_si(mesh.h,1,256);
+    fmpq_set_si(mesh.dp,1,16);
+    fmpq_set_si(mesh.dm,1,16);
+    A budget;
+    if (in.log) {
+        // Work screen only. The central kernel mass fixes a scale which
+        // is independent of the volume of the scatter ellipsoid. Only
+        // certify() and the final endpoint test can accept the result.
+        A mass;
+        arb_rgamma(mass,in.bb,bits);
+        arb_set_fmpq(budget,in.leps,bits);
+        arb_mul(budget,budget,mass,bits);
+        arb_mul_2exp_si(budget,budget,-4);
+    } else {
+        arb_set_fmpq(budget,in.eps,bits);
+        arb_mul_2exp_si(budget,budget,-2);
+    }
+    if (!arb_is_positive(budget) || !arb_is_finite(budget)) return false;
+    return try_mesh(in,bits,bits,mesh,budget,deadline,&local);
+}
+
 SEXP density_impl(SEXP x, SEXP a, SEXP b, SEXP g, SEXP mu, SEXP scatter, SEXP eps,
                   SEXP leps, OutputMode mask, const Fit2RadiusDesign* design = nullptr,
                   const MixShape* reduced = nullptr, const Q* radius_scale = nullptr,
@@ -339,6 +379,9 @@ SEXP density_impl(SEXP x, SEXP a, SEXP b, SEXP g, SEXP mu, SEXP scatter, SEXP ep
         gaussian_output = std::make_unique<GaussianOutput>(in.log ? in.leps : norm.eps, in.log);
     A log_value, argument;
     RadiusCache cache_by_radius;
+    // The new mesh depends on beta, which is not part of the shared
+    // mesh key. Never reuse its nodes across shapes or calls.
+    ContourCache saddle_cache;
     auto& cache=mesh_cache();
     for(int i=0;i<layout.n;++i) {
         if(Clock::now()>=deadline) return R_NilValue;
@@ -382,6 +425,8 @@ SEXP density_impl(SEXP x, SEXP a, SEXP b, SEXP g, SEXP mu, SEXP scatter, SEXP ep
             norm_ready && ((batch && batch->evaluate_row(in)) || evaluate(in,deadline,&cache));
         if(!ok && !gaussian && !at_center && fmpq_cmp_ui(in.x,16)>=0)
             ok=density_tail(in,norm,geometry,deadline);
+        if(!ok && reduced && !design && norm_ready && !at_center)
+            ok=density_saddle(in,deadline,saddle_cache);
         if(!ok) return R_NilValue;
         if (use_cache) cache_by_radius.remember(in);
         out.put(i,in.result);

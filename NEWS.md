@@ -1,3 +1,25 @@
+# PrabhakaR 0.2.1.9002 (development)
+
+* Extend the large-index contour in `dPN()` to ordinary models with
+  alpha above one half and to the beta endpoint. For example, both
+  density and log density now succeed at 3.5 with zero location,
+  unit scatter, a = 3, alpha = 5/8, b = 750 and tolerance 1e-9.
+  The [numerical note](inst/density-batch.md) gives the parameter
+  limits, error bounds and regression checks.
+* Some log densities now succeed directly. The diagnostic `fallback`
+  attribute records only actual transfers to another method.
+
+# PrabhakaR 0.2.1.9001 (development)
+
+* Keep native density certification available for individual radii
+  after a mixed batch declines. This applies to both scales and to
+  the optional log-density calculation in rPN().
+* Add a checked parabolic contour for an ordinary-family regime with
+  a large shifted second index. Keep the error checks and the narrow
+  rules for switching log-density methods.
+* Avoid overflowing an auxiliary double conversion when choosing
+  portable quadrature proposals. Keep all certificate arithmetic.
+
 # PrabhakaR 0.2.1
 
 * License the corrected package, including the incorporated code and

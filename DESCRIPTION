@@ -2,7 +2,7 @@ Package: PrabhakaR
 Type: Package
 Title: Numerical Evaluation of the Prabhakar Function and
         Prabhakar-Normal Models
-Version: 0.2.1
+Version: 0.2.1.9002
 Authors@R: person("Rey R.", "Cuenca", role = c("aut", "cre"),
     email = "rey.cuenca@g.msuiit.edu.ph")
 Description: Evaluates the three-parameter Mittag-Leffler (Prabhakar)
@@ -36,7 +36,6 @@ Imports: gmp, Rcpp, flint (>= 0.1.5), Rmpfr (>= 1.1-3), methods, stats,
 LinkingTo: Rcpp
 SystemRequirements: C++17, FLINT (>= 3.1.0), MPFR, GMP
 NeedsCompilation: yes
-Packaged: 2026-12-18 10:05:11 UTC; agent
 Author: Rey R. Cuenca [aut, cre]
 Maintainer: Rey R. Cuenca <rey.cuenca@g.msuiit.edu.ph>
 URL: https://github.com/rvcuenca/PrabhakaR
