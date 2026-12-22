@@ -1,24 +1,27 @@
-# PrabhakaR 0.2.1.9002 (development)
+# PrabhakaR 0.2.2
 
-* Extend the large-index contour in `dPN()` to ordinary models with
-  alpha above one half and to the beta endpoint. For example, both
-  density and log density now succeed at 3.5 with zero location,
-  unit scatter, a = 3, alpha = 5/8, b = 750 and tolerance 1e-9.
-  The [numerical note](inst/density-batch.md) gives the parameter
-  limits, error bounds and regression checks.
-* Some log densities now succeed directly. The diagnostic `fallback`
-  attribute records only actual transfers to another method.
-
-# PrabhakaR 0.2.1.9001 (development)
-
-* Keep native density certification available for individual radii
-  after a mixed batch declines. This applies to both scales and to
-  the optional log-density calculation in rPN().
-* Add a checked parabolic contour for an ordinary-family regime with
-  a large shifted second index. Keep the error checks and the narrow
-  rules for switching log-density methods.
-* Avoid overflowing an auxiliary double conversion when choosing
-  portable quadrature proposals. Keep all certificate arithmetic.
+* If the native evaluator declines an eligible batch, `dPN()` now
+  retries each distinct finite squared radius in the native evaluator
+  before using the portable calculation for that radius. This applies
+  to densities, log densities and optional log-density scoring in `rPN()`.
+* A new parabolic contour handles additional ordinary and beta models
+  with large shifted second indices. For example, with zero location,
+  unit scatter, `a = 3`, `alpha = 5/8` and `b = 750`, both scales now
+  succeed at `x = 3.5` with `tol = "1e-9"`. The source file
+  `inst/density-batch.md` describes the parameter limits, error bounds
+  and regression checks. To locate the installed note in R, use
+  `system.file("density-batch.md", package = "PrabhakaR")`.
+* For log densities, the `fallback` attribute in `dPN()` diagnostics
+  records only changes of method. A retry within the same method
+  leaves no fallback record for that observation.
+* If any of the three bounds used to propose quadrature steps exceeds
+  the largest finite double, the portable evaluator uses fixed step
+  proposals without converting those bounds to double precision.
+  The accuracy checks are unchanged.
+* The README illustrates how shape parameters affect univariate and
+  bivariate densities and explains the scope of certified error bounds.
+  The benchmark tables report results for PrabhakaR 0.2.1.
+  The 15 exported functions and 18 registered S3 methods are unchanged.
 
 # PrabhakaR 0.2.1
 

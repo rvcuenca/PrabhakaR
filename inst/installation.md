@@ -29,9 +29,10 @@ remotes::install_github("rvcuenca/PrabhakaR", upgrade = "never")
 library(PrabhakaR)
 ```
 
-This builds the source package. It is not a binary installation.
-The upgrade option avoids unnecessary changes to installed dependencies;
-install any missing or insufficiently recent required versions first.
+This builds the current `main` branch from source. Its version can differ
+from the 0.2.2 source archive described below.
+With `upgrade = "never"`, `remotes` skips optional dependency upgrades.
+Install any missing or insufficiently recent required versions first.
 To reproduce a particular repository snapshot, supply its commit SHA
 or tag as the `ref` argument to `install_github()`.
 The `remotes` package is an installation helper, not a runtime
@@ -56,22 +57,22 @@ reproduction, use the URL ending in `tar.gz/<commit SHA>` instead of
 
 ## Install an existing package source archive
 
-If you already possess a built R source archive
-(`PrabhakaR_0.2.1.tar.gz`), run the following from its directory in
-a fresh R session. Install missing or outdated R dependencies and system
-libraries first; installing a local package with `repos = NULL` does
-not fetch its dependencies.
+To install `PrabhakaR_0.2.2.tar.gz`, start a fresh R session in the
+directory containing the built archive. Install the system libraries
+first. A local installation with `repos = NULL` requires the R dependencies
+to be available in advance.
 
 ```r
-install.packages(c("Rcpp", "gmp", "flint", "Rmpfr"))
+# Run this line if the required R packages are missing or out of date.
+# install.packages(c("Rcpp", "gmp", "flint", "Rmpfr"))
 
-lib <- file.path(getwd(), "PrabhakaR-021-library")
+lib <- file.path(getwd(), "PrabhakaR-022-library")
 dir.create(lib, showWarnings = FALSE)
 .libPaths(c(lib, .libPaths()))
-install.packages("PrabhakaR_0.2.1.tar.gz", lib = lib,
+install.packages("PrabhakaR_0.2.2.tar.gz", lib = lib,
                  repos = NULL, type = "source")
 library(PrabhakaR, lib.loc = lib)
-stopifnot(as.character(getNamespaceVersion("PrabhakaR")) == "0.2.1")
+stopifnot(as.character(getNamespaceVersion("PrabhakaR")) == "0.2.2")
 ```
 
 To reuse the isolated installation in a later session, restore the
