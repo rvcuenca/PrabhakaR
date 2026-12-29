@@ -425,9 +425,34 @@ as PNG files when run from the repository root.
 | Density, simulation and projection | `dPN()`, `rPN()`, `projectPN()` |
 | Radial analysis | `radiusPN()`, `dPNrad()`, `pPNrad()` |
 | Conditional precision and likelihood derivatives | `posteriorPN()`, `nllPN()` |
+| Sample concentration and critical shape guard | `criticalGuardPN()` |
 | Fitting and checkpoint verification | `fitPN()`, `fitJointPN()`, `verifyCompletePN()` |
 
 ## Statistical modeling and estimation
+
+### Check the sample geometry
+
+In the development version 0.2.3.9001, `criticalGuardPN()` computes the
+critical lower bound on the reduced shape `a`. Use the same plain numeric
+observations as for `fitJointPN()`. Repeated rows matter.
+
+```r
+library(PrabhakaR)
+g <- criticalGuardPN(c(0, 0, 0, 1))
+g$guard          # "3/2"
+g$witness$rows   # 1 2 3
+g$restricted     # "unbounded" at the existing lower endpoint a = 1/2
+```
+
+Here the three repeated observations force a guard of 3/2. A search
+that admits Student shapes below it with free location and scatter has
+unbounded likelihood. Attainment at the guard requires separate analysis.
+For `status == "unresolved"`, inspect `lower`, `upper` and `reason`. With
+`status == "nonspanning"`, no finite guard suffices. See
+`help("criticalGuardPN")` for work limits and the exact input convention.
+This diagnostic leaves the fitting domain and checkpoints unchanged.
+
+### Fit and verify
 
 Use `fitPN()` to fit an individual model family and inspect the returned
 status. A fitted candidate need not be a proven global optimum.
