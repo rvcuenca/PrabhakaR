@@ -1,7 +1,7 @@
 Package: PrabhakaR
 Type: Package
 Title: Certified Prabhakar Evaluation and Prabhakar-Normal Models
-Version: 0.2.3.9001
+Version: 0.2.3.9002
 Authors@R: person("Rey R.", "Cuenca", role = c("aut", "cre"),
     email = "rey.cuenca@g.msuiit.edu.ph")
 Description: Evaluates the three-parameter Mittag-Leffler (Prabhakar)
@@ -16,7 +16,8 @@ Description: Evaluates the three-parameter Mittag-Leffler (Prabhakar)
     radial probabilities, power moments, conditional precision moments
     and fractional shape diagnostics. Computes negative log-likelihoods
     and derivatives, diagnoses the critical shape guard from affine
-    concentration, fits individual families and supports resumable
+    concentration, tests sufficient conditions for attainment and
+    nonattainment, fits individual families and supports resumable
     searches across five families with restricted shapes, explicit
     likelihood bounds and checkpoint verification. For background on
     complete monotonicity and the Prabhakar function, see Giusti et al.

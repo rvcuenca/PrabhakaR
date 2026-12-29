@@ -22,6 +22,13 @@ guard <- criticalGuardPN(c(0,0,10,11,12))
 stopifnot(guard$status=="computed",guard$guard=="1/3",
           identical(guard$witness$rows,1:2),guard$restricted=="strict")
 
+# Check existence in the full model guarded at A_X. This does not
+# certify that a particular estimate maximizes the likelihood.
+for (sample_x in list(c(0,0,10,11,12),c(0,0,0,1))) {
+    decision <- attainmentPN(sample_x)
+    stopifnot(verifyAttainmentPN(sample_x,decision))
+}
+
 # A zero-step fit initializes a restricted search. Check the objective gap
 # separately from replay and from the rounded model's own guarantee.
 goal <- "1/100"
