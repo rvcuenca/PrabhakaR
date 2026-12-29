@@ -46,6 +46,18 @@ criticalGuardPN <- function(x,...,max_flats=10000L,max_work=10000000L) {
     lo <- threshold(0L,m[i])
     if (d==1L) return(result("computed","point",best,lo,lo))
 
+    # First bound distinct sites on each flat, then account for the
+    # largest possible multiplicities, including those outside the flat.
+    G <- length(B)
+    if (G>=max(16L,2L*d+1L)) {
+        r <- seq_len(d-1L)
+        k <- ((G-1L)*r+d-1L)%/%d
+        mass <- cumsum(sort.int(m,decreasing=TRUE))[k]
+        if (all(d*(mass-m[i])<r*(n-m[i])) &&
+            .pn_point_cover(X[B,,drop=FALSE]))
+            return(result("computed","point_cover",best,lo,lo))
+    }
+
     # An r-flat leaves at least d-r observations outside. Tighter
     # ceilings use the same exact block certificates as fitPN().
     r <- seq_len(d-1L)

@@ -1,3 +1,14 @@
+# PrabhakaR 0.2.3.9002
+
+* Added `attainmentPN()` and `verifyAttainmentPN()` for sufficient
+  conditions for global MLE existence or nonexistence at the critical
+  guard. The result distinguishes a finite unattained supremum,
+  an unbounded likelihood and an unresolved question.
+* Added a cyclic basis screen to `criticalGuardPN()`. Successful screens
+  certify the exact point guard and exclude ties with larger flats.
+  Failed screens retain the previous bounds and search.
+* Fitting domains, checkpoint formats and dependencies are unchanged.
+
 # PrabhakaR 0.2.3.9001
 
 * Added `criticalGuardPN()` for the sample-dependent lower bound on the

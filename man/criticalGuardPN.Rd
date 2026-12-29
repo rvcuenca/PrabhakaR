@@ -49,6 +49,15 @@ current span. An increasing greedy basis reaches every required flat.
 At fixed dimension the threshold increases with count. Bounds on counts
 from rank and independent blocks can therefore eliminate entire dimensions.
 
+For \eqn{G\ge\max(16,2d+1)} distinct sites with \eqn{d\ge2}, a
+preliminary cyclic basis test can prove the point guard
+\eqn{dm/(2(n-m))} and exclude ties on larger proper flats.
+Each cyclic block of \eqn{d+1} sites in first-occurrence order must
+remain a basis under any single exchange with an outside site.
+For every \eqn{0<r<d} the largest \eqn{\lceil (G-1)r/d\rceil}
+multiplicities must sum to less than \eqn{m+(n-m)r/d}.
+If either check is inconclusive the ordinary bounds and search apply.
+
 Both limits apply to this enumeration. Validation, rank, point counts
 and preliminary bounds are outside these limits and may settle a case
 even with zero budgets. Neither limit bounds elapsed time or memory.
@@ -68,7 +77,7 @@ A list of class \code{PN_guard}. The print method returns it invisibly.
 guard, \code{"nonspanning"} when the data admit Gaussian scatter
 collapse for every finite guard, or \code{"unresolved"} when a limit
 leaves unequal bounds. Only the last case sets \code{complete} to false.}
-\item{\code{reason}}{\code{"point"}, \code{"flat_search"},
+\item{\code{reason}}{\code{"point"}, \code{"point_cover"}, \code{"flat_search"},
 \code{"rank_deficient"}, \code{"flat_limit"} or \code{"work_limit"}.}
 \item{\code{n}, \code{d}, \code{affine_rank}}{Sample size, dimension
 and dimension of the affine hull of the observations.}
@@ -89,7 +98,7 @@ comparison. This field describes the restricted domain only.}
 Prefixes processed, work units charged and corresponding limits.}
 }
 }
-\seealso{\code{\link{fitPN}}, \code{\link{fitJointPN}}}
+\seealso{\code{\link{attainmentPN}}, \code{\link{fitPN}}, \code{\link{fitJointPN}}}
 \examples{
 g <- criticalGuardPN(c(0, 0, 0, 1))
 g

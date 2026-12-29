@@ -426,13 +426,14 @@ as PNG files when run from the repository root.
 | Radial analysis | `radiusPN()`, `dPNrad()`, `pPNrad()` |
 | Conditional precision and likelihood derivatives | `posteriorPN()`, `nllPN()` |
 | Sample concentration and critical shape guard | `criticalGuardPN()` |
+| Existence at the critical guard | `attainmentPN()`, `verifyAttainmentPN()` |
 | Fitting and checkpoint verification | `fitPN()`, `fitJointPN()`, `verifyCompletePN()` |
 
 ## Statistical modeling and estimation
 
 ### Check the sample geometry
 
-In the development version 0.2.3.9001, `criticalGuardPN()` computes the
+In the development version 0.2.3.9002, `criticalGuardPN()` computes the
 critical lower bound on the reduced shape `a`. Use the same plain numeric
 observations as for `fitJointPN()`. Repeated rows matter.
 
@@ -451,6 +452,34 @@ For `status == "unresolved"`, inspect `lower`, `upper` and `reason`. With
 `status == "nonspanning"`, no finite guard suffices. See
 `help("criticalGuardPN")` for work limits and the exact input convention.
 This diagnostic leaves the fitting domain and checkpoints unchanged.
+
+A fast check tries to prove that every cyclic block of `d + 1` distinct
+sites stays affinely independent under any single exchange. It also checks
+the largest possible counts on each flat using the observed multiplicities.
+Success (`reason == "point_cover"`) proves the guard `d * m / (2 * (n - m))`
+for maximum site count `m` and rules out ties with larger flats. Failure leaves the usual search
+available. The code never assumes general position.
+
+### Check whether the maximum exists
+
+Use `attainmentPN()` for the full five-family model with free location,
+positive definite scatter and the exact lower bound `a >= A_X`.
+
+```r
+x <- c(0, 0, 10, 11, 12)
+a <- attainmentPN(x)
+a$status                        # "attained"
+verifyAttainmentPN(x, a)        # TRUE
+attainmentPN(c(0, 0, 0, 1))$status  # "nonattained" at a >= 3/2
+attainmentPN(rep(1, 4))$status      # "unbounded"
+attainmentPN(c(-4, -1, rep(0, 4), 1, 4))$status  # "unresolved"
+```
+
+An attained result proves existence without identifying a maximizing
+fit. Nonattainment means that a finite supremum can only be approached.
+An unresolved result supports neither conclusion. Inspect `reason` and
+`geometry` before increasing a work limit. The result contains a copy of
+the observations for replay. See `help("attainmentPN")` for scope and limits.
 
 ### Fit and verify
 
