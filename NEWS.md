@@ -1,3 +1,14 @@
+# PrabhakaR 0.2.3.9001
+
+* Added `criticalGuardPN()` for the sample-dependent lower bound on the
+  reduced shape a. It reports exact rational bounds, a witnessing set of
+  rows, affine rank, work counts and the geometry at a = 1/2.
+* A nonspanning sample has no finite guard. A stopped search with
+  unequal bounds leaves the guard unresolved. Computing the guard
+  alone does not settle attainment at equality.
+* The existing 15 exported functions, their checkpoints and the package
+  dependencies are unchanged.
+
 # PrabhakaR 0.2.3
 
 * Fixed a failure in `prabhakar_cm()` when the ordinary value is too

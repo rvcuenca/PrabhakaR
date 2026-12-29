@@ -1,7 +1,7 @@
 library(PrabhakaR)
 public <- c("prabhakar_cm", "pn_model", "momentPN", "regionPN", "dPN", "rPN",
             "projectPN", "radiusPN", "dPNrad", "pPNrad", "posteriorPN", "nllPN",
-            "fitPN", "fitJointPN", "verifyCompletePN")
+            "fitPN", "fitJointPN", "criticalGuardPN", "verifyCompletePN")
 internal <- c("estimatePN", "rPNrad", "qPNrad", "pPN1", "qPN1", "searchPN",
               "allocatePN", "certifyPN", "verifyPN", "certifyBoxPN", "verifyBoxPN",
               "certifyJointPN", "verifyJointPN", "regionsJointPN", "refineJointPN",
@@ -10,8 +10,8 @@ internal <- c("estimatePN", "rPNrad", "qPNrad", "pPN1", "qPN1", "searchPN",
 ns <- asNamespace("PrabhakaR")
 attached <- as.environment("package:PrabhakaR")
 exports <- getNamespaceExports(ns)
-stopifnot(length(exports)==15L, setequal(exports, public),
-          length(unique(c(public, internal)))==38L,
+stopifnot(length(exports)==16L, setequal(exports, public),
+          length(unique(c(public, internal)))==39L,
           setequal(ls(attached, all.names=TRUE), public))
 for (id in public) {
     fn <- getExportedValue("PrabhakaR", id)
@@ -28,8 +28,9 @@ registered <- getNamespaceInfo(ns, "S3methods")
 expected <- c(paste0(c("print","[","rbind","$<-","[<-","[[<-","names<-","dimnames<-",
                       "row.names<-","as.data.frame"), ".prabhakar_evaluation"),
               "print.PN_fit","summary.PN_fit","coef.PN_fit","print.PN_summary",
-              "print.PN_model","summary.PN_model","print.PN_joint_fit","summary.PN_joint_fit")
-stopifnot(nrow(registered)==18L, setequal(registered[,3L], expected))
+              "print.PN_model","summary.PN_model","print.PN_joint_fit","summary.PN_joint_fit",
+              "print.PN_guard")
+stopifnot(nrow(registered)==19L, setequal(registered[,3L], expected))
 for (i in seq_len(nrow(registered)))
     stopifnot(identical(getS3method(registered[i,1L], registered[i,2L]),
                         ns[[registered[i,3L]]]))
