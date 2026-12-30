@@ -589,11 +589,18 @@ PrabhakaR is distributed under the GNU General Public License, version 3
 ## Guarded global likelihood
 
 See [the cumulative manuscript](theory/global/master.tex) and the
-[versioned evidence requirements](theory/global/9004/ACCEPTANCE.md).
+[versioned evidence requirements](theory/global/9005/ACCEPTANCE.md).
 Use `mleSetPN(x)` for sufficient proofs in the critically guarded model.
 Inspect `attainment`, `escape` and `mle_set` separately. A retained
 finite witness can prove existence while the complete set is unresolved.
 The `representatives` field describes closed normalized shape boxes only
 when recovery succeeds. Use `verifyMLESetPN(x, result, details=TRUE)`
-to replay a version 1 or 2 record. The bounded search in `fitJointPN()`
+to replay a version 1, 2 or 3 record. The bounded search in `fitJointPN()`
 uses a different domain.
+
+Version 3 can bracket escape when only points are critical, defeat every
+critical Student candidate on a line, and certify additional empty sets
+by translated inequalities. For example, with `x <- c(-5:5,20)`, the
+Gaussian and critical Student fits both lose. The maximizing family
+remains open. An exclusion of Student at the guard leaves higher Student
+shapes eligible.

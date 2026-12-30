@@ -45,7 +45,7 @@ full domain. Cap 1024.}
 Cap 4096.}
 \item{max_bits}{Integer width budget in bits for optional large arithmetic.
 Cap 4194304. See Details.}
-\item{certificate}{A complete, unedited version 1 or 2 \code{PN_mle_set} object.}
+\item{certificate}{A complete, unedited version 1, 2 or 3 \code{PN_mle_set} object.}
 \item{details}{Logical. Return a record of verified fields.}
 }
 \details{
@@ -71,6 +71,17 @@ splits within \code{max_refine}. Grouped translates use lengths at most
 five within \code{max_prefix} and charge \code{max_work} separately.
 The radial test and trials use \code{max_bits}. Replay checks retained
 rational proposals independently of floating point discovery.
+
+Version 3 compares feasible line trials against all critical Student
+winners and can bound the whole slice by nearest-site distances for
+equal counts. Point escape intervals require proof that every critical
+flat is a point. These use at most 32 distinct off-site vectors and
+32 refinement steps within the work, basis, center, window, refinement
+and bit allowances. Extra grouped comparisons use lengths through
+1024 within \code{max_prefix}, with separate work and bit screens.
+A critical-flat mass bound also uses \code{max_basis}. An exclusion
+of Student at the guard leaves larger Student shapes eligible.
+See the installed note for exact charges, bracket units and signs.
 
 Zero disables the corresponding optional work. Limits apply to the
 specified stages. Exact input conversion, small rational operations,
@@ -98,7 +109,7 @@ whether equality of full and critical Student escape levels is proved.}
 \item{mle_set, maximizers, coverage}{An \code{exact} nonempty list,
 an \code{empty} list, or \code{unresolved} with \code{NULL}. Coverage
 lists the five families when the full set is determined.}
-\item{representatives}{Version 2 only. Per winning law, closed boxes in
+\item{representatives}{Versions 2 and 3. Per winning law, closed boxes in
 coordinates \eqn{(1/a,a/k,\alpha)} with rational endpoint pairs.
 Use the corresponding mean-one geometry. Empty list for an empty set,
 \code{NULL} for unresolved recovery.}
