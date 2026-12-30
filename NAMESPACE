@@ -42,3 +42,7 @@ S3method(print,PN_joint_fit)
 S3method(summary,PN_joint_fit)
 S3method(print,PN_guard)
 S3method(print,PN_attainment)
+
+export(mleSetPN)
+export(verifyMLESetPN)
+S3method(print,PN_mle_set)

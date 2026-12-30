@@ -427,13 +427,14 @@ as PNG files when run from the repository root.
 | Conditional precision and likelihood derivatives | `posteriorPN()`, `nllPN()` |
 | Sample concentration and critical shape guard | `criticalGuardPN()` |
 | Existence at the critical guard | `attainmentPN()`, `verifyAttainmentPN()` |
+| Maximizing laws at the critical guard | `mleSetPN()`, `verifyMLESetPN()` |
 | Fitting and checkpoint verification | `fitPN()`, `fitJointPN()`, `verifyCompletePN()` |
 
 ## Statistical modeling and estimation
 
 ### Check the sample geometry
 
-In the development version 0.2.3.9002, `criticalGuardPN()` computes the
+`criticalGuardPN()` computes the
 critical lower bound on the reduced shape `a`. Use the same plain numeric
 observations as for `fitJointPN()`. Repeated rows matter.
 
@@ -480,6 +481,33 @@ fit. Nonattainment means that a finite supremum can only be approached.
 An unresolved result supports neither conclusion. Inspect `reason` and
 `geometry` before increasing a work limit. The result contains a copy of
 the observations for replay. See `help("attainmentPN")` for scope and limits.
+
+### Recover maximizing laws when the proof is complete
+
+Version 0.2.3.9003 adds a separate calculation over the full guarded domain.
+
+```r
+x <- c(0, 0, 0, 1, 1)
+a <- mleSetPN(x)
+a$guard                       # "3/4"
+a$mle_set                     # "exact"
+a$maximizers[[1]]$Omega       # "6/25"
+verifyMLESetPN(x, a, details = TRUE)
+
+R <- 2^52
+x <- rep(c(-R-1, -R, 0, R, R+1), c(2, 3, 4, 3, 2))
+a <- mleSetPN(x)
+a$multiplicity$exact          # 2 distinct Student laws
+a$maximizers[[2]]$mu_interval # keep rational endpoints
+```
+
+An exact set includes every maximizing law, with equivalent parameterizations
+counted once. A finite unattained supremum and an unbounded likelihood both
+give an empty set. An unresolved set can still have proved existence,
+exclusions or a lower count. Check `attainment`, `escape`, `student_escape`,
+`mle_set` and `stops` separately. A verified partial record leaves its
+undecided fields open. The outer region gives necessary bounds only.
+See `help("mleSetPN")` and the [proof notes](inst/mle-set.md).
 
 ### Fit and verify
 

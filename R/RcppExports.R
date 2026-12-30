@@ -77,6 +77,10 @@ fit_mpfr_endpoint <- function(inputs, op, upper, bits) {
     .Call(`_PrabhakaR_fit_mpfr_endpoint`, inputs, op, upper, bits)
 }
 
+native_mle_line <- function(x, limits) {
+    .Call(`_PrabhakaR_native_mle_line`, x, limits)
+}
+
 pn26_radial <- function(u, d, a, alpha, delta) {
     .Call(`_PrabhakaR_pn26_radial`, u, d, a, alpha, delta)
 }

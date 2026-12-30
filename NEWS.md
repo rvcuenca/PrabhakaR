@@ -1,3 +1,14 @@
+# PrabhakaR 0.2.3.9003
+
+* Added `mleSetPN()` and `verifyMLESetPN()` for guarded global maximizing
+  laws, with separate attainment, escape, critical flats, exclusions,
+  multiplicity, outer bounds and field-level verification.
+* Added rational geometry and shape tests and a bounded native Student
+  comparison on the line. Full recovery requires proof across all five
+  families. Incomplete work preserves independent conclusions.
+* Existing diagnostics, restricted fits, checkpoints and dependencies
+  retain their previous interfaces.
+
 # PrabhakaR 0.2.3.9002
 
 * Added `attainmentPN()` and `verifyAttainmentPN()` for sufficient
