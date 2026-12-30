@@ -329,7 +329,7 @@ mleSetPN <- function(x,...,max_flats=10000L,max_work=10000000L,max_windows=10000
         max_pairs=max_pairs,max_basis=max_basis,max_prefix=max_prefix,max_direction=max_direction,
         max_centers=max_centers,max_moments=max_moments,max_degree=max_degree,
         max_refine=max_refine,max_bits=max_bits))
-    .pms_fibers(.pms_compute(.c32_data(x),ctl,extended=TRUE))
+    .pms_fibers(.pms_extend5(.pms_compute(.c32_data(x),ctl,extended=TRUE)))
 }
 
 print.PN_mle_set <- function(x,...) {

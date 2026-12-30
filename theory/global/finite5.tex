@@ -1,0 +1,71 @@
+\section{Excluding critical Student fits on the line}
+\label{sec:finite5}
+
+Fix the notation of Section~\ref{sec:line4}, with $A<1/2$.
+An exact solution of the critical Student problem is useful even
+when no solution transfers to the full problem. A feasible law can
+sometimes defeat every fit in that slice at once.
+
+\begin{prop}\label{pr:finite5}
+Suppose the complete finite critical Student maximizing set is
+nonempty and is covered by finitely many boxes
+$[u_-,u_+]\times[v_-,v_+]$ in location and \emph{raw} scatter,
+with $v_->0$. Form the maximum $U$ over the boxes of
+\[
+ \log K_A-\tfrac12\log v_-
+ -\frac{s}{n}\sum_i m_i\log\left(
+ 1+\frac{\operatorname{dist}(x_i,[u_-,u_+])^2}{2v_+}\right).
+\]
+If a feasible fit has suppressed per-row log likelihood strictly
+above $U$, the full likelihood attains its maximum strictly above
+escape and no critical Student fit wins.
+\end{prop}
+\begin{proof}
+Each term is an upper bound throughout its box, even when the
+optimizing endpoints differ. Thus $U$ bounds the slice maximum
+in per-row log units. This maximum is at least $(\log B_X)/n$
+since critical Student paths approach escape. Apply the strict
+attainment criterion.
+\end{proof}
+
+For a Student competitor with $b>A$, center $u$ and raw scatter
+$v>0$ the per-row score is
+\[
+ \log K_b-\tfrac12\log v-
+ \frac{b+1/2}{n}\sum_i m_i\log\left(1+\frac{(x_i-u)^2}{2v}\right).
+\]
+The empirical Gaussian has score $-(1+\log V)/2$. The finite
+test uses the Gaussian, the first box midpoint with $b=A+2^{-16}$,
+and $b=1/2$ with $v=h^2$, $h=(\max x-\min x)/16$, at the
+two centers one step $h$ inward from the extremes. Since $v=A\Omega$
+on the old slice, retaining the raw scatter while increasing the
+shape changes the normalized scatter. Endpoints are rounded
+outward to multiples of $2^{-96}$ after 192-bit ball evaluation.
+The algorithm preserves the complete subproblem evidence. In the
+empty-slice case no finite full winner can lie in this slice either,
+as it would maximize on that slice. This argument by itself cannot
+decide full attainment.
+
+\begin{prop}[Nearest-site comparison]\label{pr:nearest5}
+For equal counts reduced to one at each site, the critical Student
+likelihood is at most $2^n B_X$ at every finite geometry. Thus
+\[
+ H_e(11 V U_K)^N<1,\qquad
+ U_K=(A+8)\prod_{j=0}^7\left(\frac{A+j}{A+j+1/2}\right)^2,
+\]
+suffices for strict full attainment and critical Student exclusion,
+even without isolating stationary points.
+\end{prop}
+\begin{proof}
+For a nearest site $x_j$ and each $i\ne j$ we have
+$|x_i-u|\ge|x_i-x_j|/2$. Bound the central factor
+$(1+(x_j-u)^2/(2v))^{-s}$ by one and every other such factor by
+$(8v/(x_i-x_j)^2)^s$. The scatter powers cancel since $Ns=n/2$.
+The excess factor over the point value is at most $4^{Ns}=2^n$.
+Jensen's inequality for the square root of a unit-rate gamma
+variable of shape $A+8$ and the gamma recurrence give $K_A^2\le U_K$.
+Raise the Gaussian comparison to power $2N/n$, using $4e<11$.
+\end{proof}
+
+All these exclusions leave Student shapes above the guard eligible.
+Neither an equality of endpoints nor a failed trial proves a winner.

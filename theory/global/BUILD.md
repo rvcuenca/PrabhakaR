@@ -10,4 +10,4 @@ On a minimal TeX installation with the Pazo fonts present but their map disabled
 
     '\pdfmapfile{+pazo.map}\input{master.tex}'
 
-Check the final log, inspect every PDF page and recheck the argument after any change. The acceptance plan, source reconciliation, matrix, cumulative register and development report are in 9004. See the verification archive for the frozen PDF, programs, inputs, proofs and external verification.
+Check the final log, inspect every PDF page and recheck the argument after any change. The acceptance plan, source reconciliation, matrix, cumulative register and development report are in 9005 and the inherited 9004 records. See the verification archive for the frozen PDF, programs, inputs, proofs and external verification.

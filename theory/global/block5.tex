@@ -1,0 +1,141 @@
+\section{Critical-flat masses and longer translated comparisons}
+\label{sec:block5}
+
+Assume spanning data and $A=A_X>1/2$. Use the notation of
+Section~\ref{sec:tilt4}. For a critical flat containing a dependent
+set of sites, the rank bounds alone can allow excessive mass on
+a distant site. We first show how to bound this mass using only
+one critical flat. All statements count labels, including copies.
+
+\begin{prop}[Enclosure on a critical flat]\label{prop:mass5}
+Let $J$ be the set of all labels on a verified critical flat.
+Let $v_i$ be coordinates of their augmented vectors
+in a basis of their span. For any positive proposal $w_i$ on $J$ put
+\[
+ H=\sum_{i\in J} w_i v_i v_i^\top,\qquad
+ \ell_i=w_i v_i^\top H^{-1}v_i,\qquad
+ c_i=\frac{s-n\ell_i/2}{\gamma w_i}.
+\]
+For the limiting weights of Lemma~\ref{lem:ref4},
+\[
+ \max\{0,\min_{i\in J}c_i\}\,w_j\ \le r_j\le\
+ (\max_{i\in J}c_i)\,w_j \quad(j\in J),\qquad
+ r_j=0\quad(j\notin J).
+\]
+\end{prop}
+\begin{proof}
+Write $h$ for the augmented rank of $J$. Every basis has at most
+$h$ internal labels. Its limiting expected internal count equals
+$h$, by the exterior equality of Lemma~\ref{lem:ref4}. Thus, along
+the positive sequence $u$ used there, the probability of exactly
+$h$ internal labels tends to one.
+
+At every finite step condition on that event. In coordinates adapted
+to the internal span a saturated basis matrix is block triangular.
+The choices of an internal basis and an exterior basis modulo the
+span are independent combinatorial choices. The squared determinant
+is the product of their squared determinants times a common constant.
+The weights also factor. By Cauchy--Binet the conditional inclusion
+probability of an internal label $j$ is therefore
+\[
+ u_j v_j^\top\left(\sum_{i\in J} u_i v_i v_i^\top\right)^{-1}v_j .
+\]
+It tends to the unconditional limiting marginal $\pi_j$.
+Take a subsequence with fixed maximizing and minimizing indices
+of $u_i/w_i$ on $J$. At a maximizing index $j$ the matrix in
+parentheses is bounded above by $(u_j/w_j)H$ in positive
+semidefinite order. Inversion reverses order. Hence $\pi_j\ge\ell_j$,
+and $r_j/w_j\le c_j$ by the reference equations. This is the
+largest limiting ratio. At the minimizing index the inequalities
+reverse. Nonnegativity and the exterior equality finish the proof.
+No inverse at the limit is required, even for nested critical flats.
+\end{proof}
+
+Summing either bound over a group and dividing by $n$ gives an
+admissible mass bound. In Theorem~\ref{th:tilt4}, a group with
+$z_i<c$ needs an upper bound because $H_c-H_{z_i}<0$. A group with
+$z_i>c$ needs a lower bound. For $z_i=c$ this term vanishes.
+
+\subsection{A nonsimplex family with an empty maximizing set}
+Take $(0,0),(1,0),(B,0),(0,1)$ with counts $5,5,2,2$ and
+$B\ge11$. The horizontal line contains twelve labels. Other proper
+lines contain at most seven, and no point has more than five.
+Thus $A=5/2$ and the horizontal line is critical. Use internal
+weights $1,1,1/10$ per copy in the displayed order. Write
+$D_B=B^2+(B-1)^2$. In coordinates $(1,x)$ the Gram determinant
+is $25+D_B$. The last internal leverage per copy is
+$D_B/[2(25+D_B)]$. At the first two sites $c_i\le35/8$ by
+nonnegativity of leverage. At the third,
+\[
+ c_i=\frac{35}{8}\frac{250}{25+D_B}\le\frac{4375}{984}.
+\]
+Group the first two sites together and the last two together.
+The second group's mass divided by $n$ is at most
+$125/1968<33/512$ by Proposition~\ref{prop:mass5}.
+Set $c=z_1=1$, $z_2=-3/4$. Then $b_2=26/21$. Substituting
+the upper bound $33/512$ and $t=x-5/2$ gives
+\[
+ G_-(x)=
+ \frac{11328t^3+89176t^2+157386t+3899}
+ {32768(t+5/2)(t+7/2)(t+9/2)(t+7/4)^2(t+11/4)} .
+\]
+Every coefficient displayed is positive, so length one suffices.
+The finite supremum equals escape and no finite law attains it.
+
+\subsection{Exact reduction of the translate polynomial}
+For $g$ groups, write $v_i'=sf_i-b_i\widehat R_i$ and
+$t'=\sum_i b_i\widehat R_i-A$. The group fractions are $f_i$.
+As $H_z(x)=1/(x+z)-1/(x+z+1)$, the length-$L$ sum equals
+\begin{align*}
+ &-\sum_{j=0}^{L-1}\frac1{x+j}
+  +t'\left(\frac1{x+c}-\frac1{x+c+L}\right)\\
+ &+\sum_{i=1}^g\left[
+ f_i\sum_{j=0}^{L-1}\left(\frac1{x+z_i+j}
+      +\frac{z_i-p}{(x+z_i+j)^2}\right)
+ +v_i'\left(\frac1{x+z_i}-\frac1{x+z_i+L}\right)\right].
+\end{align*}
+Collect coincident poles in $y=x-A$. For a term
+$m/(y+u)+e/(y+u)^2$, $u>0$, add it to a running fraction $P/D$
+by replacing $P$ by $(y+u)P+mD$ and, if $e\ne0$, multiplying
+this new numerator by $y+u$ and adding $eD$ with the original
+$D$. Multiply $D$ by the corresponding one or two factors.
+Skip a zero pair. Starting at $0/1$, the final denominator has
+degree at most $(2g+1)L+g+2$ and is positive throughout $y\ge0$.
+Nonnegative numerator coefficients suffice for nonattainment.
+Failure of this coefficient test is inconclusive.
+
+For noncollinear triangles order the sites by increasing count.
+Their group masses are $(sf_i-1/2)/\gamma$ since each basis
+selects exactly one label per site. The table gives two certificates.
+Here $c=5/8$, and all coefficients through the indicated numerator
+degree are strictly positive. All denominators have positive
+constant terms and all tilt ratios exceed $\nu$.
+\begin{center}
+\begin{tabular}{lclrrr}
+\toprule
+Counts & $A$ & $8(z_1,z_2,z_3)$ & $L$ & $\deg D$ & $\deg P$\\
+\midrule
+$3,4,14$ & $5/2$ & $(-7,-3,7)$ & 10 & 74 & 71\\
+$4,6,19$ & $21/8$ & $(-8,-2,7)$ & 15 & 95 & 92\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both have empty maximizing sets by Theorem~\ref{th:tilt4}.
+The polynomial identity can be checked independently by comparing
+the fraction to the original uncompressed sum on a rational grid.
+Cross multiplication has degree at most
+$\max(\deg P,\deg D)+(3+3g)L$, so one more distinct point than
+this bound suffices.
+
+The package tries the first nonsimplex critical flat with unequal
+counts. Its most frequent sites form the first group. All remaining
+sites form the second. The internal proposal weights are $1$ and
+$1/10$ per copy respectively, with $(z_1,z_2,c)=p(1,-3/4,1)$.
+The upper bound for the second group is rounded upward on the
+$2^{-20}$ grid and then capped at $A$. The three-group test uses
+the smallest and largest sites by frequency as singleton groups,
+with all others in the middle. It retains the rank bounds from
+Section~\ref{sec:tilt4} and scales the displayed proposals by $p$.
+The finite list of lengths and arithmetic budgets in the package
+limit discovery. Each successful comparison covers all five
+families, including equality of the supremum with the escape value.

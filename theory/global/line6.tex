@@ -1,0 +1,325 @@
+\section{Exact reduction near point escape}
+\label{sec:point6}
+
+This section develops theory for the next solver. A bound on the
+limiting value alone leaves open what can happen just before a
+scatter collapses. We show that in a whole neighborhood of point
+escape every competitive fit can be replaced by critical Student,
+at the \emph{same mean-one geometry}. On the line this gives an
+exact algebraic description of the small-scatter profile, including
+contacts with vanishing first derivative. The result concerns the
+full model. It requires no further subdivision of the shapes in that region once
+the threshold is certified.
+
+Assume affine spanning and that every critical flat is a point.
+All such sites have the same multiplicity $m$, with $N=n-m$,
+$m p=N A$ and $Ns=np$. Write $B_j$ for their respective escape
+values in Section~\ref{gen:sec}, and $\LL_b^{\rm S}$ for Student
+at shape $b$ with normalized scatter. Effectivity below concerns
+explicitly encoded algebraic data. We use exact real algebraic
+decision procedures on polynomial inequalities, and the computable
+row bounds in Section~\ref{sec:rows} on the other factors.
+
+\subsection{A uniform strict gain near the Student face}
+
+\begin{lemma}\label{lem:gain6}
+Fix a central group of $m$ labels at a common radius $q_0$ and
+let the remaining $N$ radii be $q_i$. There exist effective
+$\eta>0$, $k_0>A+\eta$, $u>0$ and $Q>0$ such that if
+\[
+ A\le a\le A+\eta,\qquad k\ge k_0,\qquad
+ 0\le q_0\le u,\qquad \min_i q_i\ge Q ,
+\]
+then replacing the shape by critical Student increases the product
+of the row kernels strictly unless the law is already critical
+Student. The statement includes all orders $0\le\alpha\le1$.
+\end{lemma}
+
+\begin{proof}
+For finite $k$ restore the omitted intervals of \eqref{dir:E}.
+Their independent mean-one multiplier $V$ takes precision $T$
+to mean-one gamma of shape $a$. Put $v=\log\E V^2$ and
+$\sigma^2=\E(V-1)^2=e^v-1$. Then $0<v\le 1/k$.
+In the notation of Section~\ref{dir:sec}, let $E$ denote these
+omitted intervals, so $E\subset[k,\infty)$.
+For $j=2,3,4$, put $J_j=\log\E V^j$. Taylor's inequality
+on $[0,1]$ gives $0\le J_j\le\binom j2v$.
+Since $J_4-4J_3+6J_2=\int(1-t)^4\nu_E(\dd t)$, we obtain,
+for $v\le1$,
+\[
+ \E(V-1)^4\le\frac{6v}{(k+2)(k+3)}+C v^2.
+\]
+Indeed the ratio of the fourth and second centered integrals in
+$t$ at each $b\ge k$ is $6/[(b+2)(b+3)]$ by the beta integral.
+One can take $C=39e^6$ by bounding each exponential remainder
+by $e^6 J_j^2/2$. Thus
+$\E|V-1|^3/\sigma^2\le
+ [6/((k+2)(k+3))+C/k]^{1/2}$ by Cauchy--Schwarz.
+
+Write $f_q(x)=x^p H(qx)/H(q)$. Its second derivative at one is
+$D_H(q)$ of Section~\ref{dir:sec}. Uniformly near $a=A$ and
+$1/k=0$, the derivatives through order three are bounded on
+$1/2\le x\le3/2$ for all $q\ge0$. For bounded $q$ this follows
+from the positive lower kernel bound and moments. For large $q$
+apply \eqref{eq:asym} also with $p+j$, $0\le j\le3$.
+For these bounds start with $A\le a\le A+1$,
+$k\ge2(A+1)$, so $1-z\ge1/2$. Bound the shifted mean from above
+and apply Jensen to the shifted negative moment for the lower
+coefficient. Fix the derivative bounds before enlarging $k_0$.
+The leading coefficients for $H_j$ are $(a+p)_j C_a$, with
+$C_a$ bounded away from zero in this neighborhood. In particular,
+uniformly there,
+\[
+ D_H(q)\longrightarrow p(p-1)\quad(q\downarrow0),\qquad
+ D_H(q)-a(a+1)\longrightarrow0\quad(q\to\infty).
+\]
+On the indicated interval use the quadratic Taylor polynomial of
+$f_q$ at one minus $C_1|x-1|^3$. For $|x-1|\ge1/2$ enlarge $C_1$
+so this expression is nonpositive, using the derivative bounds at
+one. This proves a global lower bound for $x>0$. Therefore
+\[
+ \frac{H_{\rm S,a}(q)}{H(q)}=\E f_q(V)
+ \ge 1+\tfrac12 \sigma^2D_H(q)-C_1\E|V-1|^3 ,
+\]
+where $H_{\rm S,a}$ is the normalized Student kernel.
+The sum of the limiting second derivatives at $a=A$ is
+$m p(p-1)+N A(A+1)=N A s>0$. Choose $u$ small and $Q$ large
+so the sum is at least half that value. The lower bounds are
+$1+O(\sigma^2)$ uniformly, and their product exceeds one for
+large enough $k_0$ by the third-moment estimate. All constants
+can be bounded by the displayed errors and the moment bounds of
+Section~\ref{sec:rows}. For $k=\infty$ this first replacement is
+unnecessary.
+
+Finally, for mean-one Student the derivative of a log row in $b$ is
+\[
+ \psi(b+p)-\psi(b)-p/b-\log(1+q/b)
+                +(b+p)q/[b(b+q)] .
+\]
+On $[A,A+\eta]$ it is at most a computable constant minus
+$\log(1+q/(A+\eta))$. Increasing $Q$ makes the sum negative
+uniformly, so decreasing $a>A$ to $A$ gives strict improvement.
+\end{proof}
+
+\subsection{A compact remainder when only points are critical}
+
+\begin{theorem}\label{th:tail6}
+There are computable rationals $0<\rho<1$ and $R>1$ such that
+outside the interior of
+\[
+ \mathcal K_R=\{(\mu,\Omega):\ \|\mu\|\le R,\quad
+                       R^{-1}I\preceq\Omega\preceq RI\}
+\]
+every fit with $\LL\ge\rho B_X$ is either critical Student or
+strictly improved by critical Student at the same geometry.
+\end{theorem}
+
+\begin{proof}
+First, for radii as in Lemma~\ref{lem:gain6} with $q_0$ small
+and the others large, define
+\[
+ P=H(q_0)^m\prod_{i=1}^N q_i^s H(q_i).
+\]
+Outside the shape neighborhood of the lemma, $P\le\theta K_A^n$
+for some effective $\theta<1$, after increasing the lower bound on
+the off-site radii. In fact $H(q_0)\le H(0)$, and away from $a=A$
+the tail factors vanish uniformly by Section~\ref{sec:rows}.
+At a limiting shape with $a=A$ the limiting upper bound is
+\[
+ H(0)^m C_A^N=K_A^n L(p)^m L(-A)^N .
+\]
+The raw-to-normalized factors cancel by $mp=NA$ as in
+Section~\ref{sec:line4}. The last product of moment factors is
+strictly below one for finite $k>A$, by strict concavity of
+$\log L$ and $L(0)=1$. At $k=A$ it is zero.
+For an effective test cover $a\ge A+\eta$ by the extra negative
+power in Section~\ref{sec:rows}. On the remaining closed region
+$A\le a\le A+\eta$, $a\le k\le k_0$, subdivide the shape boxes,
+retaining $H(0)$ and the tail estimate on the same box. Use the
+extra power on boxes separated from $A$ and the shifted-law bound
+on boxes approaching $A$, taking the better applicable bound.
+Increasing the minimum radius while shrinking the mesh must give
+a strict gap by compactness and the preceding limiting inequalities.
+
+Next, the radial property in Section~\ref{sec:cell-transfer}
+gives $H(q)\le C_2(1+q/s)^{-s}$, with a rational upper bound
+$C_2$ on $H(0)$. Consider the semialgebraic majorant
+\[
+ E=(\det\Omega)^{-n/2}\prod_i(1+q_i/s)^{-s m_i}.
+\]
+For any rational $b_0>0$, along sequences escaping all
+$\mathcal K_R$ with $E\ge b_0$, a subsequence has bounded radius
+at a critical site and diverging radii at all other sites.
+To verify this, observe that $E$ is a constant times the critical
+Student likelihood at scatter $(s/A)\Omega$. If all radii stayed
+bounded, spanning would bound $\Omega^{-1}$ by using a fixed basis
+of differences. The determinant bound from $E$ would then bound
+$\Omega$ and hence $\mu$. Thus some radius diverges on a subsequence.
+The Student posterior weights $W/(1+q_i/s)$ have a vanishing
+entry. Their support score in Section~2 dominates that Student
+likelihood and is bounded away from zero. In a fixed ordered chart
+along a further subsequence, the bounded factors $b(w_i)$ in
+\eqref{eq:F} force $t_0$ and every nonpivot $u_i$ to stay positive
+in the limit. Only a ratio at a critical prefix can vanish.
+The sole possible cut is after the first site, which proves the
+assertion by the weight formula. This argument uses no general
+position assumption.
+
+We may therefore require off-site radii arbitrarily large and
+the central radius $q_0$ bounded by a fixed $U$. Such a $U$
+exists for all sufficiently large $R$, since the least critical
+radius cannot diverge on an escaping sequence with $E\ge b_0$.
+An escaping sequence with that bound and a second bounded
+site radius would contradict the same subsequence argument. Thus
+with the first bound fixed one may force every off-site threshold
+by enlarging $R$. To force $q_0\le u$ for competitive fits, note that
+if $q_0\ge u$, the radial bound
+$H(q_0)\le H(0)(1+u/s)^{-s}$ gives a strict gap in $P/K_A^n$
+even on the whole shape cube, since the previous limiting bound
+without the strict gap is at most one. In this second subdivision
+include the whole $z,\alpha$ square, in particular $z=0$
+($k=\infty$), retaining the central loss on every box.
+Enlarge $\theta<1$
+and the minimum off-site radius if necessary. Thus $P\le\theta K_A^n$
+whenever either the central radius or the shape fails the local test.
+
+For a critical site $x_j$ with radius $q_0$, let
+$q_i^0=(x_i-x_j)^\top\Omega^{-1}(x_i-x_j)/2$ off site.
+The triangle inequality gives
+$q_i^0/q_i\le(1+\sqrt{U/\min_i q_i})^2$ there. By the point
+formula with $D=(\det\Omega)^{1/d}\Omega^{-1}$,
+\[
+ \LL\le (P/K_A^n) B_j
+                (1+\sqrt{U/\min_i q_i})^{2sN}.
+\]
+Choose $\theta<\rho<1$ and increase the off-site threshold
+so the factor times $\theta$ is strictly below $\rho$.
+All geometry requirements are effective. Choose a rational
+$0<b_0<\rho B_X/C_2^n$ and enumerate positive integers $U,R$ by increasing sum,
+testing the stated radius conditions outside the interior of
+$\mathcal K_R$ on $E\ge b_0$ by real algebraic decisions.
+For each $U$ use a sufficiently large rational off-site threshold
+as above. A pair succeeds by the subsequence argument.
+Lemma~\ref{lem:gain6} now gives the result.
+\end{proof}
+
+\begin{corollary}\label{cor:negative6}
+For every algebraic sample under these hypotheses, nonattainment
+has a finite certificate whenever it holds. A possible obstruction
+to a general decision remains on one compact set.
+\end{corollary}
+\begin{proof}
+On the exterior just considered, critical Student divided by
+$K_A^n$ is semialgebraic. So is the normalized escape level, by
+the point formula. Decide whether any finite exterior Student
+fit reaches or exceeds escape. A positive answer proves attainment
+since any strict excess forces attainment, and equality at a
+finite fit suffices otherwise. With a negative answer every
+finite exterior fit is strictly below escape by the theorem.
+Write $M_R$ for the maximum on $\mathcal K_R$ times the closed
+shape cube. Then $L_*=\max(B_X,M_R)$ and nonattainment holds
+precisely when $M_R<B_X$. Refine the compact and escape intervals
+until strict separation. This terminates on every nonattained
+input. If $M_R=B_X$, refinement alone need never stop.
+\end{proof}
+
+\subsection{An exact line profile and stationary localization}
+
+Let $d=1$ and put $t=\Omega$. After clamping $\mu$ to the hull
+of the sites, every positive $t$ admits a maximum over locations
+and shapes. At a heaviest site attaining $B_X$, the critical Student
+value tends to $B_X$ as $t\downarrow0$. Therefore for all
+$0<t\le\tau$ with an effective rational $\tau<1/R$, every
+fixed-$t$ maximum is critical Student by Theorem~\ref{th:tail6}.
+The lower comparison to $\rho B_X$ uses only rational powers
+and algebraic inputs after canceling $K_A^n$. Exactly,
+\[
+ \left(\frac{\max_{\mu,\,\mathrm{shape}}\LL}{K_A^n}\right)^{1/s}
+   =\max_{\mu}\frac{(At)^m}
+             {\prod_i(At+(x_i-\mu)^2/2)^{m_i}} .
+\]
+This also computes the entire normalized tail supremum by real
+algebraic optimization. A supremum approached only at zero has
+no finite preimage there.
+
+For a direct local description put $D_i=At+(x_i-\mu)^2/2$.
+The location equation is
+$\sum_i m_i(\mu-x_i)\prod_{h\ne i}D_h=0$.
+At $t=0$ each $x_j$ is a simple root, with derivative
+$m_j\prod_{h\ne j}D_h>0$. Any sequence of maximizing centers
+as $t\downarrow0$ must approach the set of heaviest sites with
+$B_j=B_X$. Indeed away from all sites the displayed objective
+vanishes, and near $x_j$ the factor $(At)^m/D_j^{m_j}$ is
+at most $(At)^{m-m_j}$. Thus for sufficiently small $t$ only
+the analytic algebraic branches through these sites can win.
+Isolating disjoint site intervals and checking uniqueness there
+and coverage of the maximum by polynomial decisions yields an
+effective threshold. With sums over $i\ne j$ define
+$P_j=\sum m_i/(x_i-x_j)$ and $Q_j=\sum m_i/(x_i-x_j)^2$.
+The branch and its score satisfy
+\[
+ \mu_j(t)=x_j+2AtP_j/m+O(t^2),\qquad
+ \log(\LL_A^{\rm S}/B_j)
+    =2sAt(P_j^2/m-Q_j)+O(t^2).
+\]
+Indeed the location equation gives the first coefficient, and
+expanding $-s\sum m_i\log D_i$ after canceling the central
+power gives the second. If the coefficient vanishes, comparison
+of the algebraic branches still decides the exact sign, including
+identical values, without truncating the series.
+
+For the remaining problem $H(0)\le1$ excludes $t\ge M$ whenever
+$M^{-n/2}<B_X$. On the hull times $[\tau,M]$ and the three closed
+shape coordinates, Section~\ref{sec:rows} gives shrinking value
+enclosures. Combining these with the exact tail gives a
+five-variable value bracket to arbitrary tolerance. A lower
+witness arbitrarily close to an open-end supremum is obtained by
+choosing sufficiently small positive $t$. For localization of
+finite global fits, retain every box reaching the global lower
+bound and containing zero in both geometry scores
+\[
+ \sum_i m_i (x_i-\mu) H_1(q_i)/H(q_i),\qquad
+ \sum_i m_i q_i H_1(q_i)/H(q_i)-n/2 .
+\]
+These are necessary even at artificial cutoff faces, since the
+original geometry is free. The same row enclosures apply to $H_1$
+with $p+1$. Include the semialgebraic tail separately, comparing
+its supremum $T$ to the compact maximum $C$. Include the tail
+argmax (possibly empty) if $T\ge C$ and the compact argmax if
+$C\ge T$. Overlapping enclosures retain both possibilities.
+Algebraic decisions on the tail alone need not settle this
+comparison or the number of winners. Never remove a box
+merely for meeting a shape boundary. For a unique law, one
+sufficient finite test is an exterior strict exclusion plus a
+cover of the compact survivors by the local tests of
+Section~\ref{reg:sec} leading to one common strictly concave free
+box, with existence proved independently. Use all incident
+representatives in Proposition~\ref{pr:fiber}. Existence then
+fills the box and strict concavity leaves at most one winner.
+Multiple surviving boxes alone prove no multiplicity.
+
+\paragraph{A low-guard test with both familiar answers excluded.}
+Take the twelve distinct sites $-5,-4,\ldots,5,20$ once each.
+Here $A=1/22$, $V=715/18$ and the empirical standardized fourth
+moment is $22062/3575>3$. At any geometry take a nearest site
+$x_j$. For all other sites
+$|x_i-\mu|\ge |x_i-x_j|/2$, so the algebraic Student formula
+bounds the entire critical Student likelihood by $2^n B_X$.
+Direct multiplication gives
+$\min_j\prod_{i\ne j}|x_i-x_j|=288000$.
+By Section~\ref{sec:line4} at shift one,
+$K_A^2<577/97152$, and
+\[
+ [8(11/4)V(577/97152)]^{11}<288000^2 .
+\]
+Using $e<11/4$ this proves $2^nB_X<\exp(\ell_G)$.
+Yet $d_2>0$ in Section~\ref{dir:sec}, so Gaussian also loses.
+A finite full winner exists and every such winner lies outside
+both Gaussian and critical Student. These strict comparisons
+persist on an open neighborhood. The generic theorem of
+Section~\ref{reg:sec} implies that a dovetailed search there over
+rational data and finite uniqueness certificates must succeed,
+since a successful open certificate contains rational data.
+This existence argument does not identify the winner or certify
+uniqueness for the displayed input. A worked isolation of such a
+winner remains a separate computational target.

@@ -1,3 +1,12 @@
+# PrabhakaR 0.2.3.9005
+
+* Added two-sided point escape bounds and certified finite comparisons
+  for critical Student fits, including a nearest-site bound on the line.
+* Added longer translated inequalities and reference weight bounds on
+  critical flats for proving a finite unattained supremum.
+* The guarded solver writes version 3 records. Verification accepts
+  versions 1 through 3. The bounded fitter and checkpoints are unchanged.
+
 # PrabhakaR 0.2.3.9004
 
 * Added guarded line witnesses, stronger Gaussian comparisons, translated

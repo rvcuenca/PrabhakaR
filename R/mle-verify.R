@@ -66,7 +66,7 @@
 }
 
 .pms_claims <- function(z) {
-    if (identical(z$schema,2L)) .pms_transfer_check(z)
+    if (z$schema>=2L) .pms_transfer_check(z)
     def <- z$guard_complete
     decided <- z$attainment!="unresolved"
     exact <- z$mle_set=="exact"
@@ -131,7 +131,8 @@ verifyMLESetPN <- function(x,certificate,...,details=FALSE) {
     z <- unclass(certificate)
     # Never dispatch a method on supplied evidence. Replay only with
     # bounded, canonical plain integers. No input polynomial is evaluated.
-    ext <- identical(z[["schema"]],2L)
+    current <- identical(z[["schema"]],3L)
+    ext <- current || identical(z[["schema"]],2L)
     if ((!ext && !identical(z[["schema"]],1L)) || !identical(z[["domain"]],.pms_domain) ||
         !.pms_identical(z[["data"]],X) ||
         !identical(serialize(dimnames(z[["data"]]),NULL,version=2L),
@@ -157,6 +158,7 @@ verifyMLESetPN <- function(x,certificate,...,details=FALSE) {
         }
     }
     expected <- .pms_compute(X,limits,ext,TRUE,trial)
+    if (current) expected <- .pms_extend5(expected)
     if (ext) expected <- .pms_fibers(expected)
     if (!.pms_identical(certificate,expected)) return(rejected)
     verified <- .pms_claims(expected)

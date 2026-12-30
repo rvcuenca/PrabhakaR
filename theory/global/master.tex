@@ -10,7 +10,7 @@
 \usepackage[capitalize,noabbrev]{cleveref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{slate}Prabhakar--normal likelihood}
-\fancyhead[R]{\small\color{slate}Global inference $\cdot$ 0.2.3.9004}
+\fancyhead[R]{\small\color{slate}Global inference $\cdot$ 0.2.3.9005}
 \fancyfoot[C]{\small\color{slate}\thepage}
 \titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
 \titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.65em}{}
@@ -53,7 +53,7 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\color{slate}\textsc{Finite-sample theory \quad / \quad PrabhakaR 0.2.3.9004}}
+\noindent{\small\color{slate}\textsc{Finite-sample theory \quad / \quad PrabhakaR 0.2.3.9005}}
 \par\bigskip
 \noindent{\huge\bfseries\color{ink}Global maximum likelihood for\\[3pt]Prabhakar--normal laws\par}
 \medskip
@@ -112,7 +112,11 @@ refinable inputs under their stated hypotheses. No practical running
 time follows from their termination proofs.
 \clearpage
 \setcounter{tocdepth}{1}
-\tableofcontents
+{\small
+\makeatletter
+\renewcommand*\l@section[2]{\vskip 3pt\@dottedtocline{1}{0em}{2.1em}{#1}{#2}}
+\makeatother
+\tableofcontents\par}
 \bigskip
 \noindent\textbf{Reading the argument.}
 A \emph{law} is a probability distribution. Different names for
@@ -124,12 +128,14 @@ flat. The guard $A_X$ is the smallest lower shape threshold
 that prevents an infinite likelihood on spanning data.
 
 \smallskip
-\noindent Start with the model on page~3. For a concrete calculation,
+\noindent Start with the model in Section~1. For a concrete calculation,
 read Section~18 next. For the main search method, Sections~2--4
 replace an unrestricted search by finitely many bounded coordinate
 systems. Section~5 separates different laws. Sections~8--10 explain
 why even exact knowledge of the escape value can be insufficient.
-Section~21 explains what a software result allows one to report.
+Section~21 explains the result fields. Sections~22--24 give the
+version 3 tests. Section~25 develops the next solver, including the
+limits of the ordinary-law result.
 \clearpage
 \input{foundations}
 \normalsize
@@ -141,4 +147,9 @@ Section~21 explains what a software result allows one to report.
 \input{tilts}
 \input{transfer}
 \input{practice}
+\input{point5}
+\input{finite5}
+\input{block5}
+\input{line6}
+\input{ordinary6}
 \end{document}
