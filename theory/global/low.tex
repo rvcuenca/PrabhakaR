@@ -8,7 +8,7 @@ extension for the rescaled kernel in both settings, including joint
 cancellation, and identify what is lost on returning to log units.
 
 Write $z=a/k$, $v=a+z$, $\delta=a(1-z)/v$ and $\theta=z/v$.
-Thus $\delta+\theta=1$ and $k=(a+\delta)/(1-\delta)$, with
+Thus $\delta+(1+a)\theta=1$ and $k=(a+\delta)/(1-\delta)$, with
 $k=\infty$ at $\delta=1$. Use $0<a\le M$ and the entire closed
 range of $z,\alpha$. Let $U$ have the mean-one shifted law of
 Section~3 with indices $a+1,k+1/\alpha,\alpha$, interpreted as
@@ -27,7 +27,7 @@ $[0,M]\times[0,1]^2\times[0,\infty]$. In this extension
 \begin{align*}
  \frac{D}{(1+x)^{s_a}(1+a)^p}
  &=\delta\int_0^1 t^{s_a-1}h((1+a)xt)\,dt
-       +(1-\delta)h((1+a)x),\\
+       +\frac{1-\delta}{1+a}h((1+a)x),\\
  D(a,\delta,\alpha,\infty)
  &=\delta(1+a)^{-a}\Gamma(s_a)\E U^{-a}.
 \end{align*}
@@ -38,7 +38,12 @@ In particular the limiting tail value at $a=0$ is $\delta\Gamma(p)$.
 \begin{proof}
 Use the independent beta mixture of Section~3 with $Y=(1+a)U/v$.
 The beta density contributes the coefficient $a(1-z)/v$ and the
-direct term contributes $z/v$. This proves the integral identity.
+direct term contributes $z/v=(1-\delta)/(1+a)$. These are
+coefficients after scaling, not two probabilities. As a check, at
+$p=1$ and $x=0$ both means are one. The right side reduces to
+$\delta/(1+a)+(1-\delta)/(1+a)=1/(1+a)$ as required.
+At $z=1$ the beta term vanishes and $v=1+a$, also giving the
+correct scale on the Gaussian face. This proves the integral identity.
 The shifted first shape is at least one. Its mean-one laws vary
 continuously by Section~3 and their positive moments of any fixed
 order are uniformly bounded. The integral is dominated by a constant
@@ -53,6 +58,7 @@ $(1+1/x)^{s_a}$. The omitted tail is bounded by
  (1+a)^{-a-1/2}x^{-1/2}
        \Gamma(s_a+1/2)\E U^{-a-1/2}.
 \]
+The direct coefficient is at most one on the whole compact domain.
 The direct term after the same scaling has the same bound with
 $\Gamma(s_a+1/2)$ replaced by $\sup_{y>0}y^{s_a+1/2}e^{-y}$.
 The negative moment stays uniformly bounded by the gamma moment

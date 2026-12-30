@@ -98,7 +98,12 @@ The slope of $\log H$ is $-w(q)$, where $w(q)$ is the mean under
 weight $T^pe^{-qT}$. Its negative derivative is a variance, so
 $0<w(q)\le M(p+1)/M(p)\le W$. The last inequality uses
 $(a+p)/a\le W$ and concavity of $\log L$ with $L(0)=1$.
-For any positive weights the affine lower bounds
+A positive weight can have $g(w)=0$. For instance Gaussian
+precision gives zero for $0<w<1$. If any intercept vanishes,
+$\Psi=0$ and its comparison to the actual likelihood is immediate.
+Discard such products before taking logarithms. At posterior weights
+$g(w(q))=e^{qw(q)}H(q)>0$ by convexity of $\log H$.
+When every intercept is positive the affine lower bounds
 $\log g(w_i)-w_iq_i$ give a log likelihood minorant with unique
 maximizer $(\mu_w,S_w)$. Indeed weighted centering minimizes
 the quadratic term and the scalar inequality $x-\log x\ge1$
@@ -1889,9 +1894,11 @@ the supporting supremum may use all labeled weights, since the
 minorant holds at arbitrary weights and touches at posterior weights.
 All other factors of $\Psi$ are unchanged at the same law and
 weights. Hence $\widetilde\Psi\le\Psi\le L_S$, strictly in the
-first inequality if even one new basis exists. Such a basis
-precludes a finite maximizing fit at value $L_S$ by taking its
-posterior weights.
+first inequality if $\Psi>0$ and even one new basis exists.
+When $\Psi=0$, both sides of the first inequality vanish.
+A finite maximizing fit at value $L_S$ would have positive
+touching intercepts at its posterior weights by Section~2.
+Thus a new basis precludes such a fit.
 
 To verify the lower escape bound choose the balancing Student
 weights of \eqref{split:simplex} with $\theta_j$ proportional to
