@@ -1,0 +1,171 @@
+\section{A stronger translated comparison with unknown reference masses}
+\label{sec:tilt4}
+
+Here $A=A_X>1/2$. A basis consists of $d+1$ independent augmented
+columns $(1,x_i^\top)^\top$. For this argument all rows are labeled,
+even at repeated sites. Let $s=A+p$, $\nu=1/(2A)$ and
+$\gamma=1-\nu$. Denote the logarithm of the critical Student
+supremum by $\Lambda$, still suppressing the Gaussian constant.
+We develop the all-observation comparison of
+\emph{PNd-After-Summation}, Section~10. The purpose of the next bound
+is to avoid computing its optimal reference probabilities.
+
+\begin{lemma}[Reference weights]\label{lem:ref4}
+There are basis probabilities $P_B$ with inclusion marginals $\pi_i$
+and numbers $r_i\ge0$ satisfying
+\[
+ n\pi_i/2+\gamma r_i=s,\qquad \sum_i r_i=nA .
+\]
+They can be chosen as limits of the weighted basis probabilities
+and weights in a maximizing sequence for critical Student. For every
+critical flat, all its exterior rows have $r_i=0$. No finite
+critical Student fit attains $\Lambda$.
+\end{lemma}
+\begin{proof}
+Let $Z(w)=\sum_B c_B\prod_{i\in B} w_i$ with $c_B$ the squared
+augmented determinant, $W=\sum_i w_i$ and $P_B(w)=c_B\prod_{i\in B}
+w_i/Z(w)$. In raw Student units use
+$-s\log(1+q)=\sup_{w>0}\{s(1-\log s)+s\log w-w(1+q)\}$.
+Weighted centering and Cauchy--Binet give the log profile
+\[
+ C_0+s\sum_i\log w_i-W-\tfrac n2\log Z(w)+\tfrac n2\log W,
+ \quad C_0=n\{\log K_A+p\log n-p+s(1-\log s)\}.
+\]
+On every ray the maximum has $W=nA$. Replacing $\log W$ by its
+tangent there gives the same maximum, since the resulting ray
+objective has derivative $n(A-1/2)/W-\gamma$ in $W$.
+Take a maximizing sequence with this sum. The gradient in $\log w$
+tends to zero, since the Hessian on unit neighborhoods is uniformly
+bounded by the basis indicator covariance bound and the sum bound.
+A gradient bounded away from zero would yield a uniform improvement.
+Take simultaneous limits $P,r$. The gradient gives the equations.
+For codimension $j$ each basis needs at least $j$ exterior rows and
+the upper bounds $2s/n$ on their inclusion probabilities sum to
+exactly $j$. Thus they saturate. A finite maximizer would give positive
+weights by the scalar optimum and satisfy the same equations.
+\end{proof}
+
+Partition the labels into groups of fractions $f_i$. Write
+$R_i$ for the group sum of $r$ divided by $n$. If $k_i$ and $k_i'$
+upper-bound the augmented ranks of the group and its complement,
+then $D=d+1$ and the basis count bounds give
+\[
+ l_i=\max(0,(sf_i-k_i/2)/\gamma)\le R_i
+ \le u_i=\min(A,(sf_i-(D-k_i')/2)/\gamma).
+\]
+Take $c>-A$, $-A<z_i\le p$, $r=(A+z_i)/(A+c)>\nu$.
+Use the following functions for each such $r$,
+\[
+ m(r)=\begin{cases}(1+r)/2,&r\ge1,\\2r/(1+r),&r<1,\end{cases}
+ \qquad
+ b(r)=\frac{\gamma}{2}
+ \left(\frac{r}{r-\nu}+\frac{m(r)}{m(r)-\nu}\right).
+\]
+Put $b_i=b(r)$ and $\widehat R_i=l_i$ for $z_i\ge c$, $u_i$
+otherwise. Set $H_z(x)=1/[(x+z)(x+z+1)]$ and define
+\begin{align*}
+ G_-(x)={}&-1/x-AH_c(x)\\
+ &+\sum_i\left\{ f_i\frac{x+2z_i-p}{(x+z_i)^2}
+ +sf_iH_{z_i}(x)+b_i\widehat R_i[H_c(x)-H_{z_i}(x)]\right\}.
+\end{align*}
+
+\begin{theorem}[Rank bounds and two slopes]\label{th:tilt4}
+If some integer $L\ge1$ satisfies
+$\sum_{j=0}^{L-1}G_-(x+j)\ge0$ for every $x\ge A$, then
+$L_*=B_X=e^\Lambda$ and the full maximizing set is empty.
+For fixed true masses the comparison is pointwise at least as
+strong as the endpoint derivative rule, strictly so if any
+positive mass has $z_i\ne c$.
+\end{theorem}
+\begin{proof}
+Rescale the candidate precision to mean $A$ and compensate scatter.
+There exists an independent multiplier $V$ of mean one taking it
+to unit-rate gamma of shape $A$. For positive order and finite $k$
+use a mean-normalized $\alpha$th power of gamma of shape $\alpha k$,
+for linked a normalized $\operatorname{Beta}(k,1)$, for Student one.
+When $a>A$ multiply also by an independent normalized
+$\operatorname{Beta}(A,a-A)$. For Gaussian use gamma divided by
+$A$. This follows by multiplying the moment transforms in Section~1.
+Write $K(z)=\log\E V^z$, $L_z=K(z+1)-K(z)$ and $\lambda_z=e^{L_z}$.
+The two independent tilted means are nondecreasing and their product
+is $A+z$, so $L_z-L_c$ lies between zero and $\log((A+z)/(A+c))$,
+in either order. For the radial kernel $H$ in the rescaled units,
+the Student kernel at $q/\lambda_z$ is
+$\E[V^p H(qV/\lambda_z)]$. Jensen under the $V^z$ tilt, first for
+logarithms and then for the convex $\log H$, yields
+\[
+ \log H(q)\le\log K_A-s\log(1+q/\lambda_z)-K(z)-(p-z)K'(z).
+\]
+In the next two displays $i$ again indexes labels with their group
+tilts. Use the scalar optimum $w_i=s/(q_i+\lambda_{z_i})$, optimize
+the weighted geometry and majorize $\log W$ by the tangent at
+$nA/\lambda_c$. For clarity the identity
+\[
+ s\sum\log w_i-\tfrac n2\log Z(w)=
+ \tfrac n2\sum_B P_B\log(P_B(w)/c_B)+\gamma\sum_i r_i\log w_i
+\]
+follows directly from Lemma~\ref{lem:ref4}. At the reference limit
+the two sums on the right replace $P_B(w),w_i$ by $P_B,r_i$
+on positive coordinates. At the trial the probability term can
+only decrease by the log inequality. Subtracting $\Lambda$ gives
+\begin{align*}
+ \log\LL-\Lambda\le{}&
+ -\sum_i[K(z_i)+(p-z_i)K'(z_i)-sL_{z_i}]-\tfrac n2 L_c\\
+ &+\sum_i[\gamma r_i(1+\log(w_i/r_i))
+                 -(\lambda_{z_i}-\nu\lambda_c)w_i].
+\end{align*}
+Use zero for the logarithmic term times $r_i=0$. At those indices
+the summand is strictly negative. At positive $r_i$ its maximum is
+$-\gamma r_i\log((\lambda_{z_i}-\nu\lambda_c)/\gamma)$.
+
+For $F(u)=\gamma\log((e^u-\nu)/\gamma)$, $F(0)=0$ and $F'$
+decreases strictly. If $u$ lies between zero and $U=\log r$,
+then $F(u)\ge b(r)u$. Indeed for $U>0$ the secant slope to $U$
+is bounded below by the mean of $F'(U/2)$ and $F'(U)$.
+Replacing $\sqrt r$ by its arithmetic upper bound only decreases
+this lower bound. For $U<0$ these are upper bounds using the
+harmonic lower bound on $\sqrt r$, and multiplication by $u<0$
+reverses the sign. Concavity transfers each bound to the shorter
+secant. At $r=1$ the assertion is immediate. The new coefficient
+is strictly between $F'(U)$ and $1$ for $r\ne1$.
+
+Using $\sum r_i=nA$ now gives
+$\log\LL-\Lambda<-n\mathcal D(K)$ where
+\[
+ \mathcal D(K)=\frac1n\sum_i
+ [K(z_i)+(p-z_i)K'(z_i)-sL_{z_i}
+       +r_i\{b_i L_{z_i}+(1-b_i)L_c\}].
+\]
+For $K_x(z)=1/(x+z)-1/x+z/[x(x+1)]$, substitution gives the
+grouped formula $G_-$ with the true $R_i$. The difference
+$H_c-H_{z_i}$ has the sign of $z_i-c$, so replacing the masses
+as stated lowers the bound. This also proves the strict comparison
+to the old slope $F'(U)$ at fixed masses.
+
+Finally $K(0)=K(1)=0$. By the trigamma series, $K''(z)$ is the sum
+of $\psi'(A+z)-\psi'(a+z)$ and $(\eta+z)^{-2}$ over
+$\eta=k+j/\alpha$, $j\ge0$ at positive order and finite $k$,
+only $\eta=k$ on linked, none on Student. For Gaussian use
+$a=\infty$ and no extra terms. Integrate $K_x''(z)=2/(x+z)^3$
+and fix both affine constants to obtain
+\[
+ \mathcal D(K)\ge\int_A^a\sum_{j\ge0}G_-(x+j)\,dx+
+                         \sum_\eta\int_\eta^\infty G_-(x)\,dx .
+\]
+The expressions and their first derivatives in the fixed moment
+arguments are $O(x^{-3})$ for the kernel $K_x$, ensuring absolute
+convergence. Group consecutive blocks in the first sum and integrate
+the translated inequality over $[\eta+hL,\eta+hL+1]$ for integer
+$h\ge0$ in each tail. The right side is nonnegative. The strict
+finite loss and the escaping Student sequence prove both conclusions.
+\end{proof}
+
+With three groups clear the positive product of
+$x(x+c)(x+c+1)\prod_i(x+z_i)^2(x+z_i+1)$ over all translates.
+Its degree is $12L$. The resulting polynomial in $x-A$ is determined
+by $12L+1$ values. Nonnegative coefficients suffice. One negative
+coefficient need not refute positivity, as $(t-1)^2$ illustrates.
+The implementation uses counts of distinct sites as rank bounds.
+On a simplex they are exact. At arbitrary spanning data these bounds
+can be weaker. The proof allows any verified rank bounds and any
+admissible tilts.

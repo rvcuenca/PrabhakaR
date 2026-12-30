@@ -1,0 +1,133 @@
+\section{From likelihood values to the whole set of fits}\label{sec:fibers}
+
+Here and below $L$ also denotes $\LL$ when no moment factor is present.
+A precision mixture draws $T>0$ once per observation and draws the
+observation conditionally from $N_d(\mu,\Omega/T)$. The matrix $\Omega$
+fixes the scale under the convention $\E T=1$. It need not be a
+covariance matrix. Write $\theta=(r,z,\alpha)$ for the closed coordinates
+in Section~1 and use $y$ from Section~5 to count distinct laws.
+All claims of globality concern free location and positive definite
+scatter at the stated guard.
+
+\subsection{Representation and the order of cancellation}
+
+\begin{prop}[Inverse images in the closed shape cube]\label{pr:fiber}
+Retain the mean-one geometry of a winning law. Its complete shape
+fiber in the cube of Section~1 is the union of the applicable rows.
+Here $(a',k',\alpha')$ denotes the reduced shape of the target law.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.65\linewidth}@{}}
+\toprule
+Target & Source points\\
+\midrule
+Gaussian & $r=0$ with arbitrary $z,\alpha$, or $z=\alpha=1$
+with arbitrary $r$.\\
+Student $a'$ & $r=1/a'$, $z=0$ with arbitrary $\alpha$.
+Also $a=a'-1,\ z=1,\ \alpha=0$ if $a'-1\ge A$.\\
+Linked, beta, ordinary & $r=1/a'$, $z=a'/k'$, $\alpha=\alpha'$.\\
+Ordinary, extra source & $a=a'-1,\ z=1,\ \alpha=\alpha'$
+if $a'-1\ge A$ and $k'=a'-1+1/\alpha'$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{prop}
+\begin{proof}
+Partition by $r=0$, then $z=0$, $z=1$ and $0<z<1$ at $r>0$.
+The gamma recurrence of Section~1 maps each part to the displayed
+reduced law. Conversely Theorem~\ref{pr:embed} identifies every reduced
+shape and its mean-one geometry from the distribution. Inverting each
+of these maps gives precisely the listed points. In particular an
+endpoint that gives a critical Student law cannot come from $a=A-1$
+in this cube. At finite raw precision scale use
+$\Sigma=(\E S)\Omega$. Orthogonal factors in a matrix square root
+do not change scatter.
+\end{proof}
+
+For the original completely monotone generator with positive indices,
+write the two arguments as $\alpha,\beta$ and the upper index as
+$\gamma$. In the noncanceled case $\beta>\alpha\gamma$,
+$\gamma>p$, invert by $\gamma=a'+p,\ \beta=\alpha(k'+p)$
+with $0<\alpha=\alpha'\le1$. On $\beta=\alpha\gamma$ and
+$0<\alpha<1$ use $\gamma=a'+p-1>0$,
+$k'=a'-1+1/\alpha$ and $\alpha=\alpha'$. This follows by
+canceling the leading pole before applying the guard. The source
+quantity $\gamma-p$ can then be nonpositive and need not be a
+coordinate in our guarded cube. The Gaussian line is
+$\alpha=1,\ \beta=\gamma>0$. The zero-order and infinite-$k$
+limits extend the family. They do not supply additional positive,
+finite original generator indices. This distinction prevents omitting
+a canceled source or counting it as a second fitted law.
+
+\subsection{A countable construction without an unknown optimal level}
+
+For a spanning encoded algebraic input let $K_m$ be the positive
+weight boxes in Section~14, including the whole shape cube. Use the
+weighted fit map, and let $l$ denote its log likelihood. Each box
+is compact, with scatter at least $W2^{-m} S_X$ in Loewner order by
+weighted centering. Construct a finite cover $\mathcal C_{mj}$ by
+closed boxes of diameter at most $2^{-j}$ with rational interval
+enclosures $[l_C,u_C]$ of $l(C)$ of width at most $2^{-j}$.
+Ordinary compact subdivision suffices by Sections 2--4, since weights
+stay positive. At stage $j$ take the largest of all lower endpoints
+produced so far on $K_1,\ldots,K_j$, denoted $b_j$. Use only levels
+$m\le j$ at this stage. Set
+\[
+ E_{mj}=\bigcup_{C\in\mathcal C_{mj}:\,u_C\ge b_j}C,
+ \qquad
+ F_{mj}=\bigcap_{i=m}^j E_{mi}.
+\]
+The same computation can incorporate extra finite witnesses into $b_j$.
+Every retained box can be checked against the recorded rational bounds.
+
+\begin{theorem}[Exact limit description]\label{th:exhaustion}
+For every dimension, spanning sample and multiplicity vector,
+\[
+ \widehat{\mathcal M}_X
+   =\bigcup_{m\ge1}\bigcap_{j\ge m}y(F_{mj}).
+\]
+The right side requires only finite interval computations at each
+stage and no stationary root counts. If $L_*>B_X$, one effectively
+found $m$ suffices. For fixed $m$ an empty intersection is detected
+at a finite stage. Otherwise the decreasing images converge in
+Hausdorff distance to their intersection.
+\end{theorem}
+\begin{proof}
+A maximizer has positive posterior weights by Proposition~\ref{prop:support},
+hence is in some $K_m$. Its value dominates every lower endpoint, so
+all covering stages retain that preimage. Conversely every finite fit
+is dominated by a weighted one by the touching minorant in that
+proposition. Thus $b_j\uparrow\log L_*$ by exhaustion and shrinking
+enclosure widths. If a fixed output occurs at every stage, compactness
+of its nested nonempty preimages in $K_m$ gives a common preimage.
+Its value is at least $b_j-2^{-j}$ for each $j$, proving optimality.
+The strict case follows from Proposition~\ref{pr:strict}. Nested
+compactness proves finite emptiness on a fixed box. A sequence of
+retained outputs staying a fixed positive distance from the nonempty
+intersection would have a convergent subsequence whose limit belongs
+to every stage, which is impossible.
+\end{proof}
+
+This is a limit representation. It does not give a stopping time for
+arbitrary simultaneous emptiness or a finite two-sided accuracy test.
+Taking a closure after the union can add singular geometries. For an
+explicit continuum with both inclusions proved in finite form see
+Sections~8--10. The package claims complete recovery only when a
+finite certificate supplies both inclusions.
+
+\paragraph{Coverage of candidates.}
+On a smooth open reduced stratum every maximum solves the free score
+equations. On a face use tangent scores and all feasible one-sided
+directions in every incident representation. At an intersection the
+relative interior of the smallest stratum still supplies necessary
+scores. A positive Hessian direction in the tangent space excludes a
+maximum. A singular Hessian, flat direction or unresolved sign retains
+the candidate. Section~12 gives stronger tests for regular cases.
+The construction above requires none of these filters. Applied to a
+closed subbox of a stratum it compares against the \emph{same} global
+lower sequence, so the disappearance of all boxes there certifies
+exclusion. A countable compact exhaustion of each open stratum
+includes every finite candidate, even on singular stationary sets.
+Only a proved finite cover, a suitable bound near the missing faces,
+or an exact analytic comparison can turn these exclusions into a
+finite elimination of a noncompact family.

@@ -1,0 +1,76 @@
+\section{Using a certificate and reading the evidence}\label{sec:practice4}
+
+Run \texttt{z <- mleSetPN(x)} and
+\texttt{verifyMLESetPN(x,z,details=TRUE)} on the identical data.
+The verifier returns a validity flag for the record and separate
+flags for established fields. An unresolved result can have a valid
+record. A finite likelihood witness supplies a lower bound. Only a
+five-family comparison supplies a complete winning set.
+
+\begin{center}
+\begin{tabular}{@{}lp{.64\linewidth}@{}}
+\toprule
+Attainment field & Meaning and permissible conclusion\\
+\midrule
+\texttt{unbounded} & No finite supremum. The Gaussian can collapse on
+an affine deficient sample.\\
+\texttt{nonattained} & Finite supremum, no finite maximizing law.
+The proof exhibits escape and rules out every finite competitor.\\
+\texttt{attained} & Some finite optimizer exists. Use the separate
+set status for the exact laws, multiplicity and representatives.\\
+\texttt{unresolved} & The available arguments did not decide
+existence. Independently verified exclusions may still be used.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The package accepts up to eight variables and 1,000 labeled rows.
+The proofs above specify their own scopes. For example, the general
+weight exhaustion is a mathematical construction, and the open
+simplex recovery of Sections~8--10 is a separate exact construction.
+The bounded joint fitter has a different parameter domain. None of
+these facts supplies a universal finite routine for arbitrary
+algebraic inputs in the package.
+
+\paragraph{Three readings of a result.}
+For $x=(0,1,9)$ the strict witness of Section~18 settles existence
+on the unrestricted geometry domain at the guard. Reporting its
+location as the MLE would require a separate global optimality
+proof. For $x=(0,0,0,1,1)$ there is a single Gaussian winner by
+Section~7. Its mean is $2/5$ and its variance is $6/25$.
+Its infinitely many shape representatives form the union in
+Section~15. For $x=(0,0,0,1)$ the critical site has $A=3/2$.
+The frequent-site test of \emph{PNd-Isolated-Identities},
+Section~11, rules out every finite competitor. Here the set really
+is empty. A list of zero elements and a missing list therefore
+have different mathematical meanings.
+
+\paragraph{Reading the comparison.}
+On the 3,909 historical designs, the number of resolved attainment
+questions rose from 2,513 to 3,141. The number of completely resolved
+sets rose from 734 to 817, counting empty sets. All 75 additional
+nonempty sets were Gaussian singletons. The historical designs
+informed development. On the separate 32 held-out designs,
+each version decided nine attainment questions and five sets,
+all five empty. These are design counts. Neither the generic
+theorems nor these observations estimate success probabilities
+on future samples. The accompanying development report separates
+the reference calculations, software limits and remaining risks.
+
+\paragraph{Sources and dependencies.}
+The first fourteen sections adapt the project manuscript
+\emph{Exact attainment and recovery of global maximizing distributions}
+(ER). CO denotes \emph{PNd-Certified-Optimizer}, SC
+\emph{PNd-Symbolic-Certificates}, ET \emph{PNd-Exact-Tests-R} and
+AS \emph{PNd-After-Summation}. The historical supplement refers to
+the ER checks reproduced with the verification materials.
+The source inventory, theorem matrix and register identify the
+earlier arguments and their remaining qualifications.
+Classical gamma ratio, beta integral and trigamma identities use
+the conventions of the NIST Digital Library of Mathematical
+Functions, \href{https://dlmf.nist.gov/5.11}{Section 5.11},
+\href{https://dlmf.nist.gov/5.12}{Section 5.12} and
+\href{https://dlmf.nist.gov/5.15}{Section 5.15}.
+The new results are research claims submitted for review.
+Independent computation checks specified inequalities and examples.
+It cannot by itself validate a universal theorem.
