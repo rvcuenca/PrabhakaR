@@ -170,7 +170,7 @@
     z
 }
 
-.pms_compute <- function(X,ctl) {
+.pms_compute <- function(X,ctl,extended=FALSE,replay=FALSE,trial=NULL) {
     q <- gmp::as.bigq
     n <- nrow(X)
     d <- ncol(X)
@@ -179,6 +179,7 @@
                          max_windows=ctl$max_windows)
     S <- .pms_sites(X)
     z <- .pms_base(X,ctl,old,S)
+    if (extended) z$schema <- 2L
     if (old$status=="unbounded") return(.pms_empty(z,TRUE))
     M <- .pms_empirical(S$x,S$primitive)
     ca <- .pms_canonical(S,old,ctl)
@@ -233,10 +234,28 @@
     if (H$exclude_at_guard || (strict && 2L*A==1L && (G$split || "split_flats" %in% codes)))
         z$excluded_slices <- "Student at A_X"
 
+    if (extended && d>=2L && !no && !gaussian) {
+        if (!H$exclude_gaussian) {
+            R <- .pms_radial(M$Q,A,p,ctl)
+            z$stops <- union(z$stops,R$stop)
+            if (!is.null(R$method)) {
+                z$proof$radial <- R
+                gaussian <- strict <- yes <- TRUE
+            }
+        }
+        if (!yes) {
+            B <- .pms_block(A,p,S$primitive,ctl)
+            z$stops <- union(z$stops,B$stop)
+            if (!is.null(B$numerator)) {
+                z$proof$block <- B
+                no <- TRUE
+            }
+        }
+    }
     # Submodel evidence is deliberately separate from full-set transfer.
     line <- NULL
     if (d==1L) {
-        line <- .pms_line(ca$Y[,1L],A,ctl)
+        line <- .pms_line(ca$Y[,1L],A,ctl,extended)
         z$proof$line <- line
         z$stops <- unique(c(z$stops,line$stops))
         z$student <- line$student
@@ -245,6 +264,15 @@
         no <- no || line$nonattained
         strict <- strict || line$strict
         yes <- yes || line$attained || strict
+        if (extended && !no && !gaussian && !line$exact) {
+            extra <- .pms_line4(S,M,ctl,replay,trial,search=!strict)
+            z$proof$line4 <- extra$proof
+            z$stops <- union(z$stops,extra$stops)
+            if (extra$exclude_gaussian)
+                z$excluded_families <- union(z$excluded_families,"Gaussian")
+            if (extra$gaussian) gaussian <- TRUE
+            if (extra$strict) strict <- yes <- TRUE
+        }
         if (!is.null(line$separation)) z$multiplicity$separation <- line$separation
         if (line$student$status=="empty" || (strict && isFALSE(line$student$strict)))
             z$excluded_slices <- "Student at A_X"
@@ -301,7 +329,7 @@ mleSetPN <- function(x,...,max_flats=10000L,max_work=10000000L,max_windows=10000
         max_pairs=max_pairs,max_basis=max_basis,max_prefix=max_prefix,max_direction=max_direction,
         max_centers=max_centers,max_moments=max_moments,max_degree=max_degree,
         max_refine=max_refine,max_bits=max_bits))
-    .pms_compute(.c32_data(x),ctl)
+    .pms_fibers(.pms_compute(.c32_data(x),ctl,extended=TRUE))
 }
 
 print.PN_mle_set <- function(x,...) {

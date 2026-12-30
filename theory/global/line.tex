@@ -1,0 +1,199 @@
+\section{Strict witnesses and a multiplicity correction on the line}
+\label{sec:line4}
+
+Let $d=1$ and suppose there are at least two distinct observations.
+Use primitive counts $m_i$ after dividing by their greatest common
+divisor. Let $n=\sum_i m_i$, $m=\max_i m_i$, $N=n-m$,
+$A=m/(2N)$, $s=A+1/2=n/(2N)$ and
+$K_b=\Gamma(b+1/2)/\Gamma(b)$. Write $V$ for the empirical variance
+with divisor $n$. Suppress the common factor $(2\pi)^{-n/2}$.
+Products without site weights below run over individual rows, including
+repeats. The point escape formula specializes to
+\[
+ H_e=\max_{c:\,m_c=m}\ \prod_{x_i\ne c}\frac{2}{(x_i-c)^2},
+ \qquad B_X=K_A^n H_e^s.
+\]
+Here the determinant-one matrix in the point formula equals $1$.
+To see the constant directly, use the face formula of Section~4.
+The sole pivot cut collapses at a maximizing site $c$, and in the
+attaining path the weighted center differs from $c$ by $O(t)$
+while scatter has order $t$. At fixed first shape $A$ the raw
+central height and leading tail coefficient are respectively
+$K_A L(1/2)$ and $K_A L(-A)$ with $L$ the moment factor of
+Section~1. For the latter identity, integrate the raw kernel against
+$q^{s-\epsilon-1}$ and multiply by $\epsilon$. The gamma transform
+gives $\epsilon\Gamma(s-\epsilon)\E S^{-A+\epsilon}\to K_A L(-A)$,
+while the tail expansion in Section~3 gives the tail coefficient.
+The raw scatter rescaling cancels by $m/2=AN$. Concavity of
+$\log L$ gives $L(1/2)^m L(-A)^N\le1$, by a limit at cancellation.
+Student reaches equality. Every critical flat is a site of maximal multiplicity. Using only one
+tied site can reverse an escape comparison. For example, at $0,1,9$
+the three products are $4/81,1/16,1/1296$.
+
+\subsection{Exact tests at finite proposals}
+\begin{theorem}\label{thm:line4witness}
+The empirical Gaussian has likelihood above $B_X$ precisely when
+$H_e(eVK_A^2)^N<1$. The strict reverse inequality excludes the
+whole Gaussian family. For raw location $u$, raw scatter $v>0$ and
+$q_i=(x_i-u)^2/(2v)$ put
+\[
+ H=v^{-N}\prod_i(1+q_i)^{-1},\qquad
+ Z=\prod_i\left(1-z+\frac{zs}{A(1+q_i)}\right).
+\]
+The linked law with $a=A$, $k=A/z$, $0<z<1$, satisfies
+\[
+ (L/B_X)^{2N}=(H/H_e)^n Z^{2N}.
+\]
+For any $z>0$ the corresponding Student law of shape $A+z$ and
+beta law of shapes $(A,z)$, with $z$ the second beta parameter,
+have log likelihood ratios $-\tfrac n2\log v-s\log H_e+
+\sum_i R(q_i)$, respectively, where
+\begin{align*}
+ R_{\mathrm S}(q)&=\log(K_{A+z}/K_A)-(s+z)\log(1+q),\\
+ R_{\mathrm B}(q)&=-\log K_{A+z}-q+
+ \log\sum_{j=0}^\infty\frac{(z)_j q^j}{(s+z)_j\,j!}.
+\end{align*}
+Any strict improvement proves full attainment independently of
+whether the proposing family can itself maximize.
+\end{theorem}
+\begin{proof}
+The optimized Gaussian likelihood is $(eV)^{-n/2}$. The linked
+mixing distribution puts probabilities $1-z,z$ on unit-rate gamma
+laws of shapes $A,A+1$. Integration gives the factor
+$K_A(1+q)^{-s}$ times the displayed bracket. The same integration
+at $A+z$ gives the Student result. For beta precision $S$, use
+$e^{-qS}=e^{-q}\sum_j q^j(1-S)^j/j!$ in
+$\mathbb E[S^{1/2}e^{-qS}]$. Monotone convergence and the beta
+integral yield the formula, including a lower bound at every finite
+truncation. Divide raw scatter by the raw mean precision
+($A+z$ for linked and Student, $A/(A+z)$ for beta) to obtain the
+mean-one representation. Compactness above escape gives the last
+assertion.
+\end{proof}
+
+At $0,1,9$ take $u=3/5$, $v=1/3$, $z=2/5$. Direct substitution
+gives $10727/10000<(16H)^3 Z^4<10728/10000$. Thus a search confined
+to critical Student fits can miss the evidence needed for full
+attainment. In fact no critical Student fit reaches escape here. Put $t=2v>0$
+and $P=\prod_{x\in\{0,1,9\}}((u-x)^2+t)$. The critical Student
+criterion is increasing in $t/P$. An interior maximum requires
+$P_u=tP_t-P=0$. Expanding the Sylvester determinant gives
+\[
+ \operatorname{Res}_u(P_u,tP_t-P)=55037657088\,t^6(t+16)(4t+1)(4t+81)>0 .
+\]
+If any such fit reached or exceeded escape, the slice would have
+a maximum by compactness above escape or by equality at that fit.
+This contradiction excludes the slice. The argument supplies no
+count of full winners.
+
+\paragraph{Rational Gaussian bounds.}
+For integer $r\ge0$ let $x=A+r$ and
+$c=\prod_{j=0}^{r-1}[(A+j)/(A+j+1/2)]^2$. Then
+\[
+ c(x-1/4)<K_A^2<c(x-1/4+1/(16x)).
+\]
+Indeed $f(x)=K_x^2$ has zero residual
+$x^2 f(x+1)-(x+1/2)^2 f(x)$. The two trial functions inside
+the bounds have residuals $1/16$ and
+$[-x/(x+1)-1/(4x)]/16$, respectively. Divide by the exact
+recursion and iterate to infinity, using $K_x^2/x\to1$ from
+Stirling's formula. This proves the strict signs.
+The code uses $r=8$ and encloses $e$ between
+$E=\sum_{j=0}^{20}1/j!$ and $U=E+1/(20\cdot20!)$ by the geometric
+tail bound. Indeterminate signs supply no certificate.
+
+\subsection{A Gaussian singleton with half the observations at one site}
+\begin{lemma}\label{lem:modal4}
+In modal units, choose precision $T$ so that its tilted mean at
+$q=1/2$ is one. For every nonconstant such precision,
+$F(q)=\mathbb E[T^{1/2}e^{-qT}]<e^{-q}$ on $[1/8,1]$.
+\end{lemma}
+\begin{proof}
+For $t>0$, $t\ne1$, write $J(t)=t-1-\log t$ and
+$y=-(q-1/2)(t-1)$. It suffices to prove $e^y-y<e^{J(t)/2}$.
+Indeed, multiply by $e^{-J(t)/2}$ and integrate. The linear
+term vanishes by the tilted mean condition, and the inequality
+is strict on a set of positive probability. Convexity in $y$
+reduces the claim to the endpoints.
+
+At $q=1/8$ use $b=3/8$, $z=\lvert t-1\rvert$,
+$J(t)\ge z-\log(1+z)$ and $e^y-y\le e^{bz}-bz$.
+The first inequality follows by differentiation for $t<1$ and
+is equality for $t>1$. The second follows from $\sinh u\ge u$
+for $u\ge0$. We need
+$e^z-(1+z)(e^{bz}-bz)^2>0$. The degree-ten Taylor polynomial
+of this difference equals $z^2P(z)$ where
+\[
+ P(z)=\sum_{j=2}^{10}\frac{1-f_j-j f_{j-1}}{j!}z^{j-2},
+ \qquad f_j=(2b)^j-2jb^j+2b^2\mathbf 1_{\{j=2\}} .
+\]
+For a short rational check write $a_i=[z^i]P$ and
+$D=974098582732800$. For $0\le k\le8$ the minimum over $k$ of
+$D\sum_{i=k}^8\binom ik6^{i-k}a_i$ is $59146117$ and that of
+$D\sum_{i=0}^{8-k}\binom{8-i}k6^i a_i$ is $350066678169600$.
+These are the coefficients of $D P(6+u)$ and
+$D(1+u)^8 P(6/(1+u))$, respectively, covering both intervals
+for $u\ge0$. At orders $j\ge11$ the subtracted coefficient
+times $j!$ is bounded above by $(3/4)^j+j(3/4)^{j-1}<1$,
+decreasing from $j=11$.
+
+At $q=1$ and $t=1-2u<1$, we have $0<u<1/2$ and
+$e^u-u<1+u^2\le e^{J(t)/2}$ by the series expansions.
+At $t=1+2u>1$, the derivative of
+$J(1+2u)/2-\log(e^{-u}+u)$ has the sign of
+$(2u^2-2u-1)e^u+1+4u$. This is at least
+$u(1-u/2+5u^2/6)>0$ by expansion, with equality of the two
+logarithms at $u=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:half4}
+Suppose $m=N$, and choose any site $c$ of multiplicity $m$.
+Put $h=\min_i m_i$ over occupied sites and
+\[
+ D_0=\frac{(4V)^m}{\prod_{x_i\ne c}(x_i-c)^2},\qquad
+ C=\min\{(8/5)e^{-3/8},(2/3)e^{1/2}\}.
+\]
+If $D_0\le C^h$, the unique maximizing law is the empirical
+Gaussian and its likelihood strictly exceeds escape.
+\end{theorem}
+\begin{proof}
+First, the required units exist. With the initial tilted mean $w$,
+Section~5 gives $qw(q)\ge q/(1/w(0)+q)$ since $A+1/2=1$.
+Continuity gives $q_0w(q_0)=1/2$. Multiply both precision and
+scatter by $2q_0$ to put this contact at $1/2$.
+In modal units set $F^*(q)=e^{-1/2}/(1/2+q)$.
+By the radial comparison of CO, Section~5, $F/F^*$ is nondecreasing
+up to radius $1/2$ and nonincreasing afterward, with maximum
+at most one. More explicitly, if $w$ is the tilted mean, the
+logarithmic derivative has the sign of $1/w-q-1/2$. The radial
+property for $(a+1/2)/w-q$ and monotonicity of $(a-1/2)/w$
+give both signs since $w(1/2)=1$. By Lemma~\ref{lem:modal4}
+the ratio for nonconstant precision is strictly below $1/C$
+outside $[1/8,1]$, using the nearer endpoint on each side.
+
+Pair each noncentral row $x$ with a distinct copy of $c$.
+For location $\mu$ and modal scatter $\Omega$,
+\begin{align*}
+ &[(\mu-c)^2+\Omega][(\mu-x)^2+\Omega]-\Omega(x-c)^2\\
+ &\hspace{30mm}=[(\mu-c)(\mu-x)+\Omega]^2 .
+\end{align*}
+Thus each pair under $F^*$ has likelihood at most
+$4 e^{-1}/(x-c)^2$, with this limit at $\mu=c$ as
+$\Omega\downarrow0$. Relative to the empirical Gaussian the
+supremum for $F^*$ is exactly $D_0$. A single outside site
+therefore costs at least $h$ strict factors $1/C$. If every site
+is inside, the strict Gaussian comparison holds at the same
+geometry. In either case every nonconstant fit loses.
+The Gaussian optimum is unique by direct maximization.
+Finally $B_X/G=D_0(e/(2\pi))^m<1$ because $h\le m$,
+$1<C<2<2\pi/e$. If two sites have mass $m$, both choices
+give the same $D_0=1$.
+\end{proof}
+
+The exponent $h$ makes this criterion invariant to replication
+even before primitive reduction. For example, at sites $0,5,6$
+with counts $5,2,3$ one has $D_0=4993273615984/4449462890625$,
+strictly between $C$ and $C^2$ by the rational bounds above.
+The single-row test misses the singleton. The implementation
+uses strict rational comparisons and can leave a theorem endpoint
+undecided.

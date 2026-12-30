@@ -1,0 +1,119 @@
+\section{The low-shape limit on a common radial scale}\label{sec:low4}
+
+For a fixed spanning sample the guarded problem stops at $A>0$.
+It includes $A\le a<1/2$ when $A<1/2$. Removing the guard or varying
+the sample can also expose $a\downarrow0$. A bound uniform only for
+$a\ge A$ does not address this second limit. We give a continuous
+extension for the rescaled kernel in both settings, including joint
+cancellation, and identify what is lost on returning to log units.
+
+Write $z=a/k$, $v=a+z$, $\delta=a(1-z)/v$ and $\theta=z/v$.
+Thus $\delta+(1+a)\theta=1$ and $k=(a+\delta)/(1-\delta)$, with
+$k=\infty$ at $\delta=1$. Use $0<a\le M$ and the entire closed
+range of $z,\alpha$. Let $U$ have the mean-one shifted law of
+Section~3 with indices $a+1,k+1/\alpha,\alpha$, interpreted as
+Student at infinite second shape. The inverse of the shifted second
+shape is $\alpha(1-\delta)/(1-\delta+\alpha(a+\delta))$,
+with zero at the removable corner $\delta=1,\alpha=0$.
+Put $h(t)=\E[U^p e^{-tU}]$.
+
+\begin{theorem}[Continuous rescaled profile]\label{th:low4}
+For $x=q/v$ and $s_a=a+p$ define
+\[
+ D(a,\delta,\alpha,x)=(1+x)^{s_a}v^{p-1}H(vx).
+\]
+It has a continuous extension to
+$[0,M]\times[0,1]^2\times[0,\infty]$. In this extension
+\begin{align*}
+ \frac{D}{(1+x)^{s_a}(1+a)^p}
+ &=\delta\int_0^1 t^{s_a-1}h((1+a)xt)\,dt
+       +\frac{1-\delta}{1+a}h((1+a)x),\\
+ D(a,\delta,\alpha,\infty)
+ &=\delta(1+a)^{-a}\Gamma(s_a)\E U^{-a}.
+\end{align*}
+The first line is for finite $x$. The error from using the second
+line for $x\ge1$ is $O_{M,p}(x^{-1/2})$ uniformly, even as $a\to0$.
+In particular the limiting tail value at $a=0$ is $\delta\Gamma(p)$.
+\end{theorem}
+\begin{proof}
+Use the independent beta mixture of Section~3 with $Y=(1+a)U/v$.
+The beta density contributes the coefficient $a(1-z)/v$ and the
+direct term contributes $z/v=(1-\delta)/(1+a)$. These are
+coefficients after scaling, not two probabilities. As a check, at
+$p=1$ and $x=0$ both means are one. The right side reduces to
+$\delta/(1+a)+(1-\delta)/(1+a)=1/(1+a)$ as required.
+At $z=1$ the beta term vanishes and $v=1+a$, also giving the
+correct scale on the Gaussian face. This proves the integral identity.
+The shifted first shape is at least one. Its mean-one laws vary
+continuously by Section~3 and their positive moments of any fixed
+order are uniformly bounded. The integral is dominated by a constant
+times $t^{p-1}$ on finite $x$ ranges. This proves continuity up to
+$a=0$, where the right side defines the extension.
+
+For the first term use $y=(1+a)xtU$ inside the expectation.
+After multiplication by $x^{s_a}(1+a)^p$, extension of the upper
+limit to infinity gives exactly the stated limit before the factor
+$(1+1/x)^{s_a}$. The omitted tail is bounded by
+\[
+ (1+a)^{-a-1/2}x^{-1/2}
+       \Gamma(s_a+1/2)\E U^{-a-1/2}.
+\]
+The direct coefficient is at most one on the whole compact domain.
+The direct term after the same scaling has the same bound with
+$\Gamma(s_a+1/2)$ replaced by $\sup_{y>0}y^{s_a+1/2}e^{-y}$.
+The negative moment stays uniformly bounded by the gamma moment
+bound in Section~3, since the shifted shape exceeds the requested
+order by $1/2$. The remaining factor is $1+O_{M,p}(1/x)$.
+Uniform convergence proves joint continuity at infinity.
+\end{proof}
+
+\paragraph{Consequences for coupled motion.}
+At finite $x$, $D$ is positive on every limiting shape face. With
+$\delta$ bounded away from zero it is bounded below on the whole
+compactification. For any moving mean and scatter eigenframe,
+\[
+ -\log\LL=\tfrac n2\log\det\Omega+n(p-1)\log v
+               +s_a\sum_i m_i\log(1+q_i/v)+O_{M,p,n,\inf\delta}(1).
+\]
+At $\delta=0$ the limiting tail vanishes. An absolute enclosure of
+$D$ cannot simply be logged there. In particular $z=\alpha=1$
+gives a Gaussian even when the source $a$ is small. For this corner
+use the uniform three-term comparison of \emph{PNd-Boundary-Rates},
+Section~3,
+\[
+ v^{p-1}H(vx)\asymp
+ e^{-(1+a)x}+\delta(1+x)^{-s_a}
+                +(1-\alpha)(1+x)^{-s_a-1}.
+\]
+Here Student uses $\alpha=0$. Taking minus the log of the largest
+of these terms incurs only bounded error, including switches
+between dominant terms. The continuous profile gives an exact limit.
+The imported comparison controls relative size near a zero limit.
+
+Suppose $a\to0$ and $v\to0$. Then $T$ tends to zero in probability
+by the mixture formula. The direct probability $z$ vanishes and for
+any fixed $b>0$ the beta multiplier exceeds $b v$ with probability
+$1-(b v)^a\to0$ since $v\ge a$. Tightness of $U$ finishes the proof.
+Nevertheless $\E T=1$ at every stage. On a compact set of mean-one
+scatters the bound at the center is $O(v^{1-p})$ and off any fixed
+neighborhood it is $O(v)$ by Theorem~\ref{th:low4}. With maximum
+site count $m$, at most $m$ rows can be in a sufficiently small ball
+around a moving center. Thus the likelihood is $O(v^{n-mp})$.
+Fixed scatter and center at this site with Student $a\to0$ give
+this exact order by the kernel formula. Hence divergence on a
+nonempty compact scatter range is possible precisely when $mp>n$.
+Shapes bounded away from zero are harmless by the moment bound,
+as are bounded shapes with $v$ bounded below by the continuous
+profile. At fixed data the guard excludes this route.
+
+\paragraph{The critical rate.}
+Take Student $a=A+\epsilon$ and shrink the normal scatter of a
+critical flat to $tI$ keeping the tangential geometry fixed and
+the center on the flat. As $\epsilon\to0$ and $t\downarrow0$, the
+ratio to the same path at $A$ is
+$t^{(n-m_F)\epsilon}(1+o(1))$. Indeed the finitely many on-flat
+terms are continuous and every off-flat radius is a positive
+constant times $1/t$ plus a bounded term. This displays the entire
+transition on the scale $\epsilon\log(1/t)$. Replacing a moving
+shape by its limit too early can change escape comparisons.
+Sections~2--4 allow nested scales without a prescribed frame.

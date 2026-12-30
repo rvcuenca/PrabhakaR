@@ -1,0 +1,312 @@
+\section{A Gaussian maximum from empirical radii}\label{sec:radial}
+
+This section gives a sufficient test using only the two extreme radii
+of the fitted Gaussian. It compares the Gaussian with all geometries
+and all five families simultaneously. The argument develops the
+support comparison of \emph{PNd-Exact-Recovery}, Sections 5 and 7.
+The free split and its first scalar bound come from Section 4 of the
+research brief. We sharpen the normalization, allow wider splits and
+prove convergence of the geometry directly.
+
+Use distinct sites $x_i$ with frequencies $\lambda_i=m_i/n$,
+empirical mean $\bar x$ and covariance $S_X$ with divisor $n$.
+Assume affine spanning. Let $G$ be the empirical Gaussian likelihood,
+in the same units as $L$. Put
+\[
+ Q_i=\tfrac12(x_i-\bar x)^\top S_X^{-1}(x_i-\bar x),\qquad
+ p=d/2,\quad s=A+p,\quad \rho=A-\tfrac12.
+\]
+Here $A$ can also be any imposed lower shape bound above the
+critical guard. Write $a$ for the reduced first shape.
+
+\begin{theorem}\label{thm:radial}
+Suppose $d\ge2$, $A\ge1/2$ and $\max_i Q_i\le p+\rho$.
+If all $Q_i=p$, the conclusion below holds directly. Otherwise set
+\[
+ \ell=1-\frac{\rho}{p+\rho-\min_i Q_i},\quad
+ C_A=\max(1,A).\]
+\[
+ b=\begin{cases}p,&p\ge2,\\ p+1,&1\le p<2,\end{cases}
+ \qquad \kappa_0=1-\frac{2(p-1)}{2b+s}.
+\]
+Then $0<\ell<1$. Either of the following strict inequalities suffices.
+For $\ell\le1/2$, take any $\max(\kappa_0,2\ell)\le\kappa\le1$
+and test
+\begin{equation}\label{eq:radial-threshold}
+ \kappa s+\log\frac{C_A\ell}{\kappa p}
+ +\frac{\kappa}{2\ell}\log(1-\ell)
+ +\left(\frac{\kappa}{\ell}-1\right)\log(1-\ell/\kappa)<0.
+\end{equation}
+For any $0<\ell<1$ one can instead test
+\begin{equation}\label{eq:radial-wide}
+ s+\log\frac{C_A\ell}{p}-\frac32+\frac{\ell}{4}<0 .
+\end{equation}
+The empirical Gaussian is then the unique maximizing law for
+$a\ge A$, including the Gaussian. Every maximizing sequence has
+mean-one precision tending to one in probability and geometry
+tending to $(\bar x,S_X)$. In particular, the escape supremum
+for this domain is strictly below $G$.
+\end{theorem}
+
+For a simplex the radii are $Q_i=(1/\lambda_i-1)/2$ and the
+critical $s$ is $1/(2\min_i\lambda_i)$, by taking complements of
+vertex subsets. The radius formula follows from the identity
+projection on the augmented site columns. For counts $(3,5,5,5,5)$
+this gives $p=2$, $s=23/6$, $\ell=3/23$.
+The original test $\kappa=1$ fails, whereas $\kappa=35/47$ works.
+Indeed, with $E=\sum_{j=0}^8 1/j!$ and $U=E+1/(8\cdot8!)$,
+a geometric tail bound gives $E<e<U$. Clearing powers gives
+\[
+ E^{23}(11/92)^6(20/23)^{63}>1,\qquad
+ U^{805}(517/3220)^{282}(20/23)^{805}(664/805)^{1328}<1 .
+\]
+
+\subsection{Why the radial reduction is valid}
+
+Let $T$ denote mean-one precision, $H(q)=\mathbb E[T^p e^{-qT}]$,
+$w(q)=-(\log H)'(q)$ and $R(q)=s/w(q)-q$.
+Nonconstant $T$ makes $w$ strictly decreasing by the variance
+under exponential tilting.
+
+\begin{lemma}\label{lem:radial-crossing}
+For every nonconstant reduced precision with $a\ge A$, $R$ is
+nonincreasing up to its first zero, and nonpositive thereafter.
+\end{lemma}
+\begin{proof}
+First use raw precision $S$, replacing $s$ by $s_j=a+p+j$,
+and set $h_j(u)=\mathbb E[S^{p+j}e^{-uS}]$,
+$w_j=h_{j+1}/h_j$, $g_j=u w_j$, $R_j=s_j/w_j-u$.
+For Student $R_j=1$. For the linked law the gamma mixture gives
+$R_j=1-[k-a+(s_j+1)/(1+u)]^{-1}$, which has the stated property.
+
+For $0<\alpha\le1$ and finite $k$, the moments are
+$\Gamma(a+v)\Gamma(\alpha k)/[\Gamma(a)\Gamma(\alpha(k+v))]$.
+Put $D_j(z)=\Gamma(x+\alpha)/\Gamma(x)$,
+$x=\alpha(k+p+j+z)$. For $\alpha<1$, integration by parts gives
+\[
+ D_j(z)=\frac{\alpha}{\Gamma(1-\alpha)}
+ \int_0^1(1-t^x)t^{\alpha-1}(1-t)^{-1-\alpha}\,dt.
+\]
+Subtract $D_j(0)$ and put $v=t^\alpha$. The difference is
+$\int_0^1(1-v^z)\,d\nu_j(v)$ with a positive measure satisfying
+$\int(1-v)\,d\nu_j(v)<\infty$. Multiplying coefficient $l$ of
+$h_{j+1}$ by $D_j(l)$ gives coefficient $l$ of
+$s_j h_j-u h_{j+1}$. Consequently
+\[
+ R_j(u)=
+ \begin{cases}
+ D_j(0)+\displaystyle\int_0^1
+    [1-h_{j+1}(uv)/h_{j+1}(u)]\,d\nu_j(v),&\alpha<1,\\[2pt]
+ k+p+j-g_{j+1}(u),&\alpha=1.
+ \end{cases}
+\]
+The gamma ratio estimate gives entire series, and
+$1-v^l\le l(1-v)$ justifies termwise integration and differentiation.
+
+On any fixed $[0,M]$, $M>0$, we have
+$w_j(u)\le w_j(0)=O((1+j)^{1-\alpha})$ by the moments.
+Thus $R_j>0$ for all sufficiently large $j$. For these $j$ we
+claim $g_j'>0$. A failure at $u>0$ forces $R_j'(u)>0$ since
+$R_j=u(s_j/g_j-1)$. The recursion then gives a failure of
+$g_{j+1}'>0$ at some $0<u_1\le u$. Indeed the logarithmic
+derivative of the displayed ratio is
+$[g_{j+1}(u)-g_{j+1}(uv)]/u$. But
+$g_j'=w_j[1-u(w_{j+1}-w_j)]$ then implies
+$w_{j+1}(u_1)\ge w_j(u)+1/M$. Iteration contradicts sublinear
+growth. The recursion now gives $R_j'<0$ for all large $j$.
+
+Descend in $j$. Until the first zero $\tau$ of $R_{j+1}$,
+$g_{j+1}=s_{j+1}u/(u+R_{j+1})$ has positive derivative by
+induction, giving $R_j'<0$ up to that zero. If $\tau$ exists,
+$w_{j+1}/w_j=1+(1+R_j')/s_j$ gives $g_j(\tau)>s_j$.
+For $u>\tau$, $g_{j+1}(ut)\ge g_{j+1}(\tau t)$ for $0<t\le1$,
+since $g_{j+1}$ increases before $\tau$ and stays at least
+$s_{j+1}$ afterward. Integrating this inequality against $dt/t$
+from $v$ to one shows $R_j(u)\le R_j(\tau)<0$ by the recursion.
+The case $\alpha=1$ follows directly. This proves the claim on
+every compact interval. Rescaling to mean one preserves the signs
+and monotonicity. Replacing $a+p$ by $s$ subtracts the nonnegative
+nondecreasing function $(a-A)/w(q)$.
+\end{proof}
+
+\subsection{Reduction to two posterior weights}
+
+\begin{proof}[Proof of Theorem~\ref{thm:radial}]
+For a nonconstant precision define
+$g(w)=\inf_{q\ge0}e^{qw}H(q)$ and $C(w)=w^{-s}g(w)$.
+At the posterior weight $w_i=w(q_i)$ of a fitted half squared
+radius $q_i$, the affine minorant $\log g(w_i)-w_i q$ touches
+$\log H$ by convexity. Maximizing the resulting weighted Gaussian
+criterion in location and scatter gives
+\[
+ (L/G)^{1/n}\le
+ \left(\frac{\det S_X}{\det S_w}\right)^{1/2}
+          \prod_i g(w_i)^{\lambda_i},
+ \quad S_w=\sum_i\lambda_i w_i(x_i-\mu_w)(x_i-\mu_w)^\top,
+ \quad \mu_w=\frac{\sum_i\lambda_i w_i x_i}{\sum_i\lambda_i w_i}.
+\]
+In fact centering minimizes the quadratic sum, and
+$t-1-\log t\ge0$ applied to the eigenvalues of the relative
+scatter proves the remaining optimization.
+
+With $v_i=(1,x_i^\top)^\top$ and $\bar w=\sum_i\lambda_i w_i$,
+$\det\sum_i\lambda_i w_i v_iv_i^\top=\bar w\det S_w$.
+Divide its Cauchy--Binet expansion by the value at unit weights
+to get a probability average of basis products. The inclusion
+probability of $i$ is $\lambda_i(1+2Q_i)$ by differentiation at
+unit weights, using centered coordinates. Jensen's inequality
+for the logarithm gives
+\[
+ (L/G)^{1/n}\le \sqrt{\bar w}\prod_i w_i^{c_i} C(w_i)^{\lambda_i},
+ \qquad c_i=\lambda_i(p+\rho-Q_i)\ge0,\qquad \sum_i c_i=\rho.
+\]
+Here $\sum\lambda_i Q_i=p$. For radii past a first zero of $R$,
+raise their weights to the weight at that zero. This increases
+the bound weakly since $(\log C)'(w(q))=-R(q)$.
+On the retained interval $\log C$ is concave by
+Lemma~\ref{lem:radial-crossing}. Use adjusted weights from here
+until the convergence argument.
+
+When $Q_i=p$ for all $i$, Jensen bounds the result by
+$\bar w^{-p}g(\bar w)$. Otherwise $\rho>0$ and $0<\ell<1$.
+Split each frequency into $h_i=c_i/(p+\rho-\min Q_i)$ and
+$\lambda_i-h_i$, nonnegative groups of masses $1-\ell,\ell$.
+Writing $w_H,w_L$ for the two group averages, use concavity of
+$\log C$ on both groups and of $\log w$ on the first. This gives
+\begin{equation}\label{eq:radial-split}
+ (L/G)^{1/n}\le\sqrt{\bar w}\,w_H^\rho C(w_H)^{1-\ell}C(w_L)^\ell,
+ \qquad \bar w=(1-\ell)w_H+\ell w_L .
+\end{equation}
+If $w_H\le w_L$, further averaging bounds this by
+$\bar w^{-p}g(\bar w)$. For any $w>0$, testing $q=p/w$ gives
+\begin{equation}\label{eq:radial-rigidity}
+ w^{-p}g(w)\le\mathbb E[(T/w)^p e^{p(1-T/w)}]<1
+\end{equation}
+because the integrand has a unique maximum of one at $T=w$.
+
+\medskip
+\noindent\textbf{Two contacts.}
+Suppose $w_H>w_L$ with corresponding radii $U<V$.
+On $[U,V]$, $0\le(1/w)'\le1/s$.
+Interpolate $1/w$ by a constant, a segment of slope $1/s$,
+and a constant, matching both endpoints. The earliest and latest
+placements bound $1/w$ pointwise from above and below. By continuity
+some placement makes the integral of the reciprocal equal
+$\int_U^V w(q)\,dq$. On the segment write the interpolant as
+$(q+c)/s$, where $c\ge R(V)\ge0$. If $c=0$, this is the latest
+placement. Equality of integrals forces exact interpolation,
+so strict decrease of $w$ eliminates the constant pieces and
+$R$ vanishes throughout $[U,V]$, contradicting the first-zero
+restriction. Thus $c>0$.
+
+Put $u=cw_H/s$, $v=cw_L/s$ and $x=1-v/u$, so $0<v<u\le1$.
+Let $E_t(y)=t^s e^{s(1-t-ty)}$. For some $D>0$,
+\[
+ c^p H(cy)\ge D f(y),\quad
+ f(y)=\begin{cases}
+ E_u(y),&0\le y\le1/u-1,\\
+ (1+y)^{-s},&1/u-1\le y\le1/v-1,\\
+ E_v(y),&y\ge1/v-1 .
+ \end{cases}
+\]
+Matching at $U/c$ also matches at $V/c$ by the integral condition.
+The two exponentials are supporting tangents on the log scale.
+Between their junctions $H^{-1/s}$ is convex since $R'\le0$.
+Its chord there is bounded above by the line from the middle
+piece after taking the power $-1/s$, proving the inequality.
+
+Define $z=s(1-u)$ and
+\[
+ m=\frac{\int_0^\infty y^{p-1}f(y)\,dy}
+          {\Gamma(p)s^{-p}u^A e^{s(1-u)}}.
+\]
+The denominator integrates the full left exponential.
+By Tonelli, \[\int_0^\infty y^{p-1}c^p H(cy)\,dy=\Gamma(p).\]
+At either contact $w=st/c$, $t=u,v$, we have
+$C(w)=Dc^A s^{-s}e^{s(1-t)}$.
+Substitution into \eqref{eq:radial-split} gives, with $t=\ell x$,
+\begin{equation}\label{eq:radial-ratio}
+ (L/G)^{1/n}\le\frac{\sqrt{1-t}\,e^{(s-z)t}}{m},\qquad
+ m=1+e^{-z}\int_0^x(1-r)^{A-1}J_p(z+sur)\,dr ,
+\end{equation}
+where $J_p(y)=\Gamma(p)^{-1}\int_0^\infty h e^{-h}(y+h)^{p-1}\,dh$.
+For the second identity differentiate the numerator of $m$ with
+respect to $x$ at fixed $u$. The moving endpoints cancel,
+$\partial_x\log E_v(y)=[svy-s(1-v)]/(1-x)$ on the right wing,
+and $h=svy-s(1-v)$ gives the integrand. At $x=0$, $m=1$.
+
+\medskip
+\noindent\textbf{A stronger normalization.}
+For $Y$ of unit-rate gamma shape $p+1$,
+$J_p(z)/p=\mathbb E[(1+z/Y)^{p-1}]$.
+For $p\ge2$ apply Jensen in $1/Y$ with mean $1/p$.
+For $1\le p<2$ apply Jensen in $Y$ with mean $p+1$,
+since $(1+z/y)^{p-1}$ is convex in $y>0$ by differentiation.
+Thus $J_p(z)/p\ge(1+z/b)^{p-1}$.
+As $0\le z\le s$ and $\log(1+r)\ge2r/(2+r)$ for $r\ge0$,
+monotonicity of $J_p$ gives, for $\kappa_0\le\kappa\le1$,
+\[
+ m\ge1+p e^{-\kappa z}\int_0^x(1-r)^{A-1}\,dr
+ \ge1+(px/C_A)e^{-\kappa z}.
+\]
+The last integral is at least $x$ for $A\le1$ and at least $x/A$
+for $A\ge1$.
+
+Write $y=t/\kappa$. For $0<y<1$ maximize the logarithm of
+the resulting bound in \eqref{eq:radial-ratio} over all real $z$.
+The optimal $(px/C_A)e^{-\kappa z}$ equals $y/(1-y)$, giving
+\[
+ \frac{\log(L/G)}{ny}\le
+ \kappa s+\log\frac{C_A\ell}{\kappa p}+\Phi_\kappa(y),\qquad
+ \Phi_\kappa(y)=\frac{\log(1-\kappa y)}{2y}
+                       +(1/y-1)\log(1-y).
+\]
+For $y\le1/2$ this function increases. Indeed its power series has
+constant $-1-\kappa/2$ and coefficient
+$(1/j-\kappa^{j+1}/2)/(j+1)$ for $y^j$, $j\ge1$,
+so $\Phi_\kappa'\ge\Phi_1'$. Using
+$-\log(1-y)>2y/(2-y)$ by differentiation gives
+$\Phi_1'>(1/2-y)/[(2-y)(1-y)]$.
+Evaluation at $y=\ell/\kappa$ proves \eqref{eq:radial-threshold}
+sufficient. For $\kappa=1$ all coefficients after the linear
+term are nonpositive, so $\Phi_1(y)\le-3/2+y/4$ on $(0,1)$.
+This proves the wider test \eqref{eq:radial-wide}.
+The Gaussian itself has unique optimal geometry by the same
+scatter inequality used above.
+
+\medskip
+\noindent\textbf{Rigidity near equality.}
+On the branch $w_H>w_L$ either strict test gives
+$\log(L/G)/n\le-\epsilon y$ with fixed $\epsilon>0$.
+Consequently $x\to0$ along any maximizing sequence on that branch.
+Averaging just the $C$ factors in \eqref{eq:radial-split} gives
+the bound $(1-\ell x)^{-\rho}\bar w^{-p}g(\bar w)$.
+Thus in every case \eqref{eq:radial-rigidity} forces
+$T/\bar w\to1$ in probability, since the integrand stays uniformly
+below one away from its unique maximum.
+
+The adjusted mean $\bar w$ stays bounded by $\mathbb E T=1$ and
+$\Pr(T>\bar w/2)\to1$. All fixed positive integer moments of $T$
+are bounded uniformly. Indeed the raw gamma moment factor
+$\Gamma(a+j)/\Gamma(a)$ is multiplied by a log-concave function
+of $j$ equal to one at zero, by the precision formula. Mean
+normalization therefore bounds $\mathbb E T^j$ by
+$\prod_{r=0}^{j-1}(1+r/A)$. Uniform integrability now gives
+$\bar w\to1$, $T\to1$ in probability and $w(0)\to1$.
+The original mean of the posterior weights divided by $\bar w$
+must tend to one, since clipping increased the bound by at least
+the square root of the reciprocal of this ratio.
+Each original weight is bounded above by $w(0)$, so all tend to one.
+
+It follows that $\mu_w\to\bar x$ and $S_w\to S_X$ for the
+original weights. The weighted Gaussian optimization gap tends to
+zero. Twice this gap per observation is the sum of
+$r-1-\log r$ over eigenvalues $r$ of
+$\Omega^{-1/2}S_w\Omega^{-1/2}$, plus the original mean weight
+times $(\mu-\mu_w)^\top\Omega^{-1}(\mu-\mu_w)$.
+Each term must vanish, giving the claimed geometric convergence.
+The same statement holds on the Gaussian subsequence.
+Equality of escape and $G$ would permit choosing one point
+outside each successive compact exhaustion set with likelihood
+tending to $G$, a contradiction.
+\end{proof}

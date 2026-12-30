@@ -81,7 +81,7 @@ local({
         switch(j,b$maximizers[[2L]] <- NULL,b$maximizers[[1L]]$polynomial[1L] <- "3",
             b$maximizers[[1L]]$interval <- c("0","1"),b$domain$shape <- "free",
             b$proof$line$transfer <- FALSE,b$control$max_degree <- 65L,
-            b$guard <- "0",b$multiplicity$exact <- 1L,b$schema <- 2L,
+            b$guard <- "0",b$multiplicity$exact <- 1L,b$schema <- 3L,
             b$coverage <- "Student",b$maximizers[[2L]] <- b$maximizers[[1L]],
             b$proof$line$proof$comparison$selected <- 2L)
         stopifnot(!verifyMLESetPN(X,b))

@@ -1,0 +1,229 @@
+\section{From critical Student fits to all maximizing laws}
+\label{sec:cell-transfer}
+
+A complete comparison within one family transfers to the full model
+only after the other competitors have been controlled. This section sharpens the power test of
+\emph{PNd-Exact-Tests-R} (ET, Sections 2--3) in two ways. We restrict
+the admissible scores using the common precision law. When a finite
+Student trial meets an upper bound on escape, it suffices to test
+finite winners, even at equality. We then give an exact implementation
+of a sufficient condition on the line.
+
+\subsection{A necessary cone condition at finite fits}
+
+Write $f_i=m_i/n$ for the site fractions, $r_i=x_i-\mu$,
+$q_i=r_i^\top\Omega^{-1}r_i/2$, $p=d/2$, $s=A+p$, and
+$\langle u\rangle=\sum_i f_i u_i$. For a mean-one precision $T$ put
+\[
+ H_j(q)=\mathbb E[T^{p+j}e^{-qT}],\qquad
+ w_j(q)=H_{j+1}(q)/H_j(q),\qquad w_i^*=w_0(q_i).
+\]
+All required nonnegative moments exist. Differentiation gives
+$w'_0(q)=-\operatorname{Var}_q(T)$, where the tilt has density
+proportional to $T^p e^{-qT}$ relative to the original precision law.
+Thus the weights decrease strictly unless $T$ is constant. Equal
+radii always have equal weights.
+
+\begin{lemma}[Elimination by the geometry scores]\label{lem:cone-scores}
+Let $v_i=f_i(r_i,\operatorname{vech}(r_i r_i^\top))$, where the two
+blocks are stacked and $\operatorname{vech}$ lists the lower triangle.
+For distinct ordered radii $u_1<\cdots<u_b$ let
+$c_j=\sum_{q_i\le u_j}v_i$ and $y=(0,\operatorname{vech}\Omega)$.
+At any finite non-Gaussian maximum there exist $t_1,\ldots,t_b>0$
+such that
+\[
+                         y=\sum_{j=1}^b t_j c_j .
+\]
+In particular a vector $v$ with $v^\top c_j\ge0$ for every $j$
+and $v^\top y\le0$, with at least one strict inequality, excludes
+that geometry for every non-Gaussian family.
+\end{lemma}
+
+\begin{proof}
+The location and scatter derivatives give $\sum_i v_i w_i^*=y$.
+Take $t_j=w_0(u_j)-w_0(u_{j+1})$ for $j<b$ and $t_b=w_0(u_b)$.
+Exchange the two finite sums. Taking the inner product with $v$
+proves exclusion. Conversely a positive representation produces
+positive strictly decreasing weights at distinct radii by taking
+suffix sums of the $t_j$. Realizability by a common precision law
+is an additional condition.
+\end{proof}
+
+For example, at the empirical Gaussian geometry the vector of ones
+solves the score equations. If the columns $v_i$ are independent,
+this is the only solution. Unequal empirical radii then preclude
+every non-Gaussian optimum at that geometry. This includes every
+spanning simplex with unequal site masses. Indeed the location block
+there has a one-dimensional null space spanned by the ones vector,
+and the scatter block maps that vector to a nonzero covariance.
+This argument concerns a single geometry and allows a different
+non-Gaussian geometry to win.
+
+\subsection{A finite-winner transfer theorem}
+
+Suppress the common likelihood factor $(2\pi)^{-np}$. Define
+\[
+ g=\frac{\Gamma(s)}{A^p\Gamma(A)},\qquad
+ E=|\Omega|^{-1/2}\prod_i(1+q_i/s)^{-sf_i},\qquad
+ b_j(q)=\frac{(s+j)q}{s+j+q}.
+\]
+We use the radial comparison $q w_j(q)\ge b_j(q)$ from ET,
+Section 2. It follows from the radial inequality of
+\emph{PNd-Exact-Recovery}, Section 5, since $w_j(0)\ge1$
+by positive covariance and $a\ge A$. Integration for $j=0$ yields
+$L^{1/n}/g\le C E$ with $C\ge H_0(0)/g$. For $p\ge1$ we may use
+$C=1$ by conditional Jensen applied to the independent mean-one
+multiplier taking $T$ to the critical Student precision (ET,
+Section 2). For $p=1/2$, Jensen gives $H_0(0)\le1$, and we use
+\[
+                 C^2=\frac{(s+1)s^2}{A(A+1)^2}.
+\]
+Indeed $\Gamma(A+2)/\Gamma(A+3/2)\le\sqrt{A+3/2}$ by Jensen
+for the square root of a unit-rate gamma variable of shape
+$A+3/2$. The gamma recurrence gives the displayed upper bound on
+$1/g^2$. This improves $(A+1)/A$ for every $A>0$, since
+$(A+1)^3-(A+3/2)(A+1/2)^2=A^2/2+5A/4+5/8>0$.
+
+\begin{theorem}[Transfer at a finite lower bound]\label{thm:finite-transfer}
+Suppose a finite critical Student trial of likelihood $(gR)^n$
+meets or exceeds the full escape bound $B_X$. On every finite
+geometry with $CE\ge R$ consider all positive weights satisfying
+the two score equations, constant within radius ties, either
+strictly decreasing across distinct radii or identically one.
+Put $d_i=q_i w_i$ and require $d_i\ge b_0(q_i)$.
+For some integer $J\ge2$ suppose that at each such choice there
+are bounds $B_0=1$, $B_1=p$ and
+\[
+ B_j\le\left\langle\prod_{k=0}^{j-1}\max\{d_i,b_k(q_i)\}
+          \right\rangle\quad (2\le j\le J)
+\]
+such that, using rising factorials,
+\[
+ B_2>(p)_2,\qquad B_j\ge(p)_j\quad(3\le j\le J),\qquad
+ \sum_{j=0}^J\frac{B_j}{(s)_{j+1}}>\frac1A .
+\]
+Then the full maximizing set is exactly the critical Student
+maximizing set, and the two suprema agree.
+\end{theorem}
+
+\begin{proof}
+If the full supremum equals the trial, it is attained. Otherwise
+it strictly exceeds escape and compactness gives attainment.
+At every finite winner $w_i=w_i^*$ satisfies the hypotheses and
+$\langle d\rangle=p$ by tracing the scatter equation. For $0<t<1$,
+put $D(t)=\langle t^p H_0(tq_i)/H_0(q_i)\rangle-1$.
+Expanding the positive exponential in $1-t$ and using
+$w_k\ge w_0$ by moment log convexity gives
+\[
+ D(t)\ge P(t)=t^p\sum_{j=0}^J B_j(1-t)^j/j!-1.
+\]
+Write $x=1-t$. In $P(t)/(t^p x^J)$ the coefficients through
+order $J$ before division by $x^J$ are nonnegative, with strict
+positivity at order two. The subsequent coefficients from
+$-(1-x)^{-p}$ are strictly negative. The quotient decreases
+strictly from a positive limit, possibly infinite, to minus
+infinity as $x$ increases from zero to one. Hence $P$ changes
+sign once from negative to positive as $t$ increases.
+The beta integral gives
+$\int_0^1 t^{A-1}P(t)\,dt=\sum_j B_j/(s)_{j+1}-1/A>0$.
+The integral stays positive after multiplication by any positive
+nondecreasing weight for which it exists, by comparison with
+its value at the sign change.
+
+At fixed raw scatter and location the ET shape derivative for
+finite $k>a$ is $\int_0^1 D(t)t^{k-1}/(1-t^{1/\alpha})\,dt$
+per row, with denominator one for linked laws. This follows from
+the digamma difference in the raw Mellin factor, or its rational
+derivative at order zero. The multiplier relative to $t^{A-1}$
+is positive and increasing, so increasing $k$ improves the fit.
+For Student at $a>A$ the derivative in $a$ is the negative
+of this expression at $k=a,\alpha=1$. Decreasing $a$ improves it.
+Both integrals exist since $D(t)=O((1-t)^2)$ at one and is bounded
+at zero. For Gaussian, perturb to mean-one Student shape $b$.
+The gamma ratio expansion and Taylor expansion of $\log(1+q/b)$
+give average log gain
+$(\langle q^2\rangle-p(p+1))/(2b)+O(b^{-2})>0$
+for large $b$, since $d_i=q_i\ge b_k(q_i)$ and $B_2>(p)_2$.
+Reduced endpoints are already covered. Thus every full winner
+is critical Student. Existence of one such winner proves equality
+of the suprema, so every critical Student winner is a full winner.
+\end{proof}
+
+\subsection{A rational cover on the line}
+
+Here $m$ is the largest multiplicity, $N=n-m$, $A=m/(2N)$,
+$s=n/(2N)$. Use individual rows, including repeats. The native
+test relaxes the score restrictions by proving a count bound on
+the entire superlevel. Suppose at most $h$ rows there have $q_i<Q$.
+Set $\ell=(n-h)/n$ and $U_j=(js+j(j-1)/2)/Q$. For $U_j<4$
+one can take
+\[
+ B_j=\ell(s)_j(1-U_j/4)^4\quad(j\ge2).
+\]
+Indeed each far row contributes at least
+$(s)_j\prod_{k<j}(1+(s+k)/Q)^{-1}\ge(s)_j e^{-U_j}
+\ge(s)_j(1-U_j/4)^4$.
+This improves the linear deficit $1-U_j$ for $0<U_j<4$.
+
+To certify the count, clamp the center to the sample hull. Every
+radius can only decrease and $E$ can only increase. On a closed
+center interval $I$ write $a_i=\operatorname{dist}(x_i,I)^2/(2s)$,
+$y=1/\Omega$, and let $a_{(h+1)}$ be the indicated order statistic.
+A violation entails $y<Q/(s a_{(h+1)})$ if $a_{(h+1)}>0$, and
+\[
+ (CE)^{2N}\le F(y)=\frac{(C^2y)^N}{\prod_i(1+a_i y)} .
+\]
+Its logarithmic slope in $\log y$ is
+$\sum_i(1+a_i y)^{-1}-m$, decreasing when some $a_i>0$.
+Choose $0\le l\le u$ with nonnegative slope at $l$ and either
+nonpositive slope at $u$ or $s a_{(h+1)}u\ge Q$.
+The maximum relevant value is bounded above by
+$(C^2u)^N/\prod_i(1+a_i l)$, by monotonicity outside the
+bracket and separate numerator and denominator bounds inside.
+Strict comparison with
+$R^{2N}=\Omega_0^{-N}/\prod_i(1+q_i^0/A)$ for the trial
+$(\mu_0,\Omega_0)$, on every interval of a complete hull
+partition, proves the count. All comparisons are rational for
+binary data and rational proposals.
+
+\paragraph{Why refinement can fail.}
+In the original ET relaxation, a geometry with $CE$ at least
+the normalized critical Student supremum survives every
+critical Student trial screen. If it admits $d_i\ge b_0(q_i)$,
+$\langle d\rangle=1/2$ and
+$\langle d_i\max\{d_i,b_1(q_i)\}\rangle\le3/4$,
+no number of higher moments repairs the second-order inequality
+on that relaxation. Such a vector need not arise from any
+precision law. For instance on $(-1,0,1)$ at empirical geometry,
+$s=3/4$ and the relaxed vector $(9/16,3/8,9/16)$ has mean $1/2$
+and satisfies these relaxed inequalities. Here $(CE)^4=(3C^2/2)^2/4>1$,
+while every critical Student trial satisfies
+$R^4\le y^2/[(1+2y)(1+y/2)]<1$
+because the two largest distances from any center are at least
+$1$ and $1/2$, respectively. The central entry must be zero
+for actual scores. The example illustrates why geometry and
+common-law restrictions matter. It makes no assertion about
+the maximizing family.
+
+\paragraph{Two explicit checks.}
+Use the sites $(-2^{18},0,1)$ with counts $(6,4,3)$ and trial
+$(0,1)$, then $(-R-1,-R,0,R,R+1)$ with $R=2^{35}$, counts
+$(2,3,4,3,2)$ and trial $(R,1)$. The recorded $(h,Q,J)$ are
+$(7,1000,22)$ and $(5,10^6,305)$, with four and eight closed
+cells. Each trial strictly beats escape. The independent comparison
+clears the location and scale scores with $t=2A\Omega$ and
+$D_i=(x_i-u)^2+t$ to give
+\[
+ \sum_i m_i(x_i-u)\prod_{j\ne i}D_j=0,\qquad
+ t\sum_i m_i\prod_{j\ne i}D_j-m\prod_i D_i=0 .
+\]
+The resultants eliminating $t$ have degrees 9 and 25. The verified
+Sturm isolations and scale brackets in the archive leave one and
+two possible centers. Indeed $\sum_i m_i t/D_i$ increases strictly
+at a fixed center. Rational bounds on each $D_i$ over a root interval
+allow rejecting an impossible location score or a height below the
+trial. Strict attainment supplies at least one winner. In the second
+case the two surviving intervals avoid zero and are on opposite
+sides. Reflection therefore supplies two distinct winners and the
+upper bound excludes every further one. The transfer theorem proves
+the claims for the full family.

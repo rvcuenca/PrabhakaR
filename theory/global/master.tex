@@ -1,0 +1,144 @@
+% Compile with pdfLaTeX three times. Bibliography embedded.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,courier}
+\usepackage{microtype,geometry,booktabs,array,fancyhdr,xcolor,titlesec,enumitem}
+\geometry{left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm}
+\definecolor{ink}{HTML}{173951}
+\definecolor{slate}{HTML}{425F70}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=ink,citecolor=ink,pdftitle={Global maximum likelihood for Prabhakar-normal laws}]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Prabhakar--normal likelihood}
+\fancyhead[R]{\small\color{slate}Global inference $\cdot$ 0.2.3.9004}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.65em}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{gammareduction}{Gamma identity reduction}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Sref}[1]{Section~\ref{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\MLE}{\widehat{\mathcal M}_X}
+\newcommand{\ttau}{\tau_X}
+\newcommand{\law}{\mathcal T}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Zz}{\mathcal Z}
+\newcommand{\sst}{s_a}
+\newcommand{\lb}{\ell}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\ww}{\omega}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gm}{\operatorname{Gamma}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Acal}{\mathcal A}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\urlstyle{same}
+
+
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{slate}\textsc{Finite-sample theory \quad / \quad PrabhakaR 0.2.3.9004}}
+\par\bigskip
+\noindent{\huge\bfseries\color{ink}Global maximum likelihood for\\[3pt]Prabhakar--normal laws\par}
+\medskip
+\noindent{\large Search, attainment and recovery of the entire maximizing set}
+\par\medskip
+\noindent\textit{Cumulative research manuscript, December 30, 2026. Review candidate.}
+\par\bigskip
+\noindent\textbf{Question.}
+A numerical search can keep finding better fits as a scatter matrix
+collapses. Is there a best finite distribution? If there is, how many
+different laws attain the same value, and how do we describe every
+one of them? We compare finite fits to the largest likelihood reachable
+on escape. Equality needs a further argument. It can accompany an
+empty maximizing set or a continuum of distinct winners.
+
+\smallskip
+\noindent\textbf{Example.}
+At the three observations $0,1,9$, a linked precision already beats
+every escape route. This proves existence. It leaves the winning law
+undetermined. In contrast, a separated symmetric sample in
+Section~\ref{sec:cell-transfer} admits a proof that only two Student
+laws win. Each conclusion uses a different certificate.
+\subsection*{Results and scope}
+\begin{enumerate}
+\item \textbf{A finite decision at exact equality.}
+For every $k\ge1$ we construct rational samples for which the
+whole maximizing set is an open $k$-simplex of distinct Student
+fits in the full model. A finite grid controls both Hausdorff
+errors. A triangular change of the data preserves both likelihood
+values. A rank test decides whether all those fits survive up to
+an affine map or none survive. The 64-row pair has a certified explicit cutoff and a reproducible numerical example. See Sections~\ref{split:sec}--\ref{lift:sec}.
+\item \textbf{A finite decision almost everywhere.}
+For fixed multiplicities at $G$ distinct sites, attainment can
+be decided off a Lebesgue-null set when $G\ge d+4$ for $d\ge2$
+or $G\ge7$ on the line. At $G\ge\max(d+4,9)$ or $G\ge11$
+respectively, a single certificate generically gives emptiness
+or uniqueness and arbitrary precision. Coverage on sufficiently
+fine rational grids is effective. See Sections~\ref{gen:sec}--\ref{reg:sec}.
+\item \textbf{Gaussian decisions.}
+There is a one-variable test for first-order improvement along
+all law paths. A separate global comparison includes every
+simplex sample with $A_X\le1$ in dimensions 1 through 9.
+See Sections~\ref{dir:sec} and~\ref{two:sec}.
+\item \textbf{A negative result for approximate input.}
+No algorithm given just error-bounded readings can always
+decide attainment even with a promise of rationality.
+Even with strict attainment promised, full-set recovery from such readings fails (Theorem~\ref{dis:main}). Section~\ref{lift:sec} explains
+why this leaves the explicitly encoded algebraic problem open.
+\end{enumerate}
+
+
+\noindent\textbf{Guide.} Sections 1--14 develop the cumulative mathematical results.
+Sections 15 onward distinguish the new refinements from the subset
+implemented in the package. The generic procedures concern exact or
+refinable inputs under their stated hypotheses. No practical running
+time follows from their termination proofs.
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\bigskip
+\noindent\textbf{Reading the argument.}
+A \emph{law} is a probability distribution. Different names for
+the same law count once. A \emph{site} is a distinct data point,
+and its multiplicity tells us how often it occurs. An affine flat
+can be a point, a line or a higher-dimensional plane. A very
+populated flat can favor a fit that squeezes itself around that
+flat. The guard $A_X$ is the smallest lower shape threshold
+that prevents an infinite likelihood on spanning data.
+
+\smallskip
+\noindent Start with the model on page~3. For a concrete calculation,
+read Section~18 next. For the main search method, Sections~2--4
+replace an unrestricted search by finitely many bounded coordinate
+systems. Section~5 separates different laws. Sections~8--10 explain
+why even exact knowledge of the escape value can be insufficient.
+Section~21 explains what a software result allows one to report.
+\clearpage
+\input{foundations}
+\normalsize
+\clearpage
+\input{recovery}
+\input{low}
+\input{radial}
+\input{line}
+\input{tilts}
+\input{transfer}
+\input{practice}
+\end{document}

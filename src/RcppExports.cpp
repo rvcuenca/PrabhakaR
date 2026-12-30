@@ -275,6 +275,19 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// pms_line_trials
+Rcpp::IntegerVector pms_line_trials(Rcpp::NumericVector x, Rcpp::IntegerVector freq, int steps, int centers);
+RcppExport SEXP _PrabhakaR_pms_line_trials(SEXP xSEXP, SEXP freqSEXP, SEXP stepsSEXP, SEXP centersSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type x(xSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type freq(freqSEXP);
+    Rcpp::traits::input_parameter< int >::type steps(stepsSEXP);
+    Rcpp::traits::input_parameter< int >::type centers(centersSEXP);
+    rcpp_result_gen = Rcpp::wrap(pms_line_trials(x, freq, steps, centers));
+    return rcpp_result_gen;
+END_RCPP
+}
 // pn26_radial
 Rcpp::NumericMatrix pn26_radial(Rcpp::NumericVector u, int d, double a, double alpha, double delta);
 RcppExport SEXP _PrabhakaR_pn26_radial(SEXP uSEXP, SEXP dSEXP, SEXP aSEXP, SEXP alphaSEXP, SEXP deltaSEXP) {
@@ -312,6 +325,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_PrabhakaR_native_posterior", (DL_FUNC) &_PrabhakaR_native_posterior, 1},
     {"_PrabhakaR_fit_mpfr_endpoint", (DL_FUNC) &_PrabhakaR_fit_mpfr_endpoint, 4},
     {"_PrabhakaR_native_mle_line", (DL_FUNC) &_PrabhakaR_native_mle_line, 2},
+    {"_PrabhakaR_pms_line_trials", (DL_FUNC) &_PrabhakaR_pms_line_trials, 4},
     {"_PrabhakaR_pn26_radial", (DL_FUNC) &_PrabhakaR_pn26_radial, 5},
     {NULL, NULL, 0}
 };

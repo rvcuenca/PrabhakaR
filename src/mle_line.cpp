@@ -787,6 +787,122 @@ struct Stationary {
     }
 };
 
+// A second ET transfer. Only finite winners need testing because a
+// finite Student winner is already known to meet the escape bound.
+// The proof consists of a complete interval partition and one exact
+// bound on each cell. Search order plays no role in its verification.
+struct CellTransfer {
+    int visits=0;
+    bool short_order=false, short_depth=false;
+    struct Leaf { Q a,b,lo,hi; };
+    vector<Leaf> leaves;
+
+    // Returns false if even this relaxation cannot prove the desired
+    // strict inequality. Test endpoints or bracket the unique peak.
+    bool cell(const Data& d, const Q& a, const Q& b, int h, int T,
+              const Q& C2, const Q& target, int refine){
+        vector<Q> r,rows;
+        for(int j=0;j<d.k;++j){
+            Q v=square(std::max(Q(0),std::max(a-d.x[j],d.x[j]-b)))/(2*d.s);
+            r.push_back(v);
+            rows.insert(rows.end(),d.w[j],v);
+        }
+        std::sort(rows.begin(),rows.end());
+        if(!rows[h].sign()) return false;
+        auto slope=[&](const Q& y){
+            Q z=d.N;
+            for(int j=0;j<d.k;++j) z=z-d.w[j]*r[j]*y/(1+r[j]*y);
+            return z.sign();
+        };
+        Q hi=T/(d.s*rows[h]),lo=hi;
+        if(slope(hi)<0){
+            lo=0;
+            for(int i=0;i<std::min(80,refine);++i){
+                Q mid=(lo+hi)/2;
+                if(slope(mid)>0) lo=mid;
+                else hi=mid;
+                if(1000*hi<1001*lo) break;
+            }
+        }
+        Q U=power(C2*hi,d.N);
+        for(int j=0;j<d.k;++j) U=U/power(1+r[j]*lo,d.w[j]);
+        if(!(U<target)) return false;
+        leaves.push_back({a,b,lo,hi});
+        return true;
+    }
+
+    bool cover(const Data& d,int h,int T,const Q& C2,const Q& target,
+               int refine,int budget){
+        struct Node { Q a,b; int depth; };
+        vector<Node> stack;
+        leaves.clear();
+        for(int i=d.k-1;i>0;--i) stack.push_back({d.x[i-1],d.x[i],0});
+        while(!stack.empty()){
+            if(visits>=budget) throw Stop{"max_pairs"};
+            ++visits;
+            if((visits&63)==0) Rcpp::checkUserInterrupt();
+            Node z=stack.back();
+            stack.pop_back();
+            if(cell(d,z.a,z.b,h,T,C2,target,refine)) continue;
+            if(z.depth>=std::min(16,refine)){
+                short_depth=true;
+                return false;
+            }
+            Q mid=(z.a+z.b)/2;
+            stack.push_back({mid,z.b,z.depth+1});
+            stack.push_back({z.a,mid,z.depth+1});
+        }
+        return true;
+    }
+
+    bool run(const Data& d,const Trial& trial,const Rcpp::IntegerVector& limits,
+             List& proof){
+        const int order=limits[1],refine=limits[3],budget=std::min(4096,int(limits[5]));
+        if(!budget) throw Stop{"max_pairs"};
+        const Q p(1,2),target=trial.H*power(d.A,d.N);
+        // Jensen on Gamma(A+3/2), then one gamma recurrence.
+        const Q C2=(d.s+1)/d.A*square(d.s/(d.A+1));
+        vector<Q> trial_r;
+        for(const Q& x:d.rows) trial_r.push_back(square(x-trial.u)/(2*trial.v));
+        std::sort(trial_r.begin(),trial_r.end());
+        for(int h=d.m;h<d.n;++h){
+            Q ell(d.n-h,d.n);
+            if(!(p*(p+1)<ell*d.s*(d.s+1))) break;
+            for(int T=10;T<=1000000;T*=10){
+                // Trial itself lies in the superlevel, so the requested
+                // count cannot hold if the trial violates it.
+                if(trial_r[h]<T) break;
+                Q ratio=d.s/p, sum=1/d.s+p/(d.s*(d.s+1))-1/d.A;
+                for(int j=2;j<=order;++j){
+                    Q b=1-(j*d.s+Q(j*(j-1),2))/(4*T);
+                    if(b.sign()<=0) break;
+                    Q w=ell*square(square(b));
+                    ratio=ratio*(d.s+(j-1))/(p+(j-1));
+                    Q test=w*ratio;
+                    if(test<1 || (j==2 && test==1)) break;
+                    sum=sum+w/(d.s+j);
+                    if(sum.sign()>0){
+                        if(!cover(d,h,T,C2,target,refine,budget)) break;
+                        List cells(leaves.size());
+                        for(unsigned i=0;i<leaves.size();++i){
+                            const auto& c=leaves[i];
+                            cells[i]=CharacterVector::create(c.a.str(),c.b.str(),
+                                                              c.lo.str(),c.hi.str());
+                        }
+                        proof["cells"]=List::create(Named("h")=h,Named("Q")=T,
+                            Named("J")=j,Named("C2")=C2.str(),Named("lower")=target.str(),
+                            Named("excess")=sum.str(),Named("visits")=visits,
+                            Named("partition")=cells);
+                        return true;
+                    }
+                    if(j==order) short_order=true;
+                }
+            }
+        }
+        return false;
+    }
+};
+
 struct Result {
     bool attained=false,strict=false,negative=false,exact=false,transfer=false;
     int lower=0;
@@ -872,6 +988,13 @@ struct Result {
         witness(sta.strict);
         status="exact";
         for(int i:sta.winners) winners.push_back(sta.roots[i].descriptor(d,c));
+        if(limits.size()==6 && !transfer && trial.checked && !(trial.H<B) && moments>=2){
+            CellTransfer cells;
+            try { transfer=cells.run(d,trial,limits,proof); }
+            catch(const Stop& e){ stop(e.reason); }
+            if(!transfer && cells.short_order) stop("max_moments");
+            if(!transfer && cells.short_depth) stop("cell_depth");
+        }
         if(transfer){
             require(int(winners.size())>=lower);
             exact=true;
@@ -900,10 +1023,10 @@ struct Result {
 // [[Rcpp::export(rng = false)]]
 Rcpp::List native_mle_line(Rcpp::NumericVector x, Rcpp::IntegerVector limits) {
     using namespace pn_exact_line;
-    const int caps[]={128,1024,64,4096,4194304};
-    if(limits.size()!=5 || x.size()<2 || x.size()>1000)
+    const int caps[]={128,1024,64,4096,4194304,1000000};
+    if((limits.size()!=5 && limits.size()!=6) || x.size()<2 || x.size()>1000)
         Rcpp::stop("invalid line input");
-    for(int i=0;i<5;++i)
+    for(int i=0;i<limits.size();++i)
         if(limits[i]<0 || limits[i]>caps[i]) Rcpp::stop("invalid line budget");
     for(int i=0;i<x.size();++i)
         if(!std::isfinite(x[i]) || (i && x[i]<x[i-1])) Rcpp::stop("invalid line order");

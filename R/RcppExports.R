@@ -81,6 +81,10 @@ native_mle_line <- function(x, limits) {
     .Call(`_PrabhakaR_native_mle_line`, x, limits)
 }
 
+pms_line_trials <- function(x, freq, steps, centers) {
+    .Call(`_PrabhakaR_pms_line_trials`, x, freq, steps, centers)
+}
+
 pn26_radial <- function(u, d, a, alpha, delta) {
     .Call(`_PrabhakaR_pn26_radial`, u, d, a, alpha, delta)
 }
