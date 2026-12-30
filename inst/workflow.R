@@ -114,3 +114,8 @@ fixed_fit <- fitPN(balanced, gaussian)
 stopifnot(fixed_fit$status=="exact_mle",
           joint_fit$point$family=="gaussian",
           identical(validated$engine,"PrabhakaR-0.2.0.9031"))
+
+# This separate estimate covers the full guarded domain.
+y_set <- c(0,0,0,1,1)
+laws <- mleSetPN(y_set)
+stopifnot(laws$mle_set=="exact",verifyMLESetPN(y_set,laws))
