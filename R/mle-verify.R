@@ -66,6 +66,7 @@
 }
 
 .pms_claims <- function(z) {
+    if (identical(z$schema,2L)) .pms_transfer_check(z)
     def <- z$guard_complete
     decided <- z$attainment!="unresolved"
     exact <- z$mle_set=="exact"
@@ -130,7 +131,8 @@ verifyMLESetPN <- function(x,certificate,...,details=FALSE) {
     z <- unclass(certificate)
     # Never dispatch a method on supplied evidence. Replay only with
     # bounded, canonical plain integers. No input polynomial is evaluated.
-    if (!identical(z[["schema"]],1L) || !identical(z[["domain"]],.pms_domain) ||
+    ext <- identical(z[["schema"]],2L)
+    if ((!ext && !identical(z[["schema"]],1L)) || !identical(z[["domain"]],.pms_domain) ||
         !.pms_identical(z[["data"]],X) ||
         !identical(serialize(dimnames(z[["data"]]),NULL,version=2L),
                    serialize(dimnames(X),NULL,version=2L))) return(rejected)
@@ -144,9 +146,21 @@ verifyMLESetPN <- function(x,certificate,...,details=FALSE) {
     proof <- z[["proof"]]
     if (typeof(proof)!="list" || is.object(proof) ||
         !identical(proof[["limits"]],unlist(limits))) return(rejected)
-    expected <- .pms_compute(X,limits)
+    trial <- NULL
+    if (ext) {
+        P <- proof[["line4"]]
+        if (!is.null(P)) {
+            if (typeof(P)!="list" || is.object(P) || isS4(P)) return(rejected)
+            trial <- P[["trial"]]
+            if (typeof(trial)!="integer" || !is.null(attributes(trial)) ||
+                isS4(trial) || !(length(trial) %in% c(0L,4L))) return(rejected)
+        }
+    }
+    expected <- .pms_compute(X,limits,ext,TRUE,trial)
+    if (ext) expected <- .pms_fibers(expected)
     if (!.pms_identical(certificate,expected)) return(rejected)
     verified <- .pms_claims(expected)
+    if (ext) verified <- c(verified,representatives=expected$mle_set!="unresolved")
     verified[!verified] <- NA
     if (details) list(valid=TRUE,verified=verified) else TRUE
 }

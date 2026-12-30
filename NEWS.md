@@ -1,3 +1,13 @@
+# PrabhakaR 0.2.3.9004
+
+* Added guarded line witnesses, stronger Gaussian comparisons, translated
+  nonattainment tests and a rational cover for critical Student transfer.
+* Version 2 records include all normalized shape representatives for
+  recovered laws. Verification retains support for version 1. The bounded
+  fitter and checkpoint formats are unchanged.
+* Added the cumulative likelihood manuscript and review protocol to the
+  repository. General equality and arbitrary exact sets remain open.
+
 # PrabhakaR 0.2.3.9003
 
 * Added `mleSetPN()` and `verifyMLESetPN()` for guarded global maximizing

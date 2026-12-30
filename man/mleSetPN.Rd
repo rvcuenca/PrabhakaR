@@ -45,7 +45,7 @@ full domain. Cap 1024.}
 Cap 4096.}
 \item{max_bits}{Integer width budget in bits for optional large arithmetic.
 Cap 4194304. See Details.}
-\item{certificate}{A complete, unedited version 1 \code{PN_mle_set} object.}
+\item{certificate}{A complete, unedited version 1 or 2 \code{PN_mle_set} object.}
 \item{details}{Logical. Return a record of verified fields.}
 }
 \details{
@@ -56,11 +56,21 @@ replication preserves the maximizing laws. The additional pass works on
 sorted sites after dividing all counts by their greatest common divisor.
 The original pass preserves the decisions of \code{\link{attainmentPN}}.
 
-The line calculation requires at most 64 primitive rows. It tries squared
+The critical Student line calculation requires at most 64 primitive rows. It tries squared
 adjacent gaps and unit scatter, powers of ten from 10 to 1000000 and gap
 fraction 9/10. Only a full-domain transfer and exhaustive stationary and
 escape comparisons can give an exact Student set. A Student subproblem
 can be solved while the full problem remains open.
+
+Version 2 adds a line witness search using up to 64 sites, at most eight
+starts per family and 160 iterations, subject to \code{max_centers} and
+\code{max_refine}. The escape product uses every heaviest site within
+\code{max_centers} and \code{max_windows}. Separate limits on the cell
+cover are 4096 visits within \code{max_pairs}, depth 16 and 80 scale
+splits within \code{max_refine}. Grouped translates use lengths at most
+five within \code{max_prefix} and charge \code{max_work} separately.
+The radial test and trials use \code{max_bits}. Replay checks retained
+rational proposals independently of floating point discovery.
 
 Zero disables the corresponding optional work. Limits apply to the
 specified stages. Exact input conversion, small rational operations,
@@ -88,6 +98,10 @@ whether equality of full and critical Student escape levels is proved.}
 \item{mle_set, maximizers, coverage}{An \code{exact} nonempty list,
 an \code{empty} list, or \code{unresolved} with \code{NULL}. Coverage
 lists the five families when the full set is determined.}
+\item{representatives}{Version 2 only. Per winning law, closed boxes in
+coordinates \eqn{(1/a,a/k,\alpha)} with rational endpoint pairs.
+Use the corresponding mean-one geometry. Empty list for an empty set,
+\code{NULL} for unresolved recovery.}
 \item{multiplicity}{A lower bound on distinct laws, an exact count when
 proved and an optional strict lower bound on center separation.}
 \item{value}{Symbolic negative log likelihood for resolved sets. In the
