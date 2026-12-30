@@ -1,0 +1,196 @@
+\subsection{A deterministic class of ordinary winners at low guards}
+\label{sec:ordinary6}
+
+The next result supplies a recovery theorem for a class of samples.
+It also illustrates a difficulty with making the guard small by
+increasing the number of sites. The local curvature of the correct
+model is only one part of the proof. A competing sequence could
+try to concentrate at one observation.
+
+\begin{theorem}\label{th:ordinary6}
+Use the univariate mean-one model and the ordinary parameter
+$\vartheta_0=(\mu,t,a,k,\alpha)=(0,1,4,7,1/2)$. Let $P$ be its
+distribution, with quantile function $Q$. For $1\le j\le n$ take any
+dyadic $x_{nj}$ satisfying
+\[
+ \left|x_{nj}-Q\left(\frac{2j-1}{2n}\right)\right|
+       \le \frac1{10n^2}.
+\]
+There exist an effectively obtainable rational open box $U$ around
+$\vartheta_0$ and an effectively obtainable integer $n_0$ such that
+for every $n\ge n_0$ the guard is $1/[2(n-1)]$ and the entire
+maximizing set consists of the unique score root in $U$.
+It is an ordinary law with just one preimage in the closed shape
+cube, and its value strictly exceeds escape. The root can be
+enclosed to arbitrary precision. The conclusion holds uniformly
+over the permitted rounding errors.
+\end{theorem}
+
+\begin{proof}
+Restore the common Gaussian constant, and let $f$ denote the fitted
+density. Write $P_n$ for the empirical probability measure.
+The true density $f_0$ is positive and bounded above by one by
+Jensen. Thus its successive midpoint quantiles differ by at least
+$1/n$ and the sites by at least $1/(2n)$. This gives the guard.
+The empirical distribution function differs uniformly from that
+of $P$ by at most $1/(2n)+1/(10n^2)$, by the same density bound.
+Also $P_n x^2$ is uniformly bounded by an effective constant. Indeed
+on at least half of each quantile cell the squared quantile is at
+least its midpoint value, by monotonicity on either side of zero.
+Sum and use $P x^2=M_0(-1)<\infty$, where $M_0$ denotes the true
+precision moment. The rounding errors preserve the bound.
+
+Consequently for any computably continuous family on compact
+parameter and observation boxes with a common effective envelope
+$C(1+|x|)$ on the line, $P_n$ averages converge uniformly and
+effectively to $P$ averages. Truncate by the second-moment bounds,
+approximate on the retained interval by steps on a common mesh
+and use the distribution function bound on each step. The same
+procedure computes the population averages. The true distribution
+function is computable by ordinary compact integration with
+second-moment tails, so the dyadics can be chosen by strict brackets
+and enumeration. By \eqref{eq:asym}, $f_0$ has positive leading
+coefficient and decays as $|x|^{-9}$. Thus $\log f_0$ admits the
+stated envelope. Choose a rational $l<P\log f_0$ and make
+$P_n\log f_0>l$ for all sufficiently large $n$.
+
+\paragraph{Uniform exclusion of escaping geometries.}
+Order the distances $d_j$ to any proposed center increasingly.
+For $j\ge2$, $d_j\ge(j-1)/(4n)$ by the spacing. Omit the closest
+row from the tail bound and use $H(0)\le1$ there. With
+$q_j=d_j^2/(2t)$ and $s=A+1/2$, the scatter powers cancel and
+\[
+ \prod_{j=1}^n f(x_{nj})\le
+   (2\pi)^{-n/2}
+   \prod_{j=2}^n \big[(2/d_j^2)^s\,q_j^s H(q_j)\big].
+\]
+The distance product is at most $C_3^n$ by the factorial bound
+$(n-1)!\ge((n-1)/e)^{n-1}$ and $s\le1$.
+The factors $q_j^sH(q_j)$ are uniformly bounded even as $A\to0$
+by the last bound of Section~\ref{sec:rows}. At least half the
+rows have $d_j\ge1/10$ for all sufficiently large $n$. On those
+rows make the factors arbitrarily small as follows. First take
+a small $b\in(0,1)$. For $a\le b$ the shifted-law bound of
+Section~\ref{sec:rows} gives $C_4(b+q_j^{-1/2})$ with $C_4$
+independent of $b$ and $0<A\le1/2$. Indeed $\E Y^{-A}$ is bounded
+by $g_{A+1}(-A)$ there. For $a\ge b$ take $A\le b/2$ and use
+$h_{s+b/4}g_b(-A-b/4)q_j^{-b/4}$ by the negative moment bound.
+Choose $b$ and then a positive upper threshold on $t$ sufficiently
+small to force $P_n\log f<l$ throughout this region. This order
+of choice includes simultaneous motion to cancellation.
+
+Large $t$ is excluded by $H(0)\le1$. On the remaining scatter
+interval densities are uniformly bounded. At least half the rows
+lie in a fixed bounded interval by the second-moment estimate,
+and $f(x)\le C_5/|x-\mu|$ away from the center by maximizing the
+Gaussian density over its variance. Thus large $|\mu|$ is excluded
+as well. Enlarge the resulting compact geometry rectangle to
+contain the true geometry in its interior. The strict bounds can
+be imposed with a uniform margin, so escape is strictly beaten.
+
+\paragraph{The compact comparison.}
+Allow all $a>0$ and compactify the first shape by $a/(1+a)$,
+retaining $z=a/k$ and $\alpha$. At infinity use Gaussian.
+At $a=0$ the bounded-radius kernels extend continuously. For
+$z=0$ the limit is zero, since in Section~\ref{sec:low4}
+$H(q)\le H(0)\le C_6(a+z)^{1/2}$ for small $a+z$.
+For $z>0$ the shifted mixture gives $z$ times the kernel of
+the limiting $Y$, which has first shape one and mean $1/z$.
+Indeed the beta component tends to zero by its half moment,
+and the direct component converges by the shifted coordinates
+in Section~\ref{sec:rows}. These arguments are effective also
+near $z=0$. The limiting density integrates to $z$. For $z<1$,
+$P(f/f_0)=z<1$, including zero density. At $z=1$ the shifted
+shape has first coordinate one and second coordinate $1/\alpha$,
+with Student at zero and Gaussian at one. None yields $\vartheta_0$.
+
+For any positive finite competitor take a common positive guard
+at most $\min(a,4)$ in the embedding and fiber results.
+The only parameter giving $f_0$ is $\vartheta_0$, by
+Proposition~\ref{pr:fiber} and $7-4\ne 1/(1/2)-1$.
+Jensen applied to $f/f_0$ gives $P\log f<P\log f_0$ everywhere
+else, including the defective limits. On the compact complement
+of any small open box $U$ as in the statement, the continuous
+averages $P\max(\log f,-J)$ decrease to $P\log f$, with the
+value $-J$ used at zero density before taking the limit.
+A finite $J$ gives a uniform strict gap by compactness.
+Enumerate integers $J$ and compact covers in parallel to certify
+the gap. The transfer of bounded averages above now forces all
+global winners into $U$ for large $n$.
+
+\paragraph{Uniform curvature.}
+Take $U$ with closure in the ordinary interior, avoiding the extra
+source in Proposition~\ref{pr:fiber}, and $|a-4|<1/16$ throughout
+its closure. Shrink $U$ as needed. We justify the same uniform
+transfer for all entries of the Hessian of $\log f$. On compact
+observation intervals use the differentiated series of
+Section~\ref{reg:sec}. For large $|x|$, put $c=35/8$ and use
+\[
+ H(q)=\frac1{2\pi}\int_{\R}
+     \Gamma(c+iu) M(1/2-c-iu)q^{-c-iu}\,\dd u .
+\]
+This follows by Fourier inversion as in Section~\ref{sec:rows}
+with $c<a+1/2$. Differentiation through order two in the five
+coordinates costs at most a fixed polynomial in $1+|u|$ in the
+absolute bound on the integrand. Indeed $|M(1/2-c-iu)|$ is
+bounded by the real moment, all gamma arguments in the moment
+formula have real parts bounded below by some $h>0$, and for
+$\Re w\ge h$ the trigamma series gives
+$|\psi'(w)|\le\psi'(h)$ and
+$|\psi(w)|\le |\psi(h)|+|w-h|\psi'(h)$.
+The rational prefactors have denominators separated from zero.
+The derivatives of $\log q$ in the geometry are bounded at large
+$|x|$, and the exponential gamma bound absorbs the polynomial.
+Thus density derivatives through order two are
+$O(|x|^{-35/4})$ uniformly. By \eqref{eq:asym} the density is
+bounded below by a positive multiple of $|x|^{-73/8}$ there.
+All constants are effective on a sufficiently small closed box.
+Consequently the log Hessian entries are
+$O(1+|x|^{3/4})$, within the required envelope.
+
+At $\vartheta_0$ the population log Hessian is minus the expected
+outer product of the scores by twice differentiating normalization,
+justified by the density bounds. This matrix is strictly negative
+definite by the score independence in Section~\ref{gen:sec} and
+positivity of $f_0$. Indeed an almost surely zero directional
+score vanishes everywhere by continuity. Oddness removes location.
+Differentiation in radius removes the scale constant and the
+single-observation independence argument forces every remaining
+coefficient to vanish. No genericity of the sample is assumed.
+Find $U$ where the population log Hessian has
+a uniform negative margin by interval refinement. The transfer
+above preserves strict negativity for sufficiently large $n$.
+The maximum exists by the escape exclusion, lies in $U$ by the
+compact comparison and solves all five scores there. Strict
+concavity gives uniqueness. Subdivision or local contraction
+encloses the root. All required thresholds were obtained from
+finite strict bounds with a convergent search, so their maximum
+gives an effective $n_0$.
+\end{proof}
+
+\paragraph{Constructing inputs.}
+A sufficient certificate using $\epsilon=1/(10n^2)$ is
+$F_0(x_{nj}-\epsilon)<(2j-1)/(2n)<F_0(x_{nj}+\epsilon)$,
+where $F_0$ is the distribution function of $P$. Such strict
+brackets are available for dyadics sufficiently near each midpoint
+quantile. Rational refinement need not decide endpoint equality.
+For the chosen ordinary law the duplication formula in Section~1's
+moment representation yields
+\[
+ M_0(v)=\left(\frac{8}{5\sqrt\pi}\right)^v
+        \Gamma(2+v/2)\frac5{5+v}.
+\]
+Thus its normalized precision has the law of
+$8\sqrt G B/(5\sqrt\pi)$ for independent $G\sim\gm(2,1)$,
+$B\sim\operatorname{Beta}(5,1)$. At $x>0$ truncate
+\[
+ \frac12+\frac{x}{\sqrt{2\pi}}
+ \sum_{j\ge0}\frac{(-x^2/2)^j M_0(j+1/2)}{j!(2j+1)} .
+\]
+Ending at an even index gives an upper CDF bound and at an odd
+index a lower one. This follows by integrating the exponential
+Taylor bounds in the density, and convergence follows by the
+gamma recurrence over two indices. Negative arguments follow by
+symmetry. This construction concerns the inputs. No numerical
+value of $n_0$ or individual certified ordinary fit is asserted
+here.

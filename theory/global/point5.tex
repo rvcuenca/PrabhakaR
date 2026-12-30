@@ -1,0 +1,113 @@
+\section{A two-sided bound for escape at points}
+\label{sec:point5}
+
+A finite fit above every escape level proves that some law maximizes
+the likelihood. Conversely, the best Gaussian may already lose to a
+single escape path. These conclusions use opposite ends of the
+following interval.
+
+Assume a spanning rational sample in dimension $d\ge2$ with only
+points critical. Use labeled counts, optionally after dividing by
+their common divisor. Put $m=\max_j m_j$, $N=n-m$,
+$b=d/N$, $A=dm/(2N)$, $s=A+d/2$ and $K_A=\Gamma(s)/\Gamma(A)$.
+Fix any site $c$ with $m$ labels. Write $Z$ for the matrix of
+the $N$ off-site differences $z_i^\top=(x_i-c)^\top$, repeats
+included. Take an integer $Q\ge1$ clearing their denominators.
+In units $J(L)=(2/n)\log(L/K_A^n)$ with the usual Gaussian
+constant suppressed, the point formula of Section~11 gives
+\[
+ J(B_c)=\max_{D\succ0}\Phi(D),\quad
+ \Phi(D)=d\log2+\log\det D-b\sum_i\log(z_i^\top D z_i).
+\]
+Scaling $D$ cancels because $bN=d$. Take the maximum over
+\emph{all} heaviest sites to obtain $J(B_X)$.
+
+\begin{theorem}[An interval from arbitrary positive weights]
+\label{th:point5}
+For $w_i>0$ set $H=Z^\top\operatorname{diag}(w)Z$ and
+\[
+ \ell_i=w_i z_i^\top H^{-1}z_i,\quad
+ \Delta=\tfrac12\sum_i|\ell_i-b|,\quad
+ E=\log\det H-\sum_i\ell_i\log w_i .
+\]
+For every $D\succ0$,
+\[
+ \Phi(D)\le J(B_c)\le d\log(2/b)-
+ \frac{E-2dN\Delta\log Q}{1+N\Delta}.
+\]
+The interval width can be made arbitrarily small using rational
+weights and $D=H^{-1}/b$.
+\end{theorem}
+\begin{proof}
+Let $v_i>0$ and write $F(v)=\log\det(Z^\top\operatorname{diag}(v)Z)
+-b\sum_i\log v_i$. The Cauchy--Binet terms at $w$, normalized to
+sum to one, give a distribution on row bases whose inclusion
+probabilities are $\ell_i$, by differentiation in $\log w_i$.
+Jensen's inequality for the ratio of the two determinants gives
+\[
+ F(v)\ge E+\sum_i(\ell_i-b)\log v_i\ge E-\Delta R,
+ \qquad R=\max_i\log v_i-\min_i\log v_i.
+\]
+Indeed $\sum_i\ell_i=d$, so the positive and negative deviations
+each have total magnitude $\Delta$.
+
+Sort by decreasing $v_i$. For every nonempty proper prefix of length
+$j$ and rank $r$, $Nr-dj\ge1$. For $r<d$ this follows by adjoining
+$c$ to the span and applying the strict guard inequality there,
+since $r>0$ and the mass is at least $m+j$. For $r=d$ use $j<N$.
+Greedy selection of independent rows takes exactly $r$ rows
+from that prefix. Summing its log weights by parts gives excess
+at least $R/N$ over $b\sum_i\log v_i$. Its squared minor is at
+least $Q^{-2d}$. This one term gives $F(v)\ge R/N-2d\log Q$.
+Adding $N\Delta$ times this bound to the Jensen bound eliminates $R$.
+
+Take $v_i=1/(z_i^\top D z_i)$. Conjugating the Gram matrix at
+$v$ by $D^{1/2}$ gives trace $N$ and determinant at most $b^{-d}$.
+Thus $\Phi(D)\le d\log(2/b)-F(v)$. At a maximizer, whose existence
+was proved in Section~11, stationarity gives $H(v)=D^{-1}/b$.
+With $w=v$ the trace and Jensen inequalities are equalities and
+$\Delta=0$. Continuity proves the approximation assertion.
+\end{proof}
+
+\paragraph{Rational proposals.}
+At $k$ distinct off-site vectors with counts $f_i$, let $w_i$ be
+a per-label weight. For $k=d+1$ a single relation
+$\sum_i h_i z_i=0$ suffices. Each $bf_i<1$ by strictness on the
+line through $c$ and $x_i$. No $h_i$ can vanish, since the
+remaining sites would have rank at most $d-1$ and total multiplicity
+$N-f_i>N(d-1)/d$. Use $w_i=h_i^2/[f_i(1-bf_i)]$.
+For rows scaled by $\sqrt{f_i w_i}$ the orthogonal complement of
+the column space has unit vector with components
+$h_i/\sqrt{f_i w_i}$, since $\sum_i(1-bf_i)=1$. Thus each site
+leverage is $bf_i$ and the bound is sharp.
+
+For larger $k$, write $u_i=f_iw_i$, let $Z_0$ contain one row
+per distinct off-site vector and put $P=Z_0 H^{-1}Z_0^\top$.
+The gradient of $F$ in distinct log weights is $e-bf$, where
+$e_i=u_iP_{ii}$. Its Hessian has entries
+$\mathbf1_{i=j}e_i-u_i u_jP_{ij}^2$ by matrix differentiation.
+It is positive semidefinite by the basis covariance formula.
+The numerical procedure solves a rational Newton system after
+adding $2^{-50}I$, caps its direction in maximum norm at two,
+and multiplies by $((4+v_i)/(4-v_i))^2$ for the capped component
+$v_i$. It rescales the minimum to $2^{50}$ and rounds to integers.
+Every weight stays positive. No convergence of this finite search
+is required.
+
+\paragraph{Finite comparisons.}
+With $D=H^{-1}/b$, $t_i=z_i^\top D z_i$, set
+$u=\min_i t_i/1024$ and $a_0=(u/m)\sum_i z_i/t_i$ on labeled rows.
+A critical Student at $c+a_0$ with raw scatter $uD^{-1}/2$ has
+\[
+ J(L)=d\log(2/u)+\log\det D
+ -b\sum_{i=1}^n\log\left(1+
+ (x_i-c-a_0)^\top D(x_i-c-a_0)/u\right).
+\]
+The empirical Gaussian gives $-d-\log\det S_X-2\log K_A$
+for divisor-$n$ scatter $S_X$. The implementation uses exact
+rational matrices and encloses logarithms and log gamma functions
+at 192-bit working precision, rounding endpoints outward to
+multiples of $2^{-80}$. A strict lower witness above the maximum
+upper endpoint proves attainment. A Gaussian upper value below
+the maximum lower endpoint excludes the Gaussian, even when
+attainment is still unknown. An inconclusive sign has no converse.
